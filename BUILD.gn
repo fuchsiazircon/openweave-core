@@ -1,0 +1,41 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+import("//third_party/openweave-core/config.gni")
+
+# Standalone library for BleLayer.
+static_library("BleLayer") {
+  deps = [ "src/ble:BleLayer" ]
+}
+
+# Standalone library for InetLayer.
+static_library("InetLayer") {
+  deps = [ "src/inet:InetLayer" ]
+}
+
+# Standalone library for SystemLayer.
+static_library("SystemLayer") {
+  deps = [ "src/system:SystemLayer" ]
+}
+
+# Standalone library for Warm.
+static_library("Warm") {
+  deps = [ "src/warm:Warm" ]
+}
+
+source_set("Weave") {
+  deps = [
+    "src/ble:BleLayer",
+    "src/inet:InetLayer",
+    "src/system:SystemLayer",
+    "src/lib/core:WeaveCore",
+    "src/lib/support:WeaveSupport",
+    "src/lib/profiles:WeaveProfiles",
+  ]
+  if (weave_build_warm) {
+    deps += [ "src/warm:Warm" ]
+  }
+  configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
+  public_deps = [ "//third_party/openweave-core/src/include:public_headers" ]
+}
+
