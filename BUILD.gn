@@ -3,27 +3,7 @@
 # found in the LICENSE file.
 import("//third_party/openweave-core/config.gni")
 
-# Standalone library for BleLayer.
-static_library("BleLayer") {
-  deps = [ "src/ble:BleLayer" ]
-}
-
-# Standalone library for InetLayer.
-static_library("InetLayer") {
-  deps = [ "src/inet:InetLayer" ]
-}
-
-# Standalone library for SystemLayer.
-static_library("SystemLayer") {
-  deps = [ "src/system:SystemLayer" ]
-}
-
-# Standalone library for Warm.
-static_library("Warm") {
-  deps = [ "src/warm:Warm" ]
-}
-
-source_set("Weave") {
+source_set("openweave-core") {
   deps = [
     "src/ble:BleLayer",
     "src/inet:InetLayer",
@@ -36,6 +16,6 @@ source_set("Weave") {
     deps += [ "src/warm:Warm" ]
   }
   configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
-  public_deps = [ "//third_party/openweave-core/src/include:public_headers" ]
+  public_configs = [ "//third_party/openweave-core/src/include:public" ]
+  public_deps = [ "//third_party/openweave-core/src/include:common" ]
 }
-

@@ -33,9 +33,6 @@ namespace Weave {
 namespace DeviceLayer {
 namespace Internal {
 
-// Fully instantiate the template class in whatever compilation unit includes this file.
-template class GenericConnectivityManagerImpl_BLE<ConnectivityManagerImpl>;
-
 template<class ImplClass>
 const char * GenericConnectivityManagerImpl_BLE<ImplClass>::_WoBLEServiceModeToStr(ConnectivityManager::WoBLEServiceMode mode)
 {
@@ -51,6 +48,9 @@ const char * GenericConnectivityManagerImpl_BLE<ImplClass>::_WoBLEServiceModeToS
         return "(unknown)";
     }
 }
+
+// Fully instantiate the template class in whatever compilation unit includes this file.
+template class GenericConnectivityManagerImpl_BLE<ConnectivityManagerImpl>;
 
 } // namespace Internal
 } // namespace DeviceLayer

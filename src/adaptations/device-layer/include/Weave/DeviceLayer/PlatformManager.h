@@ -24,6 +24,9 @@
 #ifndef PLATFORM_MANAGER_H
 #define PLATFORM_MANAGER_H
 
+#include <SystemLayer/SystemLayer.h>
+#include <SystemLayer/SystemPacketBuffer.h>
+#include <Weave/Core/WeaveError.h>
 #include <Weave/DeviceLayer/WeaveDeviceEvent.h>
 
 namespace nl {
@@ -55,6 +58,7 @@ class BLEManagerImpl;
 template<class> class GenericConfigurationManagerImpl;
 template<class> class GenericPlatformManagerImpl;
 template<class> class GenericPlatformManagerImpl_FreeRTOS;
+template<class> class GenericPlatformManagerImpl_Fuchsia;
 template<class> class GenericConnectivityManagerImpl_Thread;
 template<class> class GenericThreadStackManagerImpl_OpenThread;
 template<class> class GenericThreadStackManagerImpl_OpenThread_LwIP;
@@ -103,7 +107,10 @@ private:
     template<class> friend class Internal::GenericThreadStackManagerImpl_OpenThread;
     template<class> friend class Internal::GenericThreadStackManagerImpl_OpenThread_LwIP;
     template<class> friend class Internal::GenericConfigurationManagerImpl;
+<<<<<<< HEAD
     // Parentheses used to fix clang parsing issue with these declarations
+=======
+>>>>>>> ef3b3fca... [weave] Add support for building adaptation layer
     friend ::nl::Weave::System::Error (::nl::Weave::System::Platform::Layer::PostEvent(::nl::Weave::System::Layer & aLayer, void * aContext, ::nl::Weave::System::Object & aTarget, ::nl::Weave::System::EventType aType, uintptr_t aArgument));
     friend ::nl::Weave::System::Error (::nl::Weave::System::Platform::Layer::DispatchEvents(::nl::Weave::System::Layer & aLayer, void * aContext));
     friend ::nl::Weave::System::Error (::nl::Weave::System::Platform::Layer::DispatchEvent(::nl::Weave::System::Layer & aLayer, void * aContext, ::nl::Weave::System::Event aEvent));
