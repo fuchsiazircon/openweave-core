@@ -158,9 +158,6 @@ inline WEAVE_ERROR GenericConfigurationManagerImpl<ImplClass>::_GetProductId(uin
     return WEAVE_NO_ERROR;
 }
 
-
-
-
 } // namespace Internal
 } // namespace DeviceLayer
 } // namespace Weave

@@ -50,9 +50,6 @@ const char sLogPrefix[] = "NetworkProvisioningServer: ";
 
 } // unnamed namespace
 
-// Fully instantiate the generic implementation class in whatever compilation unit includes this file.
-template class GenericNetworkProvisioningServerImpl<NetworkProvisioningServerImpl>;
-
 template<class ImplClass>
 void GenericNetworkProvisioningServerImpl<ImplClass>::_StartPendingScan()
 {
@@ -1102,6 +1099,9 @@ void GenericNetworkProvisioningServerImpl<ImplClass>::HandleConnectivityTestTime
 }
 
 #endif // WEAVE_DEVICE_CONFIG_ENABLE_WIFI_STATION || WEAVE_DEVICE_CONFIG_ENABLE_THREAD
+
+// Fully instantiate the generic implementation class in whatever compilation unit includes this file.
+template class GenericNetworkProvisioningServerImpl<NetworkProvisioningServerImpl>;
 
 } // namespace Internal
 } // namespace DeviceLayer

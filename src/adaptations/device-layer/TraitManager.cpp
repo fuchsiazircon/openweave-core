@@ -845,4 +845,9 @@ nl::Weave::Profiles::DataManagement::SubscriptionEngine * nl::Weave::Profiles::D
     return &WdmSubscriptionEngine;
 }
 
+#else
+#include <Weave/Profiles/data-management/Current/DataManagement.h>
+nl::Weave::Profiles::DataManagement::SubscriptionEngine * nl::Weave::Profiles::DataManagement::SubscriptionEngine::GetInstance() {
+    return nullptr;
+}
 #endif // WEAVE_DEVICE_CONFIG_ENABLE_TRAIT_MANAGER

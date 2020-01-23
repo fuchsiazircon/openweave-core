@@ -24,6 +24,9 @@
 #ifndef PLATFORM_MANAGER_H
 #define PLATFORM_MANAGER_H
 
+#include <SystemLayer/SystemLayer.h>
+#include <SystemLayer/SystemPacketBuffer.h>
+#include <Weave/Core/WeaveError.h>
 #include <Weave/DeviceLayer/WeaveDeviceEvent.h>
 
 namespace nl {
@@ -55,6 +58,7 @@ class BLEManagerImpl;
 template<class> class GenericConfigurationManagerImpl;
 template<class> class GenericPlatformManagerImpl;
 template<class> class GenericPlatformManagerImpl_FreeRTOS;
+template<class> class GenericPlatformManagerImpl_Fuchsia;
 template<class> class GenericConnectivityManagerImpl_Thread;
 template<class> class GenericThreadStackManagerImpl_OpenThread;
 template<class> class GenericThreadStackManagerImpl_OpenThread_LwIP;
