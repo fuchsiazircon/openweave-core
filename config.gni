@@ -20,7 +20,7 @@ declare_args() {
   weave_with_nlfaultinjection = false
 
   # Tells openweave to support Verhoeff checksum.
-  weave_with_verhoeff = false
+  weave_with_verhoeff = true
 
   # Tells openweave to build WARM libraries.
   weave_build_warm = true

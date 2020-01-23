@@ -33,6 +33,7 @@ class NetworkProvisioningServerImpl;
 template<class> class GenericNetworkProvisioningServerImpl;
 template<class> class GenericPlatformManagerImpl;
 template<class> class GenericPlatformManagerImpl_FreeRTOS;
+template<class> class GenericPlatformManagerImpl_Fuchsia;
 } // namespace Internal
 
 class ConnectivityManagerImpl;

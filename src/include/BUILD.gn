@@ -3,19 +3,23 @@
 # found in the LICENSE file.
 import("//third_party/openweave-core/config.gni")
 
+# Public compilation flags for external users of OpenWeave.
+config("public") {
+  include_dirs = [ "$target_gen_dir" ]
+  cflags = [ "-includeBuildConfig.h" ]
+}
+
 # Common compilation flags for all components in OpenWeave.
 config("fuchsia") {
-  include_dirs = [
-    "$target_gen_dir",
-    "//third_party/nlassert/include",
-    "//third_party/nlassert/stdc",
-    "//third_party/nlio/include",
-    "//third_party/openssl-ecjpake",
-  ]
+  configs = [ ":public" ]
   # Temporarily adding ignore cases for openweave warnings.
   cflags = [
     "-Wno-error=ignored-qualifiers",
     "-Wno-error=missing-field-initializers",
+    "-Wno-error=sign-compare",
+    "-Wno-error=tautological-constant-out-of-range-compare",
+    "-Wno-error=unused-const-variable",
+    "-Wno-error=unused-function",
     "-Wno-error=unused-private-field",
   ]
 }
@@ -65,6 +69,7 @@ openweave_headers("ProjectConfig") {
   sources = [
     "BleProjectConfig.h",
     "SystemProjectConfig.h",
+    "WarmProjectConfig.h",
     "WeaveProjectConfig.h",
   ]
 }
@@ -419,6 +424,8 @@ openweave_headers("WeaveProfiles_data_management_current") {
     "TraitData.h",
     "TraitCatalog.h",
     "TraitPathStore.h",
+    "SingleResourceTraitCatalog.h",
+    "SingleResourceTraitCatalog.ipp",
     "SubscriptionEngine.h",
     "SubscriptionClient.h",
     "SubscriptionHandler.h",
@@ -661,6 +668,118 @@ group("WeaveProfiles_headers") {
   }
 }
 
+openweave_headers("DeviceLayer_common") {
+  source_dirstem = "src/adaptations/device-layer/include/Weave/DeviceLayer"
+  dest_dirstem = "Weave/DeviceLayer"
+  sources = [
+    "ConfigurationManager.h",
+    "ConnectivityManager.h",
+    "GeneralUtils.h",
+    "NetworkTelemetryManager.h",
+    "PlatformManager.h",
+    "SoftwareUpdateManager.h",
+    "TimeSyncManager.h",
+    "TraitManager.h",
+    "WeaveDeviceConfig.h",
+    "WeaveDeviceError.h",
+    "WeaveDeviceEvent.h",
+    "WeaveDeviceLayer.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_internal") {
+  source_dirstem = "src/adaptations/device-layer/include/Weave/DeviceLayer/internal"
+  dest_dirstem = "Weave/DeviceLayer/internal"
+  sources = [
+    "BLEManager.h",
+    "DeviceControlServer.h",
+    "DeviceDescriptionServer.h",
+    "DeviceIdentityTraitDataSource.h",
+    "DeviceNetworkInfo.h",
+    "EchoServer.h",
+    "EventLogging.h",
+    "FabricProvisioningServer.h",
+    "FactoryProvisioning.h",
+    "FactoryProvisioning.ipp",
+    "GenericConnectivityManagerImpl.h",
+    "GenericConnectivityManagerImpl_BLE.h",
+    "GenericConnectivityManagerImpl_BLE.ipp",
+    "GenericConnectivityManagerImpl_NoBLE.h",
+    "GenericConnectivityManagerImpl_Thread.h",
+    "GenericConnectivityManagerImpl_Thread.ipp",
+    "GenericConnectivityManagerImpl_NoThread.h",
+    "GenericConnectivityManagerImpl_NoWiFi.h",
+    "GenericConfigurationManagerImpl.h",
+    "GenericConfigurationManagerImpl.ipp",
+    "GenericNetworkProvisioningServerImpl.h",
+    "GenericNetworkProvisioningServerImpl.ipp",
+    "GenericPlatformManagerImpl.h",
+    "GenericPlatformManagerImpl.ipp",
+    "GenericSoftwareUpdateManagerImpl.h",
+    "GenericSoftwareUpdateManagerImpl.ipp",
+    "GenericSoftwareUpdateManagerImpl_BDX.h",
+    "GenericSoftwareUpdateManagerImpl_BDX.ipp",
+    "NetworkProvisioningServer.h",
+    "ServiceDirectoryManager.h",
+    "ServiceProvisioningServer.h",
+    "ServiceTunnelAgent.h",
+    "WeaveDeviceLayerInternal.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_trait_support_firmware") {
+  source_dirstem = "src/adaptations/device-layer/trait-support"
+  dest_dirstem = "nest/trait/firmware"
+  sources = [
+    "nest/trait/firmware/SoftwareUpdateTrait.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_trait_support_network") {
+  source_dirstem = "src/adaptations/device-layer/trait-support"
+  dest_dirstem = "nest/trait/network"
+  sources = [
+    "nest/trait/network/TelemetryNetworkTrait.h",
+    "nest/trait/network/TelemetryNetworkWifiTrait.h",
+    "nest/trait/network/TelemetryNetworkWpanTrait.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_trait_support_common") {
+  source_dirstem = "src/adaptations/device-layer/trait-support"
+  dest_dirstem = "weave/common"
+  sources = [
+    "weave/common/ProfileSpecificStatusCodeStructSchema.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_trait_support_description") {
+  source_dirstem = "src/adaptations/device-layer/trait-support"
+  dest_dirstem = "weave/trait/description"
+  sources = [
+    "weave/trait/description/DeviceIdentityTrait.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_trait_support_telemetry") {
+  source_dirstem = "src/adaptations/device-layer/trait-support"
+  dest_dirstem = "weave/trait/telemetry/tunnel"
+  sources = [
+    "weave/trait/telemetry/tunnel/TelemetryTunnelTrait.h",
+  ]
+}
+
+group("DeviceLayer_headers") {
+  public_deps = [
+    ":DeviceLayer_common_headers",
+    ":DeviceLayer_trait_support_firmware_headers",
+    ":DeviceLayer_trait_support_network_headers",
+    ":DeviceLayer_trait_support_common_headers",
+    ":DeviceLayer_trait_support_description_headers",
+    ":DeviceLayer_trait_support_telemetry_headers",
+  ]
+}
+
 # Set of public headers for libraries within OpenWeave.
 group("public_headers") {
   public_deps = [
@@ -674,6 +793,16 @@ group("public_headers") {
     ":WeaveSupport_headers",
     ":WeaveProfiles_headers",
     ":InetLayer_headers",
+    ":DeviceLayer_headers",
+  ]
+}
+
+group("common") {
+  public_deps = [
+    ":public_headers",
     "//third_party/boringssl",
+    "//third_party/nlassert",
+    "//third_party/nlio",
+    "//third_party/openssl-ecjpake",
   ]
 }

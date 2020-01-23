@@ -28,6 +28,7 @@
 
 #include <Weave/DeviceLayer/internal/WeaveDeviceLayerInternal.h>
 #include <Weave/DeviceLayer/internal/GenericConfigurationManagerImpl.h>
+#include <Weave/DeviceLayer/ConnectivityManager.h>
 #include <BleLayer/WeaveBleServiceData.h>
 #include <Weave/Support/Base64.h>
 
@@ -41,7 +42,6 @@ namespace DeviceLayer {
 namespace Internal {
 
 // Fully instantiate the generic implementation class in whatever compilation unit includes this file.
-template class GenericConfigurationManagerImpl<ConfigurationManagerImpl>;
 
 template<class ImplClass>
 WEAVE_ERROR GenericConfigurationManagerImpl<ImplClass>::_Init()
@@ -1149,6 +1149,7 @@ void GenericConfigurationManagerImpl<ImplClass>::LogDeviceConfig()
 }
 
 #endif // WEAVE_PROGRESS_LOGGING
+template class GenericConfigurationManagerImpl<ConfigurationManagerImpl>;
 
 } // namespace Internal
 } // namespace DeviceLayer
