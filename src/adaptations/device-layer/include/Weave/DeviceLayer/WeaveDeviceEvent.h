@@ -25,6 +25,10 @@
 #ifndef WEAVE_DEVICE_EVENT_H
 #define WEAVE_DEVICE_EVENT_H
 
+#include <BleLayer/BleConfig.h>
+#include <SystemLayer/SystemPacketBuffer.h>
+#include <Weave/Core/WeaveFabricState.h>
+
 namespace nl {
 namespace Weave {
 namespace DeviceLayer {

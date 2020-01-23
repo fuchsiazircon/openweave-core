@@ -398,10 +398,10 @@
 #define SYSTEM_PROJECT_CONFIG_INCLUDE <SystemProjectConfig.h>
 
 /* Path to WARM platform config header file */
-/* #undef WARM_PLATFORM_CONFIG_INCLUDE */
+/* #define WARM_PLATFORM_CONFIG_INCLUDE <WarmPlatformConfig.h> */
 
 /* Path to WARM platform config header file */
-/* #undef WARM_PROJECT_CONFIG_INCLUDE */
+#define WARM_PROJECT_CONFIG_INCLUDE <WarmProjectConfig.h>
 
 /* Define to 1 to use the legacy WDM profile. */
 #define WEAVE_CONFIG_LEGACY_WDM 0
@@ -410,7 +410,7 @@
 /* #undef WEAVE_CONFIG_TUNNEL_FAILOVER_SUPPORTED */
 
 /* Target platform name for OpenWeave Device Layer. */
-#define WEAVE_DEVICE_LAYER_TARGET NONE
+#define WEAVE_DEVICE_LAYER_TARGET Fuchsia
 
 /* Define to 1 if you want to build the OpenWeave Device Layer for the
    Espressif ESP32. */
@@ -421,7 +421,7 @@
 #define WEAVE_DEVICE_LAYER_TARGET_NRF5 0
 
 /* Path to Weave Device Layer platform config header file */
-/* #undef WEAVE_DEVICE_PLATFORM_CONFIG_INCLUDE */
+#define WEAVE_DEVICE_PLATFORM_CONFIG_INCLUDE <Weave/DeviceLayer/Fuchsia/WeaveDevicePlatformConfig.h>
 
 /* Path to Weave Device Layer platform config header file */
 /* #undef WEAVE_DEVICE_PROJECT_CONFIG_INCLUDE */
