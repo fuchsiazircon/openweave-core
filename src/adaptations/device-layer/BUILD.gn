@@ -1,0 +1,52 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+import("//third_party/openweave-core/config.gni")
+
+source_set("DeviceLayer") {
+  top_builddir = rebase_path("//third_party/openweave-core")
+  sources = [
+    "$top_builddir/src/adaptations/device-layer/CASEAuth.cpp",
+    "$top_builddir/src/adaptations/device-layer/DeviceControlServer.cpp",
+    "$top_builddir/src/adaptations/device-layer/DeviceDescriptionServer.cpp",
+    "$top_builddir/src/adaptations/device-layer/DeviceIdentityTraitDataSource.cpp",
+    "$top_builddir/src/adaptations/device-layer/DeviceNetworkInfo.cpp",
+    "$top_builddir/src/adaptations/device-layer/EchoServer.cpp",
+    "$top_builddir/src/adaptations/device-layer/EventLogging.cpp",
+    "$top_builddir/src/adaptations/device-layer/FabricProvisioningServer.cpp",
+    "$top_builddir/src/adaptations/device-layer/GeneralUtils.cpp",
+    "$top_builddir/src/adaptations/device-layer/Globals.cpp",
+    "$top_builddir/src/adaptations/device-layer/NetworkTelemetryManager.cpp",
+    "$top_builddir/src/adaptations/device-layer/PersistedStorage.cpp",
+    "$top_builddir/src/adaptations/device-layer/ServiceDirectoryManager.cpp",
+    "$top_builddir/src/adaptations/device-layer/ServiceProvisioningServer.cpp",
+    "$top_builddir/src/adaptations/device-layer/ServiceTunnelAgent.cpp",
+    "$top_builddir/src/adaptations/device-layer/SystemEventSupport.cpp",
+    "$top_builddir/src/adaptations/device-layer/SystemTimerSupport.cpp",
+    "$top_builddir/src/adaptations/device-layer/TestDeviceIds.cpp",
+    "$top_builddir/src/adaptations/device-layer/TimeSyncManager.cpp",
+    "$top_builddir/src/adaptations/device-layer/TraitManager.cpp",
+    "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/firmware/SoftwareUpdateTrait.cpp",
+    "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkTrait.cpp",
+    "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkWifiTrait.cpp",
+    "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkWpanTrait.cpp",
+    "$top_builddir/src/adaptations/device-layer/trait-support/weave/common/ProfileSpecificStatusCodeStructSchema.cpp",
+    "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/description/DeviceIdentityTrait.cpp",
+    "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/telemetry/tunnel/TelemetryTunnelTrait.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/BLEManagerImpl.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/ConfigurationManagerImpl.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/ConnectivityManagerImpl.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/Entropy.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/FuchsiaConfig.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/GroupKeyStoreImpl.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/NetworkProvisioningServerImpl.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/PlatformManagerImpl.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/ProfileSupport.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/SoftwareUpdateManagerImpl.cpp",
+    "$top_builddir/src/adaptations/device-layer/Fuchsia/WarmSupport.cpp",
+  ]
+  configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
+  public_deps = [ "//third_party/openweave-core/src/include:DeviceLayer_internal_headers" ]
+  public_deps += [ "//third_party/openweave-core/src/include:public_headers" ]
+}
+

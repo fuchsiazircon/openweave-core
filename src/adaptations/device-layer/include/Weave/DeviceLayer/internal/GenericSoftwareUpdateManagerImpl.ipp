@@ -54,9 +54,6 @@ using namespace ::nl::Weave::Profiles::SoftwareUpdate;
 using namespace ::Schema::Nest::Trait::Firmware;
 using namespace ::Schema::Nest::Trait::Firmware::SoftwareUpdateTrait;
 
-// Fully instantiate the generic implementation class in whatever compilation unit includes this file.
-template class GenericSoftwareUpdateManagerImpl<SoftwareUpdateManagerImpl>;
-
 template<class ImplClass>
 void GenericSoftwareUpdateManagerImpl<ImplClass>::DoInit()
 {
@@ -1304,6 +1301,9 @@ WEAVE_ERROR GenericSoftwareUpdateManagerImpl<ImplClass>::InstallImage(void)
 {
     return WEAVE_ERROR_NOT_IMPLEMENTED;
 }
+
+// Fully instantiate the generic implementation class in whatever compilation unit includes this file.
+template class GenericSoftwareUpdateManagerImpl<SoftwareUpdateManagerImpl>;
 
 } // namespace Internal
 } // namespace DeviceLayer

@@ -23,6 +23,11 @@ static_library("Warm") {
   deps = [ "src/warm:Warm" ]
 }
 
+# Standalone library for DeviceLayer.
+static_library("DeviceLayer") {
+  deps = [ "src/adaptations/device-layer:DeviceLayer" ]
+}
+
 source_set("Weave") {
   deps = [
     "src/ble:BleLayer",
@@ -31,6 +36,8 @@ source_set("Weave") {
     "src/lib/core:WeaveCore",
     "src/lib/support:WeaveSupport",
     "src/lib/profiles:WeaveProfiles",
+    "//third_party/boringssl",
+    "//third_party/openssl-ecjpake",
   ]
   if (weave_build_warm) {
     deps += [ "src/warm:Warm" ]
@@ -39,3 +46,7 @@ source_set("Weave") {
   public_deps = [ "//third_party/openweave-core/src/include:public_headers" ]
 }
 
+group("openweave-core") {
+  deps = [ "src/adaptations/device-layer:DeviceLayer" ]
+  public_deps = [ ":Weave" ]
+}

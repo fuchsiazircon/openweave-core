@@ -16,7 +16,11 @@ config("fuchsia") {
   cflags = [
     "-Wno-error=ignored-qualifiers",
     "-Wno-error=missing-field-initializers",
+    "-Wno-error=sign-compare",
+    "-Wno-error=unused-const-variable",
+    "-Wno-error=unused-function",
     "-Wno-error=unused-private-field",
+    #"-E",
   ]
 }
 
@@ -631,8 +635,8 @@ group("WeaveProfiles_headers") {
     ":WeaveProfiles_bulk_data_transfer_development_headers",
     ":WeaveProfiles_bulk_data_transfer_headers",
     ":WeaveProfiles_common_headers",
-    ":WeaveProfiles_data_management_headers",
-    ":WeaveProfiles_data_management_current_headers",
+    #":WeaveProfiles_data_management_headers",
+    #":WeaveProfiles_data_management_current_headers",
     ":WeaveProfiles_device_control_headers",
     ":WeaveProfiles_device_description_headers",
     ":WeaveProfiles_echo_headers",
@@ -661,6 +665,139 @@ group("WeaveProfiles_headers") {
   }
 }
 
+openweave_headers("DeviceLayer_common") {
+  source_dirstem = "src/adaptations/device-layer/include/Weave/DeviceLayer"
+  dest_dirstem = "Weave/DeviceLayer"
+  sources = [
+    "ConfigurationManager.h",
+    "ConnectivityManager.h",
+    "GeneralUtils.h",
+    "NetworkTelemetryManager.h",
+    "PlatformManager.h",
+    "SoftwareUpdateManager.h",
+    "TimeSyncManager.h",
+    "TraitManager.h",
+    "WeaveDeviceConfig.h",
+    "WeaveDeviceError.h",
+    "WeaveDeviceEvent.h",
+    "WeaveDeviceLayer.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_internal") {
+  source_dirstem = "src/adaptations/device-layer/include/Weave/DeviceLayer/internal"
+  dest_dirstem = "Weave/DeviceLayer/internal"
+  sources = [
+    "BLEManager.h",
+    "DeviceControlServer.h",
+    "DeviceDescriptionServer.h",
+    "DeviceIdentityTraitDataSource.h",
+    "DeviceNetworkInfo.h",
+    "EchoServer.h",
+    "EventLogging.h",
+    "FabricProvisioningServer.h",
+    "FactoryProvisioning.h",
+    "FactoryProvisioning.ipp",
+    "GenericConnectivityManagerImpl.h",
+    "GenericConnectivityManagerImpl_BLE.h",
+    "GenericConnectivityManagerImpl_BLE.ipp",
+    "GenericConnectivityManagerImpl_NoBLE.h",
+    "GenericConnectivityManagerImpl_Thread.h",
+    "GenericConnectivityManagerImpl_Thread.ipp",
+    "GenericConnectivityManagerImpl_NoThread.h",
+    "GenericConnectivityManagerImpl_NoWiFi.h",
+    "GenericConfigurationManagerImpl.h",
+    "GenericConfigurationManagerImpl.ipp",
+    "GenericNetworkProvisioningServerImpl.h",
+    "GenericNetworkProvisioningServerImpl.ipp",
+    "GenericPlatformManagerImpl.h",
+    "GenericPlatformManagerImpl.ipp",
+    "GenericSoftwareUpdateManagerImpl.h",
+    "GenericSoftwareUpdateManagerImpl.ipp",
+    "GenericSoftwareUpdateManagerImpl_BDX.h",
+    "GenericSoftwareUpdateManagerImpl_BDX.ipp",
+    "NetworkProvisioningServer.h",
+    "ServiceDirectoryManager.h",
+    "ServiceProvisioningServer.h",
+    "ServiceTunnelAgent.h",
+    "WeaveDeviceLayerInternal.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_trait_support_firmware") {
+  source_dirstem = "src/adaptations/device-layer/trait-support"
+  dest_dirstem = "nest/trait/firmware"
+  sources = [
+    "nest/trait/firmware/SoftwareUpdateTrait.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_trait_support_network") {
+  source_dirstem = "src/adaptations/device-layer/trait-support"
+  dest_dirstem = "nest/trait/network"
+  sources = [
+    "nest/trait/network/TelemetryNetworkTrait.h",
+    "nest/trait/network/TelemetryNetworkWifiTrait.h",
+    "nest/trait/network/TelemetryNetworkWpanTrait.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_trait_support_common") {
+  source_dirstem = "src/adaptations/device-layer/trait-support"
+  dest_dirstem = "weave/common"
+  sources = [
+    "weave/common/ProfileSpecificStatusCodeStructSchema.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_trait_support_description") {
+  source_dirstem = "src/adaptations/device-layer/trait-support"
+  dest_dirstem = "weave/trait/description"
+  sources = [
+    "weave/trait/description/DeviceIdentityTrait.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_trait_support_telemetry") {
+  source_dirstem = "src/adaptations/device-layer/trait-support"
+  dest_dirstem = "weave/trait/telemetry/tunnel"
+  sources = [
+    "weave/trait/telemetry/tunnel/TelemetryTunnelTrait.h",
+  ]
+}
+
+openweave_headers("DeviceLayer_fuchsia") {
+  source_dirstem = "src/adaptations/device-layer/include/Weave/DeviceLayer/Fuchsia"
+  dest_dirstem = "Weave/DeviceLayer/Fuchsia"
+  sources = [
+    "BLEManagerImpl.h",
+    "ConfigurationManagerImpl.h",
+    "ConnectivityManagerImpl.h",
+    "GenericPlatformManagerImpl_Fuchsia.h",
+    "GenericPlatformManagerImpl_Fuchsia.ipp",
+    "GroupKeyStoreImpl.h",
+    "FuchsiaConfig.h",
+    "NetworkProvisioningServerImpl.h",
+    "PlatformManagerImpl.h",
+    "SoftwareUpdateManagerImpl.h",
+    "WarmPlatformConfig.h",
+    "WeaveDevicePlatformConfig.h",
+    "WeaveDevicePlatformEvent.h",
+  ]
+}
+
+group("DeviceLayer_headers") {
+  public_deps = [
+    ":DeviceLayer_common_headers",
+    ":DeviceLayer_trait_support_firmware_headers",
+    ":DeviceLayer_trait_support_network_headers",
+    ":DeviceLayer_trait_support_common_headers",
+    ":DeviceLayer_trait_support_description_headers",
+    ":DeviceLayer_trait_support_telemetry_headers",
+    ":DeviceLayer_fuchsia_headers",
+  ]
+}
+
 # Set of public headers for libraries within OpenWeave.
 group("public_headers") {
   public_deps = [
@@ -674,6 +811,7 @@ group("public_headers") {
     ":WeaveSupport_headers",
     ":WeaveProfiles_headers",
     ":InetLayer_headers",
+    ":DeviceLayer_headers",
     "//third_party/boringssl",
   ]
 }

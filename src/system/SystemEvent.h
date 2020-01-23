@@ -78,5 +78,28 @@ static inline bool IsEventOfType(EventType aType)
 } // namespace Weave
 } // namespace nl
 
+#else
+
+namespace nl {
+namespace Weave {
+namespace DeviceLayer {
+struct WeaveDeviceEvent;
+} // struct WeaveDeviceEvent;
+namespace System {
+
+typedef int EventType;
+typedef const struct ::nl::Weave::DeviceLayer::WeaveDeviceEvent * Event;
+
+enum
+{
+    kEvent_ReleaseObj   = (0), /**< The event for the drop of a SystemLayer object */
+    kEvent_ScheduleWork = (1), /**< The event for scheduling work on the System Layer's thread. */
+};
+
+} // namespace System
+} // namespace Weave
+} // namespace nl
+
+
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 #endif // defined(SYSTEMEVENT_H)
