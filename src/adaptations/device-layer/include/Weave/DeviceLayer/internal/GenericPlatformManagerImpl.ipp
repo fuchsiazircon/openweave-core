@@ -45,9 +45,6 @@ namespace Weave {
 namespace DeviceLayer {
 namespace Internal {
 
-// Fully instantiate the generic implementation class in whatever compilation unit includes this file.
-template class GenericPlatformManagerImpl<PlatformManagerImpl>;
-
 extern WEAVE_ERROR InitCASEAuthDelegate();
 extern WEAVE_ERROR InitEntropy();
 
@@ -395,9 +392,10 @@ void GenericPlatformManagerImpl<ImplClass>::DispatchEventToSystemLayer(const Wea
     WEAVE_ERROR err = WEAVE_NO_ERROR;
 
     // Invoke the System Layer's event handler function.
-    err = SystemLayer.HandleEvent(*event->WeaveSystemLayerEvent.Target,
-                                  event->WeaveSystemLayerEvent.Type,
-                                  event->WeaveSystemLayerEvent.Argument);
+    // err = SystemLayer.HandleEvent(*event->WeaveSystemLayerEvent.Target,
+    //                               event->WeaveSystemLayerEvent.Type,
+    //                               event->WeaveSystemLayerEvent.Argument);
+    err = WEAVE_ERROR_NOT_IMPLEMENTED;
     if (err != WEAVE_SYSTEM_NO_ERROR)
     {
         WeaveLogError(DeviceLayer, "Error handling Weave System Layer event (type %d): %s",
@@ -479,6 +477,9 @@ void GenericPlatformManagerImpl<ImplClass>::HandleMessageLayerActivityChanged(bo
 #endif
     }
 }
+
+// Fully instantiate the generic implementation class in whatever compilation unit includes this file.
+template class GenericPlatformManagerImpl<PlatformManagerImpl>;
 
 } // namespace Internal
 } // namespace DeviceLayer
