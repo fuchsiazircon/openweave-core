@@ -336,6 +336,7 @@ WEAVE_ERROR WeaveCertProvEngine::ProcessGetCertificateResponse(PacketBuffer * ms
         relatedCertsLen = writer.GetLengthWritten() - certLen;
 
         err = reader.Next();
+        VerifyOrExit(err == WEAVE_END_OF_TLV, err = WEAVE_ERROR_UNEXPECTED_TLV_ELEMENT);
     }
 
     err = reader.VerifyEndOfContainer();
@@ -580,7 +581,7 @@ void WeaveCertProvEngine::HandleResponse(ExchangeContext * ec, const IPPacketInf
         outParam.Clear();
         inParam.Source = client;
 
-        if (statusReport.mStatusCode == Security::kStatusCode_NoNewCertRequired)
+        if (statusReport.mStatusCode == Security::kStatusCode_NoNewOperationalCertRequired)
         {
             inParam.ResponseReceived.ReplaceCert = false;
 
