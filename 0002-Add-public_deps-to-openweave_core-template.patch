@@ -1,0 +1,35 @@
+From c4869c7eab9480a3587ca78f62b0fcec4537dade Mon Sep 17 00:00:00 2001
+From: Sundarajan Srinivasan <sundarsrini@google.com>
+Date: Wed, 12 Feb 2020 15:19:14 -0800
+Subject: [PATCH 2/2] Add public_deps to openweave_core template
+
+Change-Id: Ifdacf0c0280743983d58ac9b06f322637cbfc73b
+---
+ device-layer.gni | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/device-layer.gni b/device-layer.gni
+index c5568471..98dd1d9c 100644
+--- a/device-layer.gni
++++ b/device-layer.gni
+@@ -6,7 +6,7 @@ import("//third_party/openweave-core/config.gni")
+ template("openweave_adaptation_layer") {
+   top_builddir = rebase_path("//third_party/openweave-core")
+   source_set(target_name) {
+-    forward_variables_from(invoker, [ "sources", "public_configs" ])
++    forward_variables_from(invoker, [ "sources", "public_configs", "public_deps" ])
+     sources += [
+       "$top_builddir/src/adaptations/device-layer/CASEAuth.cpp",
+       "$top_builddir/src/adaptations/device-layer/DeviceControlServer.cpp",
+@@ -38,7 +38,7 @@ template("openweave_adaptation_layer") {
+     ]
+     configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
+     public_configs += [ ":" + target_name + "_openweave_config" ]
+-    public_deps = [ "//third_party/openweave-core/src/include:common" ]
++    public_deps += [ "//third_party/openweave-core/src/include:common" ]
+   }
+ 
+   config(target_name + "_openweave_config") {
+-- 
+2.25.0.265.gbab2e86ba0-goog
+

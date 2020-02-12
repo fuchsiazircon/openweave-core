@@ -1,0 +1,165 @@
+From 475a8789a01359f354aadbceb609f6ef966caa8a Mon Sep 17 00:00:00 2001
+From: Sundarajan Srinivasan <sundarsrini@google.com>
+Date: Wed, 12 Feb 2020 11:11:23 -0800
+Subject: [PATCH 1/2] Add constructors for device description and control
+
+Change-Id: Ib77c0f6540c1cb8e166e4889686443202b77cede
+---
+ .../device-layer/DeviceControlServer.cpp      | 15 +++++++++++++++
+ .../device-layer/DeviceDescriptionServer.cpp  | 19 +++++++++++++++++++
+ .../device-layer/FabricProvisioningServer.cpp | 16 ++++++++++++++++
+ .../internal/DeviceControlServer.h            |  1 +
+ .../internal/DeviceDescriptionServer.h        |  1 +
+ .../internal/FabricProvisioningServer.h       |  1 +
+ src/lib/core/WeaveConfig.h                    |  2 +-
+ src/lib/core/WeaveFabricState.cpp             |  2 +-
+ 8 files changed, 55 insertions(+), 2 deletions(-)
+
+diff --git a/src/adaptations/device-layer/DeviceControlServer.cpp b/src/adaptations/device-layer/DeviceControlServer.cpp
+index 13bf96ba..e4ece78a 100644
+--- a/src/adaptations/device-layer/DeviceControlServer.cpp
++++ b/src/adaptations/device-layer/DeviceControlServer.cpp
+@@ -51,6 +51,21 @@ exit:
+     return err;
+ }
+ 
++WEAVE_ERROR DeviceControlServer::Init(WeaveExchangeManager *exchangeMgr)
++{
++    WEAVE_ERROR err;
++
++    // Call init on the server base class.
++    err = ServerBaseClass::Init(exchangeMgr);
++    SuccessOrExit(err);
++
++    // Set the pointer to the delegate object.
++    SetDelegate(this);
++
++exit:
++    return err;
++}
++
+ bool DeviceControlServer::ShouldCloseConBeforeResetConfig(uint16_t resetFlags)
+ {
+     // Force connection closed on reset to factory defaults.
+diff --git a/src/adaptations/device-layer/DeviceDescriptionServer.cpp b/src/adaptations/device-layer/DeviceDescriptionServer.cpp
+index afe26243..b0264ead 100644
+--- a/src/adaptations/device-layer/DeviceDescriptionServer.cpp
++++ b/src/adaptations/device-layer/DeviceDescriptionServer.cpp
+@@ -51,6 +51,25 @@ exit:
+     return err;
+ }
+ 
++WEAVE_ERROR DeviceDescriptionServer::Init(WeaveExchangeManager *exchangeMgr)
++{
++    WEAVE_ERROR err;
++
++    // Call init on the server base class.
++    err = ServerBaseClass::Init(exchangeMgr);
++    SuccessOrExit(err);
++
++    // Set the pointer to the HandleIdentifyRequest function.
++    OnIdentifyRequestReceived = HandleIdentifyRequest;
++
++    // Initialize various members.
++    mUserSelectedModeEndTime = 0;
++    mUserSelectedModeTimeoutSec = WEAVE_DEVICE_CONFIG_USER_SELECTED_MODE_TIMEOUT_SEC;
++
++exit:
++    return err;
++}
++
+ bool DeviceDescriptionServer::IsUserSelectedModeActive(void)
+ {
+     if (mUserSelectedModeEndTime != 0)
+diff --git a/src/adaptations/device-layer/FabricProvisioningServer.cpp b/src/adaptations/device-layer/FabricProvisioningServer.cpp
+index cd6ccb20..f365b3ba 100644
+--- a/src/adaptations/device-layer/FabricProvisioningServer.cpp
++++ b/src/adaptations/device-layer/FabricProvisioningServer.cpp
+@@ -45,6 +45,22 @@ exit:
+     return err;
+ }
+ 
++WEAVE_ERROR FabricProvisioningServer::Init(WeaveExchangeManager *exchangeMgr)
++{
++    WEAVE_ERROR err;
++
++    // Call init on the server base class.
++    err = ServerBaseClass::Init(exchangeMgr);
++    SuccessOrExit(err);
++
++    // Set the pointer to the delegate object.
++    SetDelegate(this);
++
++exit:
++    return err;
++
++}
++
+ WEAVE_ERROR FabricProvisioningServer::HandleCreateFabric(void)
+ {
+     WEAVE_ERROR err;
+diff --git a/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/DeviceControlServer.h b/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/DeviceControlServer.h
+index d12cface..f49e6c57 100644
+--- a/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/DeviceControlServer.h
++++ b/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/DeviceControlServer.h
+@@ -46,6 +46,7 @@ public:
+     // ===== Members for internal use by other Device Layer components.
+ 
+     WEAVE_ERROR Init();
++    WEAVE_ERROR Init(WeaveExchangeManager *exchangeMgr);
+     void OnPlatformEvent(const WeaveDeviceEvent * event);
+ 
+     // ===== Members that override virtual methods on DeviceControlDelegate
+diff --git a/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/DeviceDescriptionServer.h b/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/DeviceDescriptionServer.h
+index 75906269..34fc0f00 100644
+--- a/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/DeviceDescriptionServer.h
++++ b/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/DeviceDescriptionServer.h
+@@ -45,6 +45,7 @@ public:
+     // ===== Members for internal use by other Device Layer components.
+ 
+     WEAVE_ERROR Init();
++    WEAVE_ERROR Init(WeaveExchangeManager *exchangeMgr);
+ 
+     bool IsUserSelectedModeActive(void);
+     void SetUserSelectedMode(bool val);
+diff --git a/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/FabricProvisioningServer.h b/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/FabricProvisioningServer.h
+index f91e567b..19ca418a 100644
+--- a/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/FabricProvisioningServer.h
++++ b/src/adaptations/device-layer/include/Weave/DeviceLayer/internal/FabricProvisioningServer.h
+@@ -46,6 +46,7 @@ public:
+     // ===== Members for internal use by other Device Layer components.
+ 
+     WEAVE_ERROR Init();
++    WEAVE_ERROR Init(WeaveExchangeManager *exchangeMgr);
+     void OnPlatformEvent(const WeaveDeviceEvent * event);
+     WEAVE_ERROR LeaveFabric(void);
+ 
+diff --git a/src/lib/core/WeaveConfig.h b/src/lib/core/WeaveConfig.h
+index be5eb530..22911c67 100644
+--- a/src/lib/core/WeaveConfig.h
++++ b/src/lib/core/WeaveConfig.h
+@@ -1718,7 +1718,7 @@
+  *
+  */
+ #ifndef WEAVE_CONFIG_REQUIRE_AUTH
+-#define WEAVE_CONFIG_REQUIRE_AUTH                           1
++#define WEAVE_CONFIG_REQUIRE_AUTH                           0
+ #endif // WEAVE_CONFIG_REQUIRE_AUTH
+ 
+ /**
+diff --git a/src/lib/core/WeaveFabricState.cpp b/src/lib/core/WeaveFabricState.cpp
+index 7c04e3e5..4c936910 100644
+--- a/src/lib/core/WeaveFabricState.cpp
++++ b/src/lib/core/WeaveFabricState.cpp
+@@ -231,7 +231,7 @@ WEAVE_ERROR WeaveFabricState::Init(GroupKeyStoreBase *groupKeyStore)
+     GroupKeyStore = groupKeyStore;
+ 
+     FabricId = kFabricIdNotSpecified;
+-    LocalNodeId = 1;
++    LocalNodeId = 50;
+     PairingCode = NULL;
+     DefaultSubnet = kWeaveSubnetId_PrimaryWiFi;
+     PeerCount = 0;
+-- 
+2.25.0.265.gbab2e86ba0-goog
+
