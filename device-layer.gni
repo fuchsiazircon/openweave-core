@@ -6,7 +6,7 @@ import("//third_party/openweave-core/config.gni")
 template("openweave_adaptation_layer") {
   top_builddir = rebase_path("//third_party/openweave-core")
   source_set(target_name) {
-    forward_variables_from(invoker, [ "sources", "public_configs" ])
+    forward_variables_from(invoker, "*")
     sources += [
       "$top_builddir/src/adaptations/device-layer/CASEAuth.cpp",
       "$top_builddir/src/adaptations/device-layer/DeviceControlServer.cpp",
@@ -36,9 +36,21 @@ template("openweave_adaptation_layer") {
       "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/description/DeviceIdentityTrait.cpp",
       "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/telemetry/tunnel/TelemetryTunnelTrait.cpp",
     ]
+    if (defined(invoker.sources)) {
+      sources += invoker.sources
+    }
     configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
+    if (defined(invoker.configs)) {
+      configs += invoker.configs
+    }
     public_configs += [ ":" + target_name + "_openweave_config" ]
+    if (defined(invoker.public_configs)) {
+      public_configs += invoker.public_configs
+    }
     public_deps = [ "//third_party/openweave-core/src/include:common" ]
+    if (defined(invoker.public_deps)) {
+      public_deps += invoker.public_deps
+    }
   }
 
   config(target_name + "_openweave_config") {
