@@ -6,39 +6,47 @@ import("//third_party/openweave-core/config.gni")
 template("openweave_adaptation_layer") {
   top_builddir = rebase_path("//third_party/openweave-core")
   source_set(target_name) {
-    forward_variables_from(invoker, [ "sources", "public_configs" ])
-    sources += [
-      "$top_builddir/src/adaptations/device-layer/CASEAuth.cpp",
-      "$top_builddir/src/adaptations/device-layer/DeviceControlServer.cpp",
-      "$top_builddir/src/adaptations/device-layer/DeviceDescriptionServer.cpp",
-      "$top_builddir/src/adaptations/device-layer/DeviceIdentityTraitDataSource.cpp",
-      "$top_builddir/src/adaptations/device-layer/DeviceNetworkInfo.cpp",
-      "$top_builddir/src/adaptations/device-layer/EchoServer.cpp",
-      "$top_builddir/src/adaptations/device-layer/EventLogging.cpp",
-      "$top_builddir/src/adaptations/device-layer/FabricProvisioningServer.cpp",
-      "$top_builddir/src/adaptations/device-layer/GeneralUtils.cpp",
-      "$top_builddir/src/adaptations/device-layer/Globals.cpp",
-      "$top_builddir/src/adaptations/device-layer/NetworkTelemetryManager.cpp",
-      "$top_builddir/src/adaptations/device-layer/PersistedStorage.cpp",
-      "$top_builddir/src/adaptations/device-layer/ServiceDirectoryManager.cpp",
-      "$top_builddir/src/adaptations/device-layer/ServiceProvisioningServer.cpp",
-      "$top_builddir/src/adaptations/device-layer/ServiceTunnelAgent.cpp",
-      "$top_builddir/src/adaptations/device-layer/SystemEventSupport.cpp",
-      "$top_builddir/src/adaptations/device-layer/SystemTimerSupport.cpp",
-      "$top_builddir/src/adaptations/device-layer/TestDeviceIds.cpp",
-      "$top_builddir/src/adaptations/device-layer/TimeSyncManager.cpp",
-      "$top_builddir/src/adaptations/device-layer/TraitManager.cpp",
-      "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/firmware/SoftwareUpdateTrait.cpp",
-      "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkTrait.cpp",
-      "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkWifiTrait.cpp",
-      "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkWpanTrait.cpp",
-      "$top_builddir/src/adaptations/device-layer/trait-support/weave/common/ProfileSpecificStatusCodeStructSchema.cpp",
-      "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/description/DeviceIdentityTrait.cpp",
-      "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/telemetry/tunnel/TelemetryTunnelTrait.cpp",
-    ]
-    configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
-    public_configs += [ ":" + target_name + "_openweave_config" ]
-    public_deps = [ "//third_party/openweave-core/src/include:common" ]
+    forward_variables_from(invoker, "*")
+    if (defined(invoker.sources)) {
+      sources += [
+        "$top_builddir/src/adaptations/device-layer/CASEAuth.cpp",
+        "$top_builddir/src/adaptations/device-layer/DeviceControlServer.cpp",
+        "$top_builddir/src/adaptations/device-layer/DeviceDescriptionServer.cpp",
+        "$top_builddir/src/adaptations/device-layer/DeviceIdentityTraitDataSource.cpp",
+        "$top_builddir/src/adaptations/device-layer/DeviceNetworkInfo.cpp",
+        "$top_builddir/src/adaptations/device-layer/EchoServer.cpp",
+        "$top_builddir/src/adaptations/device-layer/EventLogging.cpp",
+        "$top_builddir/src/adaptations/device-layer/FabricProvisioningServer.cpp",
+        "$top_builddir/src/adaptations/device-layer/GeneralUtils.cpp",
+        "$top_builddir/src/adaptations/device-layer/Globals.cpp",
+        "$top_builddir/src/adaptations/device-layer/NetworkTelemetryManager.cpp",
+        "$top_builddir/src/adaptations/device-layer/PersistedStorage.cpp",
+        "$top_builddir/src/adaptations/device-layer/ServiceDirectoryManager.cpp",
+        "$top_builddir/src/adaptations/device-layer/ServiceProvisioningServer.cpp",
+        "$top_builddir/src/adaptations/device-layer/ServiceTunnelAgent.cpp",
+        "$top_builddir/src/adaptations/device-layer/SystemEventSupport.cpp",
+        "$top_builddir/src/adaptations/device-layer/SystemTimerSupport.cpp",
+        "$top_builddir/src/adaptations/device-layer/TestDeviceIds.cpp",
+        "$top_builddir/src/adaptations/device-layer/TimeSyncManager.cpp",
+        "$top_builddir/src/adaptations/device-layer/TraitManager.cpp",
+        "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/firmware/SoftwareUpdateTrait.cpp",
+        "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkTrait.cpp",
+        "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkWifiTrait.cpp",
+        "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkWpanTrait.cpp",
+        "$top_builddir/src/adaptations/device-layer/trait-support/weave/common/ProfileSpecificStatusCodeStructSchema.cpp",
+        "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/description/DeviceIdentityTrait.cpp",
+        "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/telemetry/tunnel/TelemetryTunnelTrait.cpp",
+      ]
+    }
+    if (defined(invoker.configs)) {
+      configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
+    }
+    if (defined(invoker.public_configs)) {
+      public_configs += [ ":" + target_name + "_openweave_config" ]
+    }
+    if (defined(invoker.public_deps)) {
+      public_deps += [ "//third_party/openweave-core/src/include:common" ]
+    }
   }
 
   config(target_name + "_openweave_config") {
