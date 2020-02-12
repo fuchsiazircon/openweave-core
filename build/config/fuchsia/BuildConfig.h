@@ -421,7 +421,7 @@
 #define WEAVE_DEVICE_LAYER_TARGET_NRF5 0
 
 /* Path to Weave Device Layer platform config header file */
-#define WEAVE_DEVICE_PLATFORM_CONFIG_INCLUDE <Weave/DeviceLayer/Fuchsia/WeaveDevicePlatformConfig.h>
+/* #define WEAVE_DEVICE_PLATFORM_CONFIG_INCLUDE <Weave/DeviceLayer/Fuchsia/WeaveDevicePlatformConfig.h> */
 
 /* Path to Weave Device Layer platform config header file */
 /* #undef WEAVE_DEVICE_PROJECT_CONFIG_INCLUDE */
