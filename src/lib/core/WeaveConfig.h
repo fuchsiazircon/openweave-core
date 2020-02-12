@@ -1718,7 +1718,7 @@
  *
  */
 #ifndef WEAVE_CONFIG_REQUIRE_AUTH
-#define WEAVE_CONFIG_REQUIRE_AUTH                           1
+#define WEAVE_CONFIG_REQUIRE_AUTH                           0
 #endif // WEAVE_CONFIG_REQUIRE_AUTH
 
 /**

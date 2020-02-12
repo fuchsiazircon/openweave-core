@@ -231,7 +231,7 @@ WEAVE_ERROR WeaveFabricState::Init(GroupKeyStoreBase *groupKeyStore)
     GroupKeyStore = groupKeyStore;
 
     FabricId = kFabricIdNotSpecified;
-    LocalNodeId = 1;
+    LocalNodeId = 50;
     PairingCode = NULL;
     DefaultSubnet = kWeaveSubnetId_PrimaryWiFi;
     PeerCount = 0;

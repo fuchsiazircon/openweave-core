@@ -51,6 +51,25 @@ exit:
     return err;
 }
 
+WEAVE_ERROR DeviceDescriptionServer::Init(WeaveExchangeManager *exchangeMgr)
+{
+    WEAVE_ERROR err;
+
+    // Call init on the server base class.
+    err = ServerBaseClass::Init(exchangeMgr);
+    SuccessOrExit(err);
+
+    // Set the pointer to the HandleIdentifyRequest function.
+    OnIdentifyRequestReceived = HandleIdentifyRequest;
+
+    // Initialize various members.
+    mUserSelectedModeEndTime = 0;
+    mUserSelectedModeTimeoutSec = WEAVE_DEVICE_CONFIG_USER_SELECTED_MODE_TIMEOUT_SEC;
+
+exit:
+    return err;
+}
+
 bool DeviceDescriptionServer::IsUserSelectedModeActive(void)
 {
     if (mUserSelectedModeEndTime != 0)

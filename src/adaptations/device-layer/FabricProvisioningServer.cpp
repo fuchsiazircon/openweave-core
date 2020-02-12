@@ -45,6 +45,22 @@ exit:
     return err;
 }
 
+WEAVE_ERROR FabricProvisioningServer::Init(WeaveExchangeManager *exchangeMgr)
+{
+    WEAVE_ERROR err;
+
+    // Call init on the server base class.
+    err = ServerBaseClass::Init(exchangeMgr);
+    SuccessOrExit(err);
+
+    // Set the pointer to the delegate object.
+    SetDelegate(this);
+
+exit:
+    return err;
+
+}
+
 WEAVE_ERROR FabricProvisioningServer::HandleCreateFabric(void)
 {
     WEAVE_ERROR err;

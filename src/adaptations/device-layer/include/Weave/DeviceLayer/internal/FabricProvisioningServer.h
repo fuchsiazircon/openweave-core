@@ -46,6 +46,7 @@ public:
     // ===== Members for internal use by other Device Layer components.
 
     WEAVE_ERROR Init();
+    WEAVE_ERROR Init(WeaveExchangeManager *exchangeMgr);
     void OnPlatformEvent(const WeaveDeviceEvent * event);
     WEAVE_ERROR LeaveFabric(void);
 

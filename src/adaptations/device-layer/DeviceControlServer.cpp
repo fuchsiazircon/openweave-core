@@ -51,6 +51,21 @@ exit:
     return err;
 }
 
+WEAVE_ERROR DeviceControlServer::Init(WeaveExchangeManager *exchangeMgr)
+{
+    WEAVE_ERROR err;
+
+    // Call init on the server base class.
+    err = ServerBaseClass::Init(exchangeMgr);
+    SuccessOrExit(err);
+
+    // Set the pointer to the delegate object.
+    SetDelegate(this);
+
+exit:
+    return err;
+}
+
 bool DeviceControlServer::ShouldCloseConBeforeResetConfig(uint16_t resetFlags)
 {
     // Force connection closed on reset to factory defaults.
