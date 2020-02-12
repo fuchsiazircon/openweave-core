@@ -6,7 +6,7 @@ import("//third_party/openweave-core/config.gni")
 template("openweave_adaptation_layer") {
   top_builddir = rebase_path("//third_party/openweave-core")
   source_set(target_name) {
-    forward_variables_from(invoker, [ "sources", "public_configs" ])
+    forward_variables_from(invoker, [ "sources", "public_configs", "public_deps" ])
     sources += [
       "$top_builddir/src/adaptations/device-layer/CASEAuth.cpp",
       "$top_builddir/src/adaptations/device-layer/DeviceControlServer.cpp",
@@ -38,7 +38,7 @@ template("openweave_adaptation_layer") {
     ]
     configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
     public_configs += [ ":" + target_name + "_openweave_config" ]
-    public_deps = [ "//third_party/openweave-core/src/include:common" ]
+    public_deps += [ "//third_party/openweave-core/src/include:common" ]
   }
 
   config(target_name + "_openweave_config") {
