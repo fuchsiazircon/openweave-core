@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a20a5a2e_3f8effb3",
+        "filename": "device-layer.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-02-13T22:10:46Z",
+      "side": 1,
+      "message": "Rather than add these every time, let\u0027s forward all the invoker variables and simply do:\n\nsources \u003d [ .. ]\nif defined(invoker.sources) {\n  sources +\u003d invoker.sources\n};",
+      "revId": "a6cb9a6be084369d4a1dc05264151ca45a7987c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
