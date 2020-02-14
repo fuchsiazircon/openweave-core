@@ -21,6 +21,7 @@ config("fuchsia") {
     "-Wno-error=unused-const-variable",
     "-Wno-error=unused-function",
     "-Wno-error=unused-private-field",
+    "-Wno-error=nonportable-include-path",
   ]
 }
 
