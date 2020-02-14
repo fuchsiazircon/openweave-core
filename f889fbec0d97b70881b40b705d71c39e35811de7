@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57721ad2_de4a84b1",
+        "filename": "device-layer.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-02-14T20:19:08Z",
+      "side": 1,
+      "message": "If you are explicitly checking the `defined` state on invoker.some_array, then you should do:\nsources \u003d [ ... ]\nif (defined(invoker.sources)) { sources +\u003d invoker.sources }",
+      "revId": "f889fbec0d97b70881b40b705d71c39e35811de7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
