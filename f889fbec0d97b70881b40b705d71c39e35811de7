@@ -16,6 +16,24 @@
       "revId": "f889fbec0d97b70881b40b705d71c39e35811de7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0208bd_bc283ac7",
+        "filename": "device-layer.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-02-14T20:36:34Z",
+      "side": 1,
+      "message": "With that approach for each of sources, configs, i get the error, Replacing nonempty list. So if i try \n\nsources +\u003d [...]\nif (defined(invoker.sources)) { sources +\u003d invoker.sources }\n\nit works for all except for public_configs. I think we need to fix something in src/connectivity, before we do this.\n\n\nERROR at //src/connectivity/weave/adaptation/BUILD.gn:33:22: Duplicate item in list\n  public_configs \u003d [ \":adaptation_config\" ]\n                     ^-------------------\nSee //src/connectivity/weave/adaptation/BUILD.gn:33:22: This was the previous definition.\n  public_configs \u003d [ \":adaptation_config\" ]\n                     ^-------------------\nSee //src/connectivity/weave/adaptation/BUILD.gn:6:1: whence it was called.\nopenweave_adaptation_layer(\"adaptation\") {\n^-----------------------------------------\nSee //src/connectivity/weave/weavestack/BUILD.gn:17:5: which caused the file to be included.\n    \"//src/connectivity/weave/adaptation\",",
+      "parentUuid": "57721ad2_de4a84b1",
+      "revId": "f889fbec0d97b70881b40b705d71c39e35811de7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
