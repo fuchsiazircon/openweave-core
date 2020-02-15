@@ -1070,7 +1070,7 @@ protected:
     WEAVE_ERROR SendSyncRequest(bool * const rIsMessageSent, Contact * const aContact);
 
     void SetClientState(const ClientState state);
-    const char * const GetClientStateName(void) const;
+    const char * GetClientStateName(void) const;
 
     /// internal function to kick off an auto sync session
     void AutoSyncNow(void);

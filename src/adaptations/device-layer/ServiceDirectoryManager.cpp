@@ -165,7 +165,7 @@ WEAVE_ERROR EncodeRootDirectoryFromServiceConfig(const uint8_t * serviceConfig, 
 
         const ptrdiff_t remainingSpace = (rootDirBuf + rootDirBufSize) - p;
 
-        if (remainingSpace < encodedEntrySize)
+        if (remainingSpace < 0 || ((const size_t)remainingSpace) < encodedEntrySize)
         {
             VerifyOrExit(numHostPortEntries > 1, err = WEAVE_ERROR_BUFFER_TOO_SMALL);
             break;
