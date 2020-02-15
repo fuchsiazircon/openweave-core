@@ -179,7 +179,7 @@ int8_t TimeSyncNode::GetNextLikelihood(void) const
 }
 #endif // WEAVE_CONFIG_TIME_CLIENT_FABRIC_LOCAL_DISCOVERY
 
-const char * const TimeSyncNode::GetClientStateName() const
+const char * TimeSyncNode::GetClientStateName() const
 {
     const char * stateName = NULL;
 

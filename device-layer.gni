@@ -59,7 +59,10 @@ template("openweave_adaptation_layer") {
   }
 
   config(target_name + "_openweave_config") {
-    include_dirs = [ "$top_builddir/src/adaptations/device-layer/include" ]
+    include_dirs = [
+      "$top_builddir/src/adaptations/device-layer/include",
+      "$top_builddir/src/adaptations/device-layer/trait-support",
+    ]
     if (defined(invoker.include_dirs)) {
       include_dirs += invoker.include_dirs
     }

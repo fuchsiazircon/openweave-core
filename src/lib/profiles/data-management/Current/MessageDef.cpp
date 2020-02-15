@@ -1904,7 +1904,7 @@ WEAVE_ERROR Event::Parser::CheckSchemaValidity(void) const
         bool Data : 1;
     };
 
-    TagPresence tagPresence = { 0 };
+    TagPresence tagPresence = {};
 
     PRETTY_PRINT("\t{");
 
@@ -3717,7 +3717,7 @@ WEAVE_ERROR CustomCommand::Parser::CheckSchemaValidity(void) const
         bool Authenticator;
     };
 
-    TagPresence tagPresence = { 0 };
+    TagPresence tagPresence = {};
 
     PRETTY_PRINT("{");
 
@@ -4107,7 +4107,7 @@ WEAVE_ERROR CustomCommandResponse::Parser::CheckSchemaValidity(void) const
         bool Response;
     };
 
-    TagPresence tagPresence = { 0 };
+    TagPresence tagPresence = {};
 
     PRETTY_PRINT("{");
 
@@ -4245,7 +4245,7 @@ WEAVE_ERROR UpdateRequest::Parser::CheckSchemaValidity(void) const
         bool UpdateRequestIndex;
     };
 
-    TagPresence tagPresence = { 0 };
+    TagPresence tagPresence = {};
 
     PRETTY_PRINT("{");
 
@@ -4459,7 +4459,7 @@ WEAVE_ERROR UpdateResponse::Parser::CheckSchemaValidity(void) const
         bool VersionList;
     };
 
-    TagPresence tagPresence = { 0 };
+    TagPresence tagPresence = {};
 
     reader.Init(mReader);
 
