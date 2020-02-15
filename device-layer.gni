@@ -24,7 +24,6 @@ template("openweave_adaptation_layer") {
       "$top_builddir/src/adaptations/device-layer/ServiceTunnelAgent.cpp",
       "$top_builddir/src/adaptations/device-layer/SystemEventSupport.cpp",
       "$top_builddir/src/adaptations/device-layer/SystemTimerSupport.cpp",
-      "$top_builddir/src/adaptations/device-layer/TestDeviceIds.cpp",
       "$top_builddir/src/adaptations/device-layer/TimeSyncManager.cpp",
       "$top_builddir/src/adaptations/device-layer/TraitManager.cpp",
       "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/firmware/SoftwareUpdateTrait.cpp",
@@ -35,29 +34,34 @@ template("openweave_adaptation_layer") {
       "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/description/DeviceIdentityTrait.cpp",
       "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/telemetry/tunnel/TelemetryTunnelTrait.cpp",
     ]
-    if (defined(invoker.sources)) {
-      sources += invoker.sources
-    }
-    configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
+    public_configs = [
+      ":" + target_name + "_openweave_config",
+      "//third_party/openweave-core/src/include:public",
+    ]
+    public_deps = [ "//third_party/openweave-core/src/include:common" ]
+    deps = []
+    # Implementation sources must be defined in order to build.
+    assert(defined(invoker.sources), "Adaptation layer sources must be defined.")
+    sources += invoker.sources
+    # Merge any configs and deps from the invoker.
     if (defined(invoker.configs)) {
       configs += invoker.configs
     }
-    public_configs = [ ":" + target_name + "_openweave_config" ]
     if (defined(invoker.public_configs)) {
       public_configs += invoker.public_configs
     }
-    public_deps = [ "//third_party/openweave-core/src/include:common" ]
     if (defined(invoker.public_deps)) {
       public_deps += invoker.public_deps
     }
-    deps = []
     if (defined(invoker.deps)) {
       deps += invoker.deps
     }
   }
 
   config(target_name + "_openweave_config") {
-    forward_variables_from(invoker, [ "include_dirs" ])
-    include_dirs += [ "$top_builddir/src/adaptations/device-layer/include" ]
+    include_dirs = [ "$top_builddir/src/adaptations/device-layer/include" ]
+    if (defined(invoker.include_dirs)) {
+      include_dirs += invoker.include_dirs
+    }
   }
 }
