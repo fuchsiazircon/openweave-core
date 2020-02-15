@@ -13,15 +13,16 @@ config("public") {
 config("fuchsia") {
   configs = [ ":public" ]
   # Temporarily adding ignore cases for openweave warnings.
+  # TODO(fxb/46070): Resolve these warnings in mainline.
   cflags = [
-    "-Wno-error=ignored-qualifiers",
-    "-Wno-error=missing-field-initializers",
-    "-Wno-error=sign-compare",
-    "-Wno-error=tautological-constant-out-of-range-compare",
-    "-Wno-error=unused-const-variable",
-    "-Wno-error=unused-function",
-    "-Wno-error=unused-private-field",
-    "-Wno-error=nonportable-include-path",
+    "-Wno-ignored-qualifiers",
+    "-Wno-missing-field-initializers",
+    "-Wno-sign-compare",
+    "-Wno-tautological-constant-out-of-range-compare",
+    "-Wno-unused-const-variable",
+    "-Wno-unused-function",
+    "-Wno-unused-private-field",
+    "-Wno-nonportable-include-path",
   ]
 }
 
