@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4b585f4_5606ff2b",
+        "filename": "device-layer.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-02-18T18:43:08Z",
+      "side": 1,
+      "message": "Do we need to add invoker.include_dirs, if defined ?.",
+      "revId": "5af327583636c3689422ffaf5d03679842629fe9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
