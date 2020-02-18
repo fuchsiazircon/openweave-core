@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3bb61b66_299adb54",
+        "filename": "src/adaptations/device-layer/ServiceDirectoryManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-02-18T18:55:05Z",
+      "side": 1,
+      "message": "I\u0027m trying to avoid changing the logic here - the intention of the \u003c 0 check is just a \u0027is-negative\u0027 check, to convince ourselves that ((const size_t) remainingSpace) isn\u0027t an invalid conversion.",
+      "parentUuid": "72943f91_c80e4621",
+      "revId": "353a1303587252076ce3bfe61c0f5d4ecb6e85d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91a53f70_16e8ffdc",
         "filename": "src/lib/profiles/data-management/Current/MessageDef.cpp",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-02-18T18:40:23Z",
       "side": 1,
       "message": "tagPresence is being initialized to 0. Is your change doing the same?. I havent used a construct like this. So just curious. Same for all the changes below. And also why is this needed?.",
+      "revId": "353a1303587252076ce3bfe61c0f5d4ecb6e85d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb86f0a6_68808ad1",
+        "filename": "src/lib/profiles/data-management/Current/MessageDef.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-02-18T18:55:05Z",
+      "side": 1,
+      "message": "The clang compiler unfortunately throws -Wmissing-field-initializers, because the \u00270\u0027 here is interpreted to mean TagPresence.Source \u003d 0. The original code here is completely fine, but this warning is usually more aggressive than it needs to be. We should perhaps ask if mainline would be willing to take this patch, because this is the recommended way to zero-initialize: https://en.cppreference.com/w/cpp/language/zero_initialization.",
+      "parentUuid": "91a53f70_16e8ffdc",
       "revId": "353a1303587252076ce3bfe61c0f5d4ecb6e85d3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
