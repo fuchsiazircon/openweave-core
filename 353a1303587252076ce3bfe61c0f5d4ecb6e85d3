@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9fc93423_7e9f9f91",
+        "filename": "src/adaptations/device-layer/ServiceDirectoryManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-02-18T19:03:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bb61b66_299adb54",
+      "revId": "353a1303587252076ce3bfe61c0f5d4ecb6e85d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91a53f70_16e8ffdc",
         "filename": "src/lib/profiles/data-management/Current/MessageDef.cpp",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "353a1303587252076ce3bfe61c0f5d4ecb6e85d3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac5a66a_3d11ba29",
+        "filename": "src/lib/profiles/data-management/Current/MessageDef.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-02-18T19:03:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb86f0a6_68808ad1",
+      "revId": "353a1303587252076ce3bfe61c0f5d4ecb6e85d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
