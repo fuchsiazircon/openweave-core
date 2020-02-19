@@ -64,15 +64,15 @@ using namespace nl::Weave::Profiles;
 using namespace nl::Weave::Profiles::FabricProvisioning;
 using namespace nl::Weave::Profiles::Security::AppKeys;
 
-#if WEAVE_CONFIG_SECURITY_TEST_MODE
-#pragma message "\n \
-                 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n \
-                 !!!!    WARNING - SECURITY_TEST_MODE IS ENABLED    !!!!\n \
-                 !!!! BASIC WEAVE SECURITY / ENCRYPTION IS CRIPPLED !!!!\n \
-                 !!!!        DEVELOPMENT ONLY -- DO NOT SHIP        !!!!\n \
-                 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n \
-                 "
-#endif
+// #if WEAVE_CONFIG_SECURITY_TEST_MODE
+// #pragma message "\n \
+//                  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n \
+//                  !!!!    WARNING - SECURITY_TEST_MODE IS ENABLED    !!!!\n \
+//                  !!!! BASIC WEAVE SECURITY / ENCRYPTION IS CRIPPLED !!!!\n \
+//                  !!!!        DEVELOPMENT ONLY -- DO NOT SHIP        !!!!\n \
+//                  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n \
+//                  "
+// #endif
 
 #if !WEAVE_CONFIG_REQUIRE_AUTH
 #pragma message "\n \
