@@ -16,6 +16,24 @@
       "revId": "5af327583636c3689422ffaf5d03679842629fe9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c04f691_18086096",
+        "filename": "device-layer.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-02-19T02:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4b585f4_5606ff2b",
+      "revId": "5af327583636c3689422ffaf5d03679842629fe9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
