@@ -16,6 +16,24 @@
       "revId": "bb3e77935293a07289201205182776c5e18be85a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb7f11f_8957ac3c",
+        "filename": "src/lib/core/WeaveFabricState.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-02-20T01:14:38Z",
+      "side": 1,
+      "message": "I don\u0027t believe so, REQUIRE_AUTH is already on.",
+      "parentUuid": "23ef02e8_4b46f554",
+      "revId": "bb3e77935293a07289201205182776c5e18be85a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
