@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23ef02e8_4b46f554",
+        "filename": "src/lib/core/WeaveFabricState.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 32032
+      },
+      "writtenOn": "2020-02-20T00:57:10Z",
+      "side": 1,
+      "message": "Just confirming that this warning doesn\u0027t have to be commented out as well.",
+      "revId": "bb3e77935293a07289201205182776c5e18be85a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
