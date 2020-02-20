@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "79734dd0_802e9eeb",
+        "filename": "src/lib/core/WeaveFabricState.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 31808
+      },
+      "writtenOn": "2020-02-20T16:13:05Z",
+      "side": 1,
+      "message": "I don\u0027t like this. I think a better solution is to not define this. Or if we can\u0027t, remove this from the build until we can.",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "bb3e77935293a07289201205182776c5e18be85a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23ef02e8_4b46f554",
         "filename": "src/lib/core/WeaveFabricState.cpp",
         "patchSetId": 1
