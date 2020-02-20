@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d1b2c7a_c65db87b",
+        "filename": "src/lib/core/WeaveFabricState.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-02-20T16:16:40Z",
+      "side": 1,
+      "message": "Ack. Will go back to the drawing board on this one - we did some cursory analysis and decided that it may cause a lot of problems to disable this right now. I\u0027m going to sit down and walk through all the paths for this flag and see if we can\u0027t adjust with this in place.",
+      "parentUuid": "79734dd0_802e9eeb",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "bb3e77935293a07289201205182776c5e18be85a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23ef02e8_4b46f554",
         "filename": "src/lib/core/WeaveFabricState.cpp",
         "patchSetId": 1
