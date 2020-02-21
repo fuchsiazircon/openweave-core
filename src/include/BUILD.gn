@@ -19,6 +19,11 @@ config("fuchsia") {
     "-Wno-unused-const-variable",
     "-Wno-unused-function",
   ]
+  # Once the file generation in mainline is fixed, we can remove this exception.
+  # Until then, certain generated files have lower-case instead of upper-case paths.
+  if (current_os == "mac") {
+    cflags += [ "-Wnonportable-include-path" ]
+  }
 }
 
 # OpenWeave installs headers into namespaces that don't map directly to their
