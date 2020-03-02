@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed2b7418_f0770072",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-03-02T19:46:51Z",
+      "side": 1,
+      "message": "nit: Add the bug id of the issue tracking upstreaming the change.",
+      "revId": "1e470f7dc77125d027cc538a47a4c94c20c14deb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
