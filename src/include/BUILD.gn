@@ -22,7 +22,7 @@ config("fuchsia") {
   # Once the file generation in mainline is fixed, we can remove this exception.
   # Until then, certain generated files have lower-case instead of upper-case paths.
   if (host_os == "mac") {
-    cflags += [ "-Wnonportable-include-path" ]
+    cflags += [ "-Wno-nonportable-include-path" ]
   }
 }
 
