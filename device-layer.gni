@@ -38,7 +38,10 @@ template("openweave_adaptation_layer") {
       ":" + target_name + "_openweave_config",
       "//third_party/openweave-core/src/include:public",
     ]
-    public_deps = [ "//third_party/openweave-core/src/include:common" ]
+    public_deps = [
+      "//third_party/openweave-core/src/include:common",
+      "//third_party/openweave-core/src/include:DeviceLayer_headers",
+    ]
     deps = []
     # Implementation sources must be defined in order to build.
     assert(defined(invoker.sources), "Adaptation layer sources must be defined.")

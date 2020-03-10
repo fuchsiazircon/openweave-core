@@ -795,7 +795,6 @@ group("public_headers") {
     ":WeaveSupport_headers",
     ":WeaveProfiles_headers",
     ":InetLayer_headers",
-    ":DeviceLayer_headers",
   ]
 }
 
