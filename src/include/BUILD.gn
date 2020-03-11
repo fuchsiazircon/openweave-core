@@ -7,6 +7,11 @@ import("//third_party/openweave-core/config.gni")
 config("public") {
   include_dirs = [ "$target_gen_dir" ]
   cflags = [ "-includeBuildConfig.h" ]
+  # Once the file generation in mainline is fixed, we can remove this exception.
+  # Until then, certain generated files have lower-case instead of upper-case paths.
+  if (host_os == "mac") {
+    cflags += [ "-Wno-nonportable-include-path" ]
+  }
 }
 
 # Common compilation flags for all components in OpenWeave.
@@ -19,11 +24,6 @@ config("fuchsia") {
     "-Wno-unused-const-variable",
     "-Wno-unused-function",
   ]
-  # Once the file generation in mainline is fixed, we can remove this exception.
-  # Until then, certain generated files have lower-case instead of upper-case paths.
-  if (host_os == "mac") {
-    cflags += [ "-Wno-nonportable-include-path" ]
-  }
 }
 
 # OpenWeave installs headers into namespaces that don't map directly to their
