@@ -138,6 +138,7 @@ private:
 
     friend class ::nl::Weave::DeviceLayer::PlatformManagerImpl;
     template<class> friend class ::nl::Weave::DeviceLayer::Internal::GenericPlatformManagerImpl;
+    template<class> friend class ::nl::Weave::DeviceLayer::Internal::GenericPlatformManagerImpl_Fuchsia;
     friend class ::nl::Weave::DeviceLayer::TraitManager;
     friend class ::nl::Weave::DeviceLayer::Internal::DeviceControlServer;
     // Parentheses used to fix clang parsing issue with these declarations
