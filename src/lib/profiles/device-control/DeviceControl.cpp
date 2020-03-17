@@ -132,6 +132,8 @@ WEAVE_ERROR DeviceControlServer::Shutdown()
     mFailSafeArmed = false;
     mResetFlags = 0x0000;
 
+    sRemotePassiveRendezvousServer = NULL;
+
     // Kill any pending or completed Remote Passive Rendezvous.
     CloseRemotePassiveRendezvous();
 
