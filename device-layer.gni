@@ -15,6 +15,7 @@ template("openweave_adaptation_layer") {
       "$top_builddir/src/adaptations/device-layer/EchoServer.cpp",
       "$top_builddir/src/adaptations/device-layer/EventLogging.cpp",
       "$top_builddir/src/adaptations/device-layer/FabricProvisioningServer.cpp",
+      "$top_builddir/src/adaptations/device-layer/Fuchsia/Logging.cpp",
       "$top_builddir/src/adaptations/device-layer/GeneralUtils.cpp",
       "$top_builddir/src/adaptations/device-layer/Globals.cpp",
       "$top_builddir/src/adaptations/device-layer/NetworkTelemetryManager.cpp",
