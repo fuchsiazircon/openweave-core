@@ -26,6 +26,7 @@ template("openweave_adaptation_layer") {
       "$top_builddir/src/adaptations/device-layer/SystemTimerSupport.cpp",
       "$top_builddir/src/adaptations/device-layer/TimeSyncManager.cpp",
       "$top_builddir/src/adaptations/device-layer/TraitManager.cpp",
+      "$top_builddir/src/adaptations/device-layer/fuchsia/logging.cpp",
       "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/firmware/SoftwareUpdateTrait.cpp",
       "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkTrait.cpp",
       "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkWifiTrait.cpp",
