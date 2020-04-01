@@ -441,7 +441,7 @@
 
 /* Define to 1 if you want to use Weave with an external (i.e. platform- and
    integrator-defined) logging system */
-#define WEAVE_LOGGING_STYLE_EXTERNAL 0
+#define WEAVE_LOGGING_STYLE_EXTERNAL 1
 
 /* Define to 1 if you want to use Weave with a C Standard I/O Library-based
    logging system */
