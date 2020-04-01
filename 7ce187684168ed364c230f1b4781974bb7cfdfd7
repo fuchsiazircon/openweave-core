@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d79f41f_9d20f7c0",
+        "filename": "device-layer.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-04-01T15:48:30Z",
+      "side": 1,
+      "message": "nit: Match the style of this repo in case we need to upstream this later, and sort.\n\nThis should be: device-layer/Fuchsia/Logging.cpp\nSimilar to: device-layer/ESP32/Logging.cpp",
+      "range": {
+        "startLine": 29,
+        "startChar": 50,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9b280e_5eb3fba6",
+        "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-04-01T15:48:30Z",
+      "side": 1,
+      "message": "Detail seems to imply VERBOSE?",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
