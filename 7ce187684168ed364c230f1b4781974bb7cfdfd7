@@ -45,6 +45,76 @@
       "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda0e126_9168879c",
+        "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-04-02T06:28:26Z",
+      "side": 1,
+      "message": "Seems like Retain has more verbose logs than Detail so should they both be verbose with different levels?",
+      "parentUuid": "3c9b280e_5eb3fba6",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc1e203b_332ffc8e",
+        "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-04-02T06:28:26Z",
+      "side": 1,
+      "message": "please add a space after the \"]\". same for the `kLogCategory_Error` case",
+      "range": {
+        "startLine": 58,
+        "startChar": 53,
+        "endLine": 58,
+        "endChar": 54
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5052dd_67bff0d7",
+        "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-04-02T06:28:26Z",
+      "side": 1,
+      "message": "please remove space",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
