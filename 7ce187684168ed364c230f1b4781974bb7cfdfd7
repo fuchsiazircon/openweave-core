@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "b99268ba_d618d3af",
+        "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-04-02T19:39:05Z",
+      "side": 1,
+      "message": "It looks like you\u0027re using syslog/cpp/logger.h, which seems to suggest that DEBUG is a valid option: https://cs.corp.google.com/fuchsia/fuchsia-mirror/src/lib/syslog/cpp/logger.h?l\u003d115",
+      "parentUuid": "5bff37ad_23ddeaf1",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc1e203b_332ffc8e",
         "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
         "patchSetId": 2
