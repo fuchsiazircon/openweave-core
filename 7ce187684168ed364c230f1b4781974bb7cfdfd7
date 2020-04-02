@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd8b19a1_1a0f1575",
+        "filename": "device-layer.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-04-02T18:21:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d79f41f_9d20f7c0",
+      "range": {
+        "startLine": 29,
+        "startChar": 50,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c9b280e_5eb3fba6",
         "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "Seems like Retain has more verbose logs than Detail so should they both be verbose with different levels?",
       "parentUuid": "3c9b280e_5eb3fba6",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bff37ad_23ddeaf1",
+        "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-04-02T18:21:22Z",
+      "side": 1,
+      "message": "Looks like VERBOSE/DEBUG log levels are not defined https://cs.corp.google.com/fuchsia/fuchsia-mirror/zircon/system/ulib/syslog/include/lib/syslog/logger.h?type\u003dcs\u0026q\u003dFX_LOG_INFO+package:fuchsia\u0026g\u003d0\u0026l\u003d25",
+      "parentUuid": "cda0e126_9168879c",
       "range": {
         "startLine": 56,
         "startChar": 13,
@@ -115,6 +163,30 @@
       "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d47c2c86_bd22be79",
+        "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-04-02T18:21:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f5052dd_67bff0d7",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
