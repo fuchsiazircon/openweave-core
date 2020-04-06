@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "1da6d1e9_1205c667",
+        "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-04-06T15:44:21Z",
+      "side": 1,
+      "message": "Can we reach out to the owners on the syslog directory? Given that progress/detail logs are quite verbose when Weave is running, this will cause us to spam the logs often. Let\u0027s understand why that comment is there. I do see other instances in the tree where FX_LOGS(DEBUG) is used, but I suspect they must be passing a define in somewhere to resolve the build error.",
+      "parentUuid": "9dfe5f8f_d3852528",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc1e203b_332ffc8e",
         "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
         "patchSetId": 2
