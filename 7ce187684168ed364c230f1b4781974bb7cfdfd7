@@ -49,6 +49,54 @@
     },
     {
       "key": {
+        "uuid": "d480ebc9_f77d114e",
+        "filename": "src/adaptations/device-layer/Fuchsia/Logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-04-07T22:10:16Z",
+      "side": 1,
+      "message": "reached out to syslopg owners. FX_LOG_DEBUG is not implemented yet, but will be available soon. as agreed offline chosing log level depending on FX_LOG_DEBUG definition",
+      "parentUuid": "1da6d1e9_1205c667",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a54de4_f4088fdc",
+        "filename": "src/adaptations/device-layer/Fuchsia/Logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-04-07T22:10:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc1e203b_332ffc8e",
+      "range": {
+        "startLine": 58,
+        "startChar": 53,
+        "endLine": 58,
+        "endChar": 54
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c9b280e_5eb3fba6",
         "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
         "patchSetId": 2
@@ -255,6 +303,30 @@
         "startChar": 31,
         "endLine": 58,
         "endChar": 32
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53df683d_190fddaf",
+        "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-04-07T22:10:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc1e203b_332ffc8e",
+      "range": {
+        "startLine": 58,
+        "startChar": 53,
+        "endLine": 58,
+        "endChar": 54
       },
       "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
