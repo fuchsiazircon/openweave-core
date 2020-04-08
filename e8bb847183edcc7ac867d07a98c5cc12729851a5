@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7acf64f_d5fed414",
+        "filename": "src/adaptations/device-layer/Fuchsia/Logging.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-04-08T17:09:30Z",
+      "side": 1,
+      "message": "char*. Also check if buf is not NULL?",
+      "revId": "e8bb847183edcc7ac867d07a98c5cc12729851a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08d29fc7_cd0faf49",
+        "filename": "src/adaptations/device-layer/Fuchsia/Logging.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-04-08T17:09:30Z",
+      "side": 1,
+      "message": "Can we use braces with our regular style here? void func() { ..? or should follow openweave style?. here and everywhere.",
+      "revId": "e8bb847183edcc7ac867d07a98c5cc12729851a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c48163f_357fb036",
+        "filename": "src/adaptations/device-layer/Fuchsia/Logging.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-04-08T17:09:30Z",
+      "side": 1,
+      "message": "nit:  remove empty line.",
+      "revId": "e8bb847183edcc7ac867d07a98c5cc12729851a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
