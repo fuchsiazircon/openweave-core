@@ -240,6 +240,30 @@
     },
     {
       "key": {
+        "uuid": "1426ffbd_3882b703",
+        "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-04-10T19:03:18Z",
+      "side": 1,
+      "message": "Verbose logs are done using `FX_VLOGS` where the severity is a negative value",
+      "parentUuid": "1da6d1e9_1205c667",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "7ce187684168ed364c230f1b4781974bb7cfdfd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc1e203b_332ffc8e",
         "filename": "src/adaptations/device-layer/fuchsia/logging.cpp",
         "patchSetId": 2
