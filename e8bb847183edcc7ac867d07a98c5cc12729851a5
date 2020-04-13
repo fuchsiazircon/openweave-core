@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8d4245d3_30f4aa78",
+        "filename": "src/adaptations/device-layer/Fuchsia/Logging.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-04-13T18:38:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7acf64f_d5fed414",
+      "revId": "e8bb847183edcc7ac867d07a98c5cc12729851a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d29fc7_cd0faf49",
         "filename": "src/adaptations/device-layer/Fuchsia/Logging.cpp",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-08T17:09:30Z",
       "side": 1,
       "message": "Can we use braces with our regular style here? void func() { ..? or should follow openweave style?. here and everywhere.",
+      "revId": "e8bb847183edcc7ac867d07a98c5cc12729851a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df194329_234923cf",
+        "filename": "src/adaptations/device-layer/Fuchsia/Logging.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-04-13T18:38:08Z",
+      "side": 1,
+      "message": "Just following openweave style. file is also named openweave style",
+      "parentUuid": "08d29fc7_cd0faf49",
       "revId": "e8bb847183edcc7ac867d07a98c5cc12729851a5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
