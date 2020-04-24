@@ -7,7 +7,6 @@ template("openweave_adaptation_layer") {
   top_builddir = rebase_path("//third_party/openweave-core")
   source_set(target_name) {
     sources = [
-      "$top_builddir/src/adaptations/device-layer/CASEAuth.cpp",
       "$top_builddir/src/adaptations/device-layer/DeviceControlServer.cpp",
       "$top_builddir/src/adaptations/device-layer/DeviceDescriptionServer.cpp",
       "$top_builddir/src/adaptations/device-layer/DeviceIdentityTraitDataSource.cpp",
@@ -40,13 +39,16 @@ template("openweave_adaptation_layer") {
       "//third_party/openweave-core/src/include:public",
     ]
     public_deps = [
-      "//third_party/openweave-core/src/include:common",
       "//third_party/openweave-core/src/include:DeviceLayer_headers",
+      "//third_party/openweave-core/src/include:common",
     ]
     deps = []
+
     # Implementation sources must be defined in order to build.
-    assert(defined(invoker.sources), "Adaptation layer sources must be defined.")
+    assert(defined(invoker.sources),
+           "Adaptation layer sources must be defined.")
     sources += invoker.sources
+
     # Merge any configs and deps from the invoker.
     if (defined(invoker.configs)) {
       configs += invoker.configs
