@@ -65,6 +65,14 @@ openweave_headers("BuildConfig") {
   ]
 }
 
+openweave_headers("PlatformConfig") {
+  source_dirstem = "build/config/fuchsia"
+  dest_dirstem = "."
+  sources = [
+    "WeavePlatformConfig.h",
+  ]
+}
+
 openweave_headers("ProjectConfig") {
   source_dirstem = "build/config/fuchsia"
   dest_dirstem = "."
@@ -786,6 +794,7 @@ group("DeviceLayer_headers") {
 group("public_headers") {
   public_deps = [
     ":BuildConfig_headers",
+    ":PlatformConfig_headers",
     ":ProjectConfig_headers",
     ":BleLayer_headers",
     ":SystemLayer_headers",

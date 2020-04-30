@@ -457,7 +457,7 @@
 #define WEAVE_LOGGING_STYLE_STDIO_WITH_TIMESTAMPS 0
 
 /* Path to Weave platform config header file */
-/* #undef WEAVE_PLATFORM_CONFIG_INCLUDE */
+#define WEAVE_PLATFORM_CONFIG_INCLUDE <WeavePlatformConfig.h>
 
 /* Path to Weave Core platform config header file */
 #define WEAVE_PROJECT_CONFIG_INCLUDE <WeaveProjectConfig.h>
