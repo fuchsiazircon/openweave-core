@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "100d4b2c_95c5eb13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-05-01T22:42:07Z",
+      "side": 1,
+      "message": "nit: was this intentional to add two \u0027Test\u0027 lines, may be you can combine them into one \u0027Test\u0027?.",
+      "revId": "c4096e296e307a67cab29ab9a6d746cdb5204644",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
