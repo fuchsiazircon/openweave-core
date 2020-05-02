@@ -13,6 +13,8 @@ using namespace ::nl::Weave::DeviceLayer::Internal;
 
 namespace {
 
+// constexpr char kLogTag[] = "openweave-core";
+
 void GetModuleName(char * buf, uint8_t module)
 {
     if (!buf)
@@ -35,12 +37,8 @@ namespace nl {
 namespace Weave {
 namespace Logging {
 
-void Log(uint8_t module, uint8_t category, const char * msg, ...)
+void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, const char * msg, va_list v)
 {
-    va_list v;
-
-    va_start(v, msg);
-
     if (IsCategoryEnabled(category))
     {
         char formattedMsg[WEAVE_DEVICE_CONFIG_LOG_MESSAGE_MAX_SIZE];
@@ -49,27 +47,48 @@ void Log(uint8_t module, uint8_t category, const char * msg, ...)
         char module_name[nlWeaveLoggingModuleNameLen + 1];
         ::GetModuleName(module_name, module);
 
+        fxl::LogSeverity severity = fxl::LOG_INFO;
         switch (category)
         {
         case kLogCategory_Error:
-            FX_LOGS(ERROR) << "[" << module_name << "] " << formattedMsg;
+            severity = fxl::LOG_ERROR;
             break;
         case kLogCategory_Progress:
         case kLogCategory_Retain:
-        default:
-            FX_LOGS(INFO) << "[" << module_name << "] " << formattedMsg;
-            break;
+            severity = fxl::LOG_INFO;
         case kLogCategory_Detail:
-#ifdef FX_LOG_DEBUG
-            FX_LOGS(DEBUG) << "[" << module_name << "] " << formattedMsg;
+#if NDEBUG
+            // Use negative values when not in debug mode to make detail logs
+            // fall into the verbose severity.
+            severity = LOG_LEVEL(-1);
 #else
-            FX_LOGS(INFO) << "[" << module_name << "] " << formattedMsg;
-#endif //#ifdef FX_LOG_DEBUG
+            // On debug builds, elevate detail logs to INFO to make them more
+            // visible during testing and operation.
+            severity = fxl::LOG_INFO;
+#endif // NDEBUG
             break;
         }
-    }
 
-    va_end(v);
+        const char* file_basename = strrchr(file, '/');
+        file_basename = file_basename ? file_basename + 1 : file;
+        fxl::LogMessage(severity, file_basename, line, nullptr, nullptr/*kLogTag*/).stream() << "[" << module_name << "] " << formattedMsg;
+    }
+}
+
+void Log(uint8_t module, uint8_t category, const char * msg, ...)
+{
+    va_list vargs;
+    va_start(vargs, msg);
+    Log(module, category, "", 0, msg, vargs);
+    va_end(vargs);
+}
+
+void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, const char * msg, ...)
+{
+    va_list vargs;
+    va_start(vargs, msg);
+    Log(module, category, file, line, msg, vargs);
+    va_end(vargs);
 }
 
 } // namespace Logging
