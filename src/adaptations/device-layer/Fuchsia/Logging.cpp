@@ -45,15 +45,15 @@ void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, con
         char module_name[nlWeaveLoggingModuleNameLen + 1];
         ::GetModuleName(module_name, module);
 
-        fxl::LogSeverity severity = fxl::LOG_INFO;
+        syslog::LogSeverity severity = syslog::LOG_INFO;
         switch (category)
         {
         case kLogCategory_Error:
-            severity = fxl::LOG_ERROR;
+            severity = syslog::LOG_ERROR;
             break;
         case kLogCategory_Progress:
         case kLogCategory_Retain:
-            severity = fxl::LOG_INFO;
+            severity = syslog::LOG_INFO;
         case kLogCategory_Detail:
 #if NDEBUG
             // Use negative values when not in debug mode to make detail logs
@@ -62,14 +62,14 @@ void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, con
 #else
             // On debug builds, elevate detail logs to INFO to make them more
             // visible during testing and operation.
-            severity = fxl::LOG_INFO;
+            severity = syslog::LOG_INFO;
 #endif // NDEBUG
             break;
         }
 
         const char * file_basename = strrchr(file, '/');
         file_basename = file_basename ? file_basename + 1 : file;
-        fxl::LogMessage(severity, file_basename, line, nullptr, nullptr).stream()
+        syslog::LogMessage(severity, file_basename, line, nullptr, nullptr).stream()
             << "[" << module_name << "] " << formattedMsg;
     }
 }
