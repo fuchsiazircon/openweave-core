@@ -58,7 +58,7 @@ void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, con
 #if NDEBUG
             // Use negative values when not in debug mode to make detail logs
             // fall into the verbose severity.
-            severity = LOG_LEVEL(-1);
+            severity = syslog::LOG_LEVEL(-1);
 #else
             // On debug builds, elevate detail logs to INFO to make them more
             // visible during testing and operation.
