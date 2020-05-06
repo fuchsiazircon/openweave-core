@@ -324,7 +324,7 @@
 
 /* Define to 1 for enabling TUN Endpoint (only for LWIP and Linux w/ support)
    */
-#define INET_CONFIG_ENABLE_TUN_ENDPOINT 0
+#define INET_CONFIG_ENABLE_TUN_ENDPOINT 1
 
 /* Define to 1 for enabling UDP Endpoint */
 #define INET_CONFIG_ENABLE_UDP_ENDPOINT 1

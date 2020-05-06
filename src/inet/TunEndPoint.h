@@ -31,6 +31,8 @@
 #include <InetLayer/IPPrefix.h>
 
 #include <SystemLayer/SystemPacketBuffer.h>
+#include <fuchsia/net/tun/cpp/fidl.h>
+#include <src/connectivity/network/tun/network-tun/tun_ctl.h>
 
 #if WEAVE_SYSTEM_CONFIG_USE_LWIP
 #include "lwip/netif.h"
@@ -196,6 +198,17 @@ private:
     INET_ERROR CheckV6Sanity(Weave::System::PacketBuffer *message);
     // Function for sending the IPv6 packets over Linux sockets or LwIP.
     INET_ERROR TunDevSendMessage(Weave::System::PacketBuffer *msg);
+
+#if FUCHSIA
+    fuchsia::net::tun::DeviceConfig mDevConfig;
+    network::tun::TunCtl mTunCtl;
+    fuchsia::net::tun::ControlSyncPtr mTunCtlSyncPtr;
+    fidl::InterfaceHandle<fuchsia::net::tun::Device> mTunDevice;
+
+    void DefaultDeviceConfig();
+    fuchsia::net::tun::BaseConfig DefaultBaseConfig();
+    INET_ERROR CreateTunDevice();
+#endif
 
 #if WEAVE_SYSTEM_CONFIG_USE_LWIP
     // Network interface structure holding the tunnel interface in LwIP.
