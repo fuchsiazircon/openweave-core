@@ -45,6 +45,7 @@ namespace Weave {
 namespace DeviceLayer {
 namespace Internal {
 
+extern WEAVE_ERROR InitCASEAuthDelegate();
 extern WEAVE_ERROR InitEntropy();
 
 template<class ImplClass>
