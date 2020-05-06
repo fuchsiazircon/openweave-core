@@ -322,6 +322,18 @@
 #endif /* WEAVE_SYSTEM_HEADER_RESERVE_SIZE */
 
 /**
+ *  @def WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+ *
+ *  @brief
+ *     This enables fuchsia tunendpoint implementation and related APIs.
+ *
+ *     This is enabled only on Fuchsia platforms.
+ */
+#ifndef WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+#define WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN 0
+#endif
+
+/**
  *  @def WEAVE_SYSTEM_CONFIG_PACKETBUFFER_MAXALLOC
  *
  *  @brief

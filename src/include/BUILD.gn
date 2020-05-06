@@ -810,10 +810,14 @@ group("public_headers") {
 group("common") {
   public_deps = [
     ":public_headers",
+    "//sdk/fidl/fuchsia.net.stack",
+    "//sdk/lib/sys/cpp",
+    "//src/connectivity/network/tun/fidl",
     "//third_party/boringssl",
     "//third_party/micro-ecc",
     "//third_party/nlassert",
     "//third_party/nlio",
     "//third_party/openssl-ecjpake",
-  ]
+    "//zircon/public/lib/zx",
+]
 }
