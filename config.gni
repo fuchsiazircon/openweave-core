@@ -11,7 +11,7 @@ declare_args() {
   inet_want_endpoint_raw = true
   inet_want_endpoint_tcp = true
   inet_want_endpoint_udp = true
-  inet_want_endpoint_tun = false # Disabled due to fxb/41915.
+  inet_want_endpoint_tun = true # Disabled due to fxb/41915.
 
   # Tells inet to support additionally support async dns sockets.
   inet_config_enable_async_dns_sockets = true
