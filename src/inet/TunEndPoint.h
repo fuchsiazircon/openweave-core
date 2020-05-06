@@ -32,6 +32,12 @@
 
 #include <SystemLayer/SystemPacketBuffer.h>
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+#include <fuchsia/net/tun/cpp/fidl.h>
+#include <fuchsia/net/stack/cpp/fidl.h>
+#include <lib/sys/cpp/component_context.h>
+#endif
+
 #if WEAVE_SYSTEM_CONFIG_USE_LWIP
 #include "lwip/netif.h"
 #include <lwip/ip_addr.h>
@@ -196,6 +202,62 @@ private:
     INET_ERROR CheckV6Sanity(Weave::System::PacketBuffer *message);
     // Function for sending the IPv6 packets over Linux sockets or LwIP.
     INET_ERROR TunDevSendMessage(Weave::System::PacketBuffer *msg);
+
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    fuchsia::net::tun::ControlSyncPtr mTunCtl;
+    fuchsia::net::tun::DeviceSyncPtr mTunDevice;
+    fuchsia::net::stack::StackSyncPtr mStackPtr;
+    uint64_t mInterfaceId;
+
+    /**
+     * @brief   Add the tun interface to netstack
+     *
+     * @details
+     *  Add the tun interface to netstack, so that the
+     *  tun endpoint can send/receive frames.
+     *
+     * @param[in] device       pointer to host end of tun device.
+     * @param[in] intfName     interface name provided by WeaveTunnelAgent, defaults to TUN_DEFAULT_INTF_NAME.
+     * @return                 INET_OK on success and INET_ERROR on failure.
+     */
+    INET_ERROR AddInterfaceToNetstack(fuchsia::hardware::network::DeviceSyncPtr& device, const char *intfName);
+
+    /**
+     * @brief   Create tun device.
+     *
+     * @details
+     *  Tun devices have two endpoints, network and host. This method
+     *  creates the tun endpoint of a tun device.
+     *
+     * @return: INET_OK on success and INET_ERROR on failure.
+     */
+    INET_ERROR CreateTunDevice(void);
+
+    /**
+     * @brief   Create host end of tun device.
+     *
+     * @details
+     *  Tun devices have two endpoints, network and host. This method
+     *  creates the host endpoint of a tun device.
+     *
+     * @param[in] intfName       Interface name.
+     * @return                   INET_OK on success and INET_ERROR on failure.
+     */
+    INET_ERROR CreateHostDevice(const char* intfName);
+
+    /**
+     * @brief   Get signals eventpair for tun interface.
+     *
+     * @details
+     *  Get signals eventpair for tun interface which informs
+     *  the caller if the interface is readable/writeable.
+     *
+     * @param[in] events         Reference to eventpair.
+     * @return                   ZX_OK on success and zx_status_t on failure.
+     */
+    zx_status_t GetSignalsEventPair(zx::eventpair &events);
+
+#endif
 
 #if WEAVE_SYSTEM_CONFIG_USE_LWIP
     // Network interface structure holding the tunnel interface in LwIP.

@@ -409,6 +409,9 @@ INET_ERROR InetLayer::Shutdown(void)
 
     State = kState_NotInitialized;
 
+    // Set platform data to null to explicitly allow its lifetime to end.
+    SetPlatformData(NULL);
+
 exit:
     Platform::InetLayer::DidShutdown(this, mContext, err);
 
@@ -1408,6 +1411,52 @@ INET_ERROR InetLayer::HandlePlatformTimer(void)
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 
 #if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+/**
+ * HandleSignals is invoked when a READABLE signal is signalled on mEventPair.
+ *
+ * @param[in]   events   eventpair on which the READABLE signal was signalled.
+ */
+void InetLayer::HandleSignals(zx::eventpair& events)
+{
+    for (size_t i = 0; i < TunEndPoint::sPool.Size(); i++)
+    {
+        TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
+        if ((lEndPoint != NULL) && lEndPoint->IsCreatedByInetLayer(*this))
+        {
+          // Set read to true.
+          lEndPoint->mPendingIO.Clear();
+          lEndPoint->mPendingIO.SetRead();
+          lEndPoint->HandlePendingIO();
+        }
+    }
+}
+
+/**
+ * SignalHandler is invoked when a READABLE signal is signalled on the mEventPair.
+ *
+ * @param[in]   dispatcher   Dispatcher on which the signalhandler was invoked.
+ * @param[in]   wait         Wait object.
+ * @param[in]   status       status of last operation on the wait object.
+ * @param[in]   signal       signal that caused the signal handler to be invoked.
+ */
+void InetLayer::SignalHandler(async_dispatcher_t* dispatcher, async::WaitBase* wait, zx_status_t status,
+                const zx_packet_signal_t* signal) {
+  if (status != ZX_OK) {
+    WeaveLogError(Inet, "SignalHandler failed: %s", zx_status_get_string(status));
+    mSignalWaitStarted = false;
+    return;
+  }
+
+  HandleSignals(mEventPair);
+  status = mSignalWaiter.Begin(dispatcher);
+  if (status != ZX_OK) {
+    mSignalWaitStarted = false;
+    WeaveLogError(Inet, "SignalHandler: error waiting for signals: %s", zx_status_get_string(status));
+  }
+}
+#endif
 /**
  *  Prepare the sets of file descriptors for @p select() to work with.
  *
@@ -1456,7 +1505,7 @@ void InetLayer::PrepareSelect(int& nfds, fd_set *readfds, fd_set *writefds, fd_s
     }
 #endif // INET_CONFIG_ENABLE_UDP_ENDPOINT
 
-#if INET_CONFIG_ENABLE_TUN_ENDPOINT
+#if INET_CONFIG_ENABLE_TUN_ENDPOINT && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
     for (size_t i = 0; i < TunEndPoint::sPool.Size(); i++)
     {
         TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
@@ -1464,6 +1513,37 @@ void InetLayer::PrepareSelect(int& nfds, fd_set *readfds, fd_set *writefds, fd_s
             lEndPoint->PrepareIO().SetFDs(lEndPoint->mSocket, nfds, readfds, writefds, exceptfds);
     }
 #endif // INET_CONFIG_ENABLE_TUN_ENDPOINT
+
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    // Signal Waiter should be restarted only when the existing wait is cancelled,
+    // i.e only after the existing signal is handled inside the SignalHandler.
+    if (!mSignalWaitStarted) {
+        for (size_t i = 0; i < TunEndPoint::sPool.Size(); i++)
+        {
+            TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
+            if ((lEndPoint != NULL) && lEndPoint->IsCreatedByInetLayer(*this)) {
+                zx_status_t err = lEndPoint->GetSignalsEventPair(mEventPair);
+                if (err != ZX_OK) {
+                  WeaveLogError(Inet, "GetSignalsEventPair failed: %s", zx_status_get_string(err));
+                } else {
+                    mSignalWaiter.set_object(mEventPair.get());
+                    mSignalWaiter.set_trigger(static_cast<uint32_t>(fuchsia::net::tun::Signals::READABLE));
+                    FuchsiaPlatformData *platformData = static_cast<FuchsiaPlatformData*>(GetPlatformData());
+                    if (platformData == NULL || platformData->dispatcher == NULL) {
+                        WeaveLogError(Inet, "PlatformData is NULL");
+                        break;
+                    }
+                    err = mSignalWaiter.Begin(platformData->dispatcher);
+                    if (err != ZX_OK) {
+                        WeaveLogError(Inet, "error waiting for signals: %s", zx_status_get_string(err));
+                        break;
+                    }
+                    mSignalWaitStarted = true;
+                }
+            }
+        }
+    }
+#endif
 
 #if INET_CONFIG_PROVIDE_OBSOLESCENT_INTERFACES
     if (mSystemLayer == &mImplicitSystemLayer)
@@ -1544,7 +1624,7 @@ void InetLayer::HandleSelectResult(int selectRes, fd_set *readfds, fd_set *write
         }
 #endif // INET_CONFIG_ENABLE_UDP_ENDPOINT
 
-#if INET_CONFIG_ENABLE_TUN_ENDPOINT
+#if INET_CONFIG_ENABLE_TUN_ENDPOINT && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
         for (size_t i = 0; i < TunEndPoint::sPool.Size(); i++)
         {
             TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
@@ -1589,7 +1669,7 @@ void InetLayer::HandleSelectResult(int selectRes, fd_set *readfds, fd_set *write
         }
 #endif // INET_CONFIG_ENABLE_UDP_ENDPOINT
 
-#if INET_CONFIG_ENABLE_TUN_ENDPOINT
+#if INET_CONFIG_ENABLE_TUN_ENDPOINT && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
         for (size_t i = 0; i < TunEndPoint::sPool.Size(); i++)
         {
             TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
