@@ -24,6 +24,9 @@
 #ifndef SYSTEMPROJECTCONFIG_H
 #define SYSTEMPROJECTCONFIG_H
 
+// Enable fuchsia tun endpoint.
+#define WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN 1
+
 #if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 // Uncomment this for larger buffers (e.g. to support a bigger WEAVE_CONFIG_TUNNEL_INTERFACE_MTU).
 //#define WEAVE_SYSTEM_CONFIG_PACKETBUFFER_CAPACITY_MAX 9050
