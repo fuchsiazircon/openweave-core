@@ -409,6 +409,9 @@ INET_ERROR InetLayer::Shutdown(void)
 
     State = kState_NotInitialized;
 
+    // Set platform data to null to explicitly allow its lifetime to end.
+    SetPlatformData(NULL);
+
 exit:
     Platform::InetLayer::DidShutdown(this, mContext, err);
 
@@ -1408,6 +1411,37 @@ INET_ERROR InetLayer::HandlePlatformTimer(void)
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 
 #if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+void InetLayer::PrepareSelect(zx::eventpair& events)
+{
+    for (size_t i = 0; i < TunEndPoint::sPool.Size(); i++)
+    {
+        TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
+        if ((lEndPoint != NULL) && lEndPoint->IsCreatedByInetLayer(*this)) {
+            zx_status_t err = lEndPoint->GetSignalsEventPair(events);
+            if (err != ZX_OK) {
+              WeaveLogError(Inet, "GetSignalsEventPair failed: %s", zx_status_get_string(err));
+            }
+        }
+    }
+}
+
+void InetLayer::HandleSignals(zx::eventpair& events)
+{
+    for (size_t i = 0; i < TunEndPoint::sPool.Size(); i++)
+    {
+        TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
+        if ((lEndPoint != NULL) && lEndPoint->IsCreatedByInetLayer(*this))
+        {
+          // Set read to true.
+          lEndPoint->mPendingIO.Clear();
+          lEndPoint->mPendingIO.SetRead();
+          lEndPoint->HandlePendingIO();
+        }
+    }
+}
+#endif
 /**
  *  Prepare the sets of file descriptors for @p select() to work with.
  *
@@ -1456,7 +1490,7 @@ void InetLayer::PrepareSelect(int& nfds, fd_set *readfds, fd_set *writefds, fd_s
     }
 #endif // INET_CONFIG_ENABLE_UDP_ENDPOINT
 
-#if INET_CONFIG_ENABLE_TUN_ENDPOINT
+#if INET_CONFIG_ENABLE_TUN_ENDPOINT && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
     for (size_t i = 0; i < TunEndPoint::sPool.Size(); i++)
     {
         TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
@@ -1544,7 +1578,7 @@ void InetLayer::HandleSelectResult(int selectRes, fd_set *readfds, fd_set *write
         }
 #endif // INET_CONFIG_ENABLE_UDP_ENDPOINT
 
-#if INET_CONFIG_ENABLE_TUN_ENDPOINT
+#if INET_CONFIG_ENABLE_TUN_ENDPOINT && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
         for (size_t i = 0; i < TunEndPoint::sPool.Size(); i++)
         {
             TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
@@ -1589,7 +1623,7 @@ void InetLayer::HandleSelectResult(int selectRes, fd_set *readfds, fd_set *write
         }
 #endif // INET_CONFIG_ENABLE_UDP_ENDPOINT
 
-#if INET_CONFIG_ENABLE_TUN_ENDPOINT
+#if INET_CONFIG_ENABLE_TUN_ENDPOINT && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
         for (size_t i = 0; i < TunEndPoint::sPool.Size(); i++)
         {
             TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);

@@ -39,6 +39,10 @@
 
 #include "arpa-inet-compatibility.h"
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+#include <fuchsia/netstack/cpp/fidl.h>
+#endif
+
 namespace nl {
 namespace Inet {
 
@@ -47,6 +51,126 @@ using Weave::System::PacketBuffer;
 Weave::System::ObjectPool<TunEndPoint, INET_CONFIG_NUM_TUN_ENDPOINTS> TunEndPoint::sPool;
 
 using namespace nl::Weave::Encoding;
+
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+
+constexpr uint32_t kDefaultMtu = 1500;
+
+namespace {
+
+fuchsia::net::tun::BaseConfig DefaultBaseConfig() {
+  fuchsia::net::tun::BaseConfig config;
+  std::vector<fuchsia::hardware::network::FrameType> rxFrameTypes;
+  std::vector<fuchsia::hardware::network::FrameTypeSupport> txFrameTypes;
+
+  // Add both ipv4 and ipv6 for supported rx frame types.
+  rxFrameTypes.push_back(fuchsia::hardware::network::FrameType::IPV4);
+  rxFrameTypes.push_back(fuchsia::hardware::network::FrameType::IPV6);
+  config.set_rx_types(rxFrameTypes);
+
+  // Configure default MTU
+  config.set_mtu(kDefaultMtu);
+
+  // Add both ipv4 and ipv6 for supported tx frame types.
+  // FrameType specifies the type of frame(IPv4/IPv6), features specific to
+  // the frametype and the supported flags. We set both to 0, as we don't
+  // need any specific features or flags.
+  txFrameTypes.push_back(fuchsia::hardware::network::FrameTypeSupport{
+      fuchsia::hardware::network::FrameType::IPV4, 0,
+      static_cast<fuchsia::hardware::network::TxFlags>(0)});
+  txFrameTypes.push_back(fuchsia::hardware::network::FrameTypeSupport{
+      fuchsia::hardware::network::FrameType::IPV6, 0,
+      static_cast<fuchsia::hardware::network::TxFlags>(0)});
+  config.set_tx_types(txFrameTypes);
+
+  return config;
+}
+
+fuchsia::net::tun::DeviceConfig DefaultDeviceConfig() {
+  fuchsia::net::tun::DeviceConfig config;
+  config.set_base(DefaultBaseConfig());
+  config.set_blocking(false);
+  return config;
+}
+} // namespace
+
+// Creates a tun device.
+INET_ERROR TunEndPoint::CreateTunDevice(void) {
+  fidl::InterfaceHandle<fuchsia::net::tun::Control> tun;
+  auto config = DefaultDeviceConfig();
+  zx_status_t err;
+  mCtxt = static_cast<sys::ComponentContext*>(Layer().GetPlatformData());
+  if (!mCtxt) {
+    WeaveLogError(Inet, "PlatformData is NULL");
+    return INET_ERROR_BAD_ARGS;
+  }
+  err = mCtxt->svc()->Connect(tun.NewRequest());
+  if (err != ZX_OK) {
+    WeaveLogError(Inet, "Connect to network tun failed:  %s", zx_status_get_string(err));
+    return err;
+  }
+  mTunCtl = tun.BindSync();
+  if (!mTunCtl.is_bound()) {
+    WeaveLogError(Inet, "tunctl is not bound");
+    return INET_ERROR_INTERFACE_INIT_FAILURE;
+  }
+  mTunCtl->CreateDevice(std::move(config), mTunDevice.NewRequest());
+  return INET_NO_ERROR;
+}
+
+// Add the tun interface to netstack. If successful the tun interface shows up in "net if list".
+INET_ERROR TunEndPoint::AddInterfaceToNetstack(fuchsia::hardware::network::DeviceSyncPtr& device, const char *intfName) {
+  zx_status_t err;
+  fuchsia::net::stack::DeviceDefinition deviceDefinition;
+  fuchsia::net::stack::InterfaceConfig config;
+  config.set_name(intfName);
+  deviceDefinition.set_ip(std::move(device));
+  if (!mCtxt) {
+    WeaveLogError(Inet, "Context invalid");
+    return ZX_ERR_BAD_STATE;
+  }
+  err = mCtxt->svc()->Connect(mStackPtr.NewRequest());
+  if (err != ZX_OK) {
+    WeaveLogError(Inet,"connect to stack fidl failed\n");
+    return err;
+  }
+
+  fuchsia::net::stack::Stack_AddInterface_Result result;
+  err = mStackPtr->AddInterface(std::move(config), std::move(deviceDefinition), &result);
+  if (err != ZX_OK || result.is_err()) {
+    WeaveLogError(Inet,"AddInterface failed %d:%s\n", err, zx_status_get_string(err));
+    return err;
+  }
+
+  mInterfaceId = result.response().id;
+  return INET_NO_ERROR;
+}
+
+INET_ERROR TunEndPoint::CreateHostDevice(const char *intfName) {
+  fuchsia::hardware::network::DeviceSyncPtr device;
+  fuchsia::net::tun::Protocols protos;
+  protos.set_network_device(device.NewRequest());
+  mTunDevice->ConnectProtocols(std::move(protos));
+  return AddInterfaceToNetstack(device, intfName);
+}
+
+/* Read packets from TUN device in Linux */
+zx_status_t TunEndPoint::GetSignalsEventPair(zx::eventpair &events)
+{
+  if (!mTunCtl.is_bound()) {
+    WeaveLogError(Inet, "Can't read as mtunctl is not bound");
+    return ZX_ERR_INTERNAL;
+  }
+
+  zx_status_t status = mTunDevice->GetSignals(&events);
+  if (status != 0) {
+    WeaveLogError(Inet, "Failed to get signals from Tun: %s\n", zx_status_get_string(status));
+    return status;
+  }
+
+  return ZX_OK;
+}
+#endif //WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
 
 /**
  * Initialize the Tunnel EndPoint object.
@@ -105,7 +229,7 @@ INET_ERROR TunEndPoint::Open (const char *intfName)
     err = TunDevOpen(intfName);
     SuccessOrExit(err);
 
-    printf("Opened tunnel device: %s\n", intfName);
+    WeaveLogError(Inet, "Opened tunnel device: %s\n", intfName);
 
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
@@ -131,7 +255,11 @@ void TunEndPoint::Close (void)
         // might lose reference to a particular netif index that
         // it might be holding on to.
 #if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+        if (mInterfaceId >= 0)
+#else
         if (mSocket >= 0)
+#endif //WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
         {
             Weave::System::Layer& lSystemLayer = SystemLayer();
 
@@ -215,7 +343,7 @@ bool TunEndPoint::IsInterfaceUp (void) const
     ExitNow();
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 
-#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
     int sockfd = INET_INVALID_SOCKET_FD;
     struct ::ifreq ifr;
 
@@ -243,8 +371,29 @@ bool TunEndPoint::IsInterfaceUp (void) const
 
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    if (!mStackPtr.is_bound()) {
+      WeaveLogError(Inet, "mStackPtr is not bound");
+      ExitNow(ret = false);
+    }
+    else {
+      zx_status_t err;
+      fuchsia::net::stack::Stack_GetInterfaceInfo_Result result;
+      err = mStackPtr->GetInterfaceInfo(mInterfaceId, &result);
+      if (err != ZX_OK) {
+        WeaveLogError(Inet, "GetInterfaceInfo failed: %s", zx_status_get_string(err));
+        ExitNow(ret = false);
+      }
+      fuchsia::net::stack::Stack_GetInterfaceInfo_Response resp = std::move(result.response());
+      if (resp.info.properties.administrative_status == fuchsia::net::stack::AdministrativeStatus::ENABLED &&
+          resp.info.properties.physical_status == fuchsia::net::stack::PhysicalStatus::UP) {
+        ExitNow(ret = true);
+      }
+    }
+#endif //WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+
 exit:
-#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
     if (sockfd >= 0)
     {
         close(sockfd);
@@ -276,7 +425,7 @@ INET_ERROR TunEndPoint::InterfaceUp (void)
     ExitNow();
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 
-#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
     int sockfd = INET_INVALID_SOCKET_FD;
     struct ::ifreq ifr;
 
@@ -316,8 +465,20 @@ INET_ERROR TunEndPoint::InterfaceUp (void)
 
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    // Set tun device to online
+    fuchsia::net::stack::Stack_EnableInterface_Result result;
+    mTunDevice->SetOnline(true);
+    if (!mStackPtr.is_bound()) {
+      ExitNow(err = ZX_ERR_BAD_STATE);
+    }
+
+    // Enable the tun interface.
+    err = mStackPtr->EnableInterface(mInterfaceId, &result);
+#endif //WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+
 exit:
-#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
     if (sockfd >= 0)
     {
         close(sockfd);
@@ -336,10 +497,6 @@ exit:
 INET_ERROR TunEndPoint::InterfaceDown (void)
 {
     INET_ERROR err = INET_NO_ERROR;
-#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
-    int sockfd = INET_INVALID_SOCKET_FD;
-    struct ::ifreq ifr;
-#endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
 #if WEAVE_SYSTEM_CONFIG_USE_LWIP
     // Lock LwIP stack
@@ -356,7 +513,9 @@ INET_ERROR TunEndPoint::InterfaceDown (void)
     ExitNow();
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 
-#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    int sockfd = INET_INVALID_SOCKET_FD;
+    struct ::ifreq ifr;
     memset(&ifr, 0, sizeof(ifr));
 
     //Get interface
@@ -385,8 +544,24 @@ INET_ERROR TunEndPoint::InterfaceDown (void)
     }
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    fuchsia::net::stack::Stack_DisableInterface_Result result;
+    if (!mStackPtr.is_bound()) {
+      WeaveLogError(Inet, "InterfaceDown failed as mStackPtr is not bound\n");
+      ExitNow(err = ZX_ERR_BAD_STATE);
+    }
+    // Set offline and disable the interface.
+    mTunDevice->SetOnline(false);
+
+    err = mStackPtr->DisableInterface(mInterfaceId, &result);
+    if (err != ZX_OK) {
+      WeaveLogError(Inet, "DisableInterface failed: %s\n", zx_status_get_string(err));
+      return err;
+    }
+
+#endif //WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
 exit:
-#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
     if (sockfd >= 0)
     {
         close(sockfd);
@@ -407,7 +582,7 @@ InterfaceId TunEndPoint::GetTunnelInterfaceId(void)
     return &mTunNetIf;
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 
-#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
     INET_ERROR err = INET_NO_ERROR;
     InterfaceId tunIntfId = INET_NULL_INTERFACEID;
     const char *tunIntfPtr = &tunIntfName[0];
@@ -420,6 +595,9 @@ InterfaceId TunEndPoint::GetTunnelInterfaceId(void)
 
     return tunIntfId;
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    return mInterfaceId;
+#endif
 }
 
 #if WEAVE_SYSTEM_CONFIG_USE_LWIP
@@ -456,14 +634,38 @@ exit:
 INET_ERROR TunEndPoint::TunDevSendMessage(PacketBuffer *msg)
 {
     INET_ERROR ret = INET_NO_ERROR;
-    ssize_t lenSent = 0;
     uint8_t *p = NULL;
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    fuchsia::net::tun::Frame frame;
+    fuchsia::net::tun::Device_WriteFrame_Result result;
+    if (msg == NULL) {
+      return INET_ERROR_BAD_ARGS;
+    }
+    p = msg->Start();
+    std::vector<uint8_t> data(p, p + msg->DataLength());
+    if (!mTunCtl.is_bound()) {
+      WeaveLogError(Inet, "send failed as tunctl is not bound\n");
+      return ZX_ERR_BAD_STATE;
+    }
+
+    frame.set_frame_type(fuchsia::hardware::network::FrameType::IPV6);
+    frame.set_data(data);
+    ret = mTunDevice->WriteFrame(std::move(frame), &result);
+    if (ret != ZX_OK) {
+      WeaveLogError(Inet, "write failed: %s", zx_status_get_string(ret));
+      return ret;
+    }
+    if (result.is_err()) {
+      WeaveLogError(Inet, "write failed: %s", zx_status_get_string(result.err()));
+      return result.err();
+    }
+#else
+    ssize_t lenSent = 0;
     // no packet could be read, silently ignore this
     VerifyOrExit(msg != NULL, ret = INET_ERROR_BAD_ARGS);
 
     p = msg->Start();
-
     lenSent = write(mSocket, p, msg->DataLength());
     if (lenSent < 0)
     {
@@ -473,8 +675,8 @@ INET_ERROR TunEndPoint::TunDevSendMessage(PacketBuffer *msg)
     {
         ExitNow(ret = INET_ERROR_OUTBOUND_MESSAGE_TRUNCATED);
     }
-
 exit:
+#endif
     if (msg != NULL)
     {
         PacketBuffer::Free(msg);
@@ -658,6 +860,22 @@ err_t TunEndPoint::TunInterfaceNetifInit (struct netif *netif)
 /* Open a tun device in linux */
 INET_ERROR TunEndPoint::TunDevOpen (const char *intfName)
 {
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    INET_ERROR ret = INET_NO_ERROR;
+    //Create the tunnel device
+    ret = CreateTunDevice();
+    if (ret != 0) {
+      WeaveLogError(Inet, "CreateTunDevice failed %d\n", ret);
+      return ret;
+    }
+
+    ret = CreateHostDevice(intfName);
+    if (ret != 0) {
+      WeaveLogError(Inet, "CreateHostDevice failed %d\n", ret);
+      return ret;
+    }
+    return ret;
+#else
     struct ::ifreq ifr;
     int fd = INET_INVALID_SOCKET_FD;
     INET_ERROR ret = INET_NO_ERROR;
@@ -707,35 +925,66 @@ exit:
     {
         TunDevClose();
     }
-
     return ret;
+#endif
 }
 
 /* Close a tun device */
 void TunEndPoint::TunDevClose (void)
 {
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+  INET_ERROR err = INET_NO_ERROR;
+  fuchsia::net::stack::Stack_DelEthernetInterface_Result result;
+  if (!mStackPtr.is_bound()) {
+    WeaveLogError(Inet, "TunDevClose failed as mStackPtr is not bound to service\n");
+    return;
+  }
+  err = mStackPtr->DelEthernetInterface(mInterfaceId, &result);
+  if (err != ZX_OK) {
+    WeaveLogError(Inet, "DelInterface failed %d: %s\n", err, zx_status_get_string(err));
+  }
+  mInterfaceId = INET_INVALID_SOCKET_FD;
+#else
     if (mSocket >= 0)
     {
         close(mSocket);
     }
     mSocket = INET_INVALID_SOCKET_FD;
+#endif
 }
 
+#if !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
 /* Get the tun device interface in Linux */
 int TunEndPoint::TunGetInterface (int fd,
                                   struct ::ifreq *ifr)
 {
     return ioctl(fd, TUNGETIFF, (void*)ifr);
 }
+#endif // !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
 
-/* Read packets from TUN device in Linux */
 INET_ERROR TunEndPoint::TunDevRead (PacketBuffer *msg)
 {
-    ssize_t rcvLen;
     INET_ERROR err = INET_NO_ERROR;
     uint8_t *p = NULL;
     p = msg->Start();
 
+#ifdef WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    fuchsia::net::tun::Device_ReadFrame_Result result;
+    if (!mTunCtl.is_bound()) {
+      WeaveLogError(Inet, "Can't read as mTunCtl is not bound\n");
+      ExitNow(err = ZX_ERR_BAD_STATE);
+    }
+    err = mTunDevice->ReadFrame(&result);
+    if (result.is_err()) {
+      ExitNow(err = result.err());
+    }
+    if (result.is_response()) {
+      std::vector<uint8_t> data = result.response().frame.data();
+      memcpy(p, data.data(), data.size());
+      msg->SetDataLength((uint16_t)data.size());
+    }
+#else
+    ssize_t rcvLen;
     rcvLen = read(mSocket, p, msg->AvailableDataLength());
     if (rcvLen < 0)
     {
@@ -749,7 +998,8 @@ INET_ERROR TunEndPoint::TunDevRead (PacketBuffer *msg)
     {
         msg->SetDataLength((uint16_t)rcvLen);
     }
-
+#endif //WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+exit:
     return err;
 }
 
