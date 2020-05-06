@@ -181,6 +181,7 @@ private:
 
     friend class PlatformManagerImpl;
     template<class> friend class Internal::GenericPlatformManagerImpl;
+    template<class> friend class Internal::GenericPlatformManagerImpl_Fuchsia;
     template<class> friend class Internal::GenericPlatformManagerImpl_FreeRTOS;
     friend class Internal::NetworkProvisioningServerImpl;
     template<class> friend class Internal::GenericNetworkProvisioningServerImpl;

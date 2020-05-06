@@ -409,6 +409,8 @@ INET_ERROR InetLayer::Shutdown(void)
 
     State = kState_NotInitialized;
 
+    SetPlatformData(NULL);
+
 exit:
     Platform::InetLayer::DidShutdown(this, mContext, err);
 
