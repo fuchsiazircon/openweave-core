@@ -32,6 +32,12 @@
 
 #include <SystemLayer/SystemPacketBuffer.h>
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+#include <fuchsia/net/tun/cpp/fidl.h>
+#include <fuchsia/net/stack/cpp/fidl.h>
+#include <lib/sys/cpp/component_context.h>
+#endif
+
 #if WEAVE_SYSTEM_CONFIG_USE_LWIP
 #include "lwip/netif.h"
 #include <lwip/ip_addr.h>
@@ -196,6 +202,23 @@ private:
     INET_ERROR CheckV6Sanity(Weave::System::PacketBuffer *message);
     // Function for sending the IPv6 packets over Linux sockets or LwIP.
     INET_ERROR TunDevSendMessage(Weave::System::PacketBuffer *msg);
+
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    fuchsia::net::tun::ControlSyncPtr mTunCtl;
+    fuchsia::net::tun::DeviceSyncPtr mTunDevice;
+    fuchsia::net::stack::StackSyncPtr mStackPtr;
+    sys::ComponentContext* mCtxt;
+    uint64_t mInterfaceId;
+
+    fidl::InterfaceHandle<fuchsia::net::tun::Control> ConnectNetworkTun(sys::ComponentContext *ctxt);
+    INET_ERROR AddInterfaceToNetstack(fuchsia::hardware::network::DeviceSyncPtr& device, const char *intfName);
+    INET_ERROR CreateTunDevice();
+    INET_ERROR CreateHostDevice(const char* intfName);
+    fuchsia::net::tun::DeviceConfig DefaultDeviceConfig();
+    fuchsia::net::tun::BaseConfig DefaultBaseConfig();
+    zx_status_t GetSignalsEventPair(zx::eventpair &events);
+    SocketEvents IsReadable();
+#endif
 
 #if WEAVE_SYSTEM_CONFIG_USE_LWIP
     // Network interface structure holding the tunnel interface in LwIP.
