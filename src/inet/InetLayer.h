@@ -65,6 +65,12 @@
 #include <InetLayer/InetLayerBasis.h>
 #include <InetLayer/InetLayerEvents.h>
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+#include <lib/sys/cpp/component_context.h>
+#include <lib/zx/eventpair.h>
+#include <src/lib/fsl/tasks/fd_waiter.h>
+#endif
+
 #if INET_CONFIG_ENABLE_DNS_RESOLVER
 #include <InetLayer/DNSResolver.h>
 #endif // INET_CONFIG_ENABLE_DNS_RESOLVER
@@ -197,6 +203,13 @@ class NL_DLL_EXPORT InetLayer
         kState_Initialized = 1,                 /**< Initialized state. */
         kState_ShutdownInProgress = 2,          /**< State where Shutdown has been triggered. */
     } State;                                    /**< [READ-ONLY] Current state. */
+
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    typedef struct {
+        async_dispatcher_t *dispatcher;
+        sys::ComponentContext *ctxt;
+    } FuchsiaPlatformData;
+#endif
 
     InetLayer(void);
 
@@ -366,6 +379,12 @@ private:
     void*                   mContext;
     void*                   mPlatformData;
     Weave::System::Layer*   mSystemLayer;
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    zx::eventpair           mEventPair;
+    void SignalHandler(async_dispatcher_t* dispatcher, async::WaitBase* wait, zx_status_t status,
+                const zx_packet_signal_t* signal);
+    async::WaitMethod<InetLayer, &InetLayer::SignalHandler> mSignalWaiter{this};
+#endif
 
 #if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 #if INET_CONFIG_ENABLE_DNS_RESOLVER && INET_CONFIG_ENABLE_ASYNC_DNS_SOCKETS
