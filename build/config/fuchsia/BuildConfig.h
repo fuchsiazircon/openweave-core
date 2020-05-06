@@ -6,6 +6,7 @@
 
 /* Path to BLE platform config header file */
 /* #undef BLE_PLATFORM_CONFIG_INCLUDE */
+#define FUCHSIA_PLATFORM 1
 
 /* Path to Weave BLE Layer platform config header file */
 #define BLE_PROJECT_CONFIG_INCLUDE <BleProjectConfig.h>
@@ -324,7 +325,7 @@
 
 /* Define to 1 for enabling TUN Endpoint (only for LWIP and Linux w/ support)
    */
-#define INET_CONFIG_ENABLE_TUN_ENDPOINT 0
+#define INET_CONFIG_ENABLE_TUN_ENDPOINT 1
 
 /* Define to 1 for enabling UDP Endpoint */
 #define INET_CONFIG_ENABLE_UDP_ENDPOINT 1
