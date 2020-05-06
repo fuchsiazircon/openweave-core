@@ -65,6 +65,10 @@
 #include <InetLayer/InetLayerBasis.h>
 #include <InetLayer/InetLayerEvents.h>
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+#include <lib/zx/eventpair.h>
+#endif
+
 #if INET_CONFIG_ENABLE_DNS_RESOLVER
 #include <InetLayer/DNSResolver.h>
 #endif // INET_CONFIG_ENABLE_DNS_RESOLVER
@@ -285,6 +289,10 @@ class NL_DLL_EXPORT InetLayer
 
 #if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
     void PrepareSelect(int& nfds, fd_set *readfds, fd_set *writefds, fd_set *exceptfds, struct timeval& sleepTime);
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    void PrepareSelect(zx::eventpair& events);
+    void HandleSignals(zx::eventpair& events);
+#endif
     void HandleSelectResult(int selectRes, fd_set *readfds, fd_set *writefds, fd_set *exceptfds);
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 

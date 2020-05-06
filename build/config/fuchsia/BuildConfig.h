@@ -6,6 +6,12 @@
 
 /* Path to BLE platform config header file */
 /* #undef BLE_PLATFORM_CONFIG_INCLUDE */
+#define WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN 1
+
+/* Enable debug for dumping certs */
+#define WEAVE_CONFIG_ENABLE_SECURITY_DEBUG_FUNCS 0
+
+#define WEAVE_CONFIG_DEBUG_CERT_VALIDATION 0
 
 /* Path to Weave BLE Layer platform config header file */
 #define BLE_PROJECT_CONFIG_INCLUDE <BleProjectConfig.h>
@@ -324,7 +330,7 @@
 
 /* Define to 1 for enabling TUN Endpoint (only for LWIP and Linux w/ support)
    */
-#define INET_CONFIG_ENABLE_TUN_ENDPOINT 0
+#define INET_CONFIG_ENABLE_TUN_ENDPOINT 1
 
 /* Define to 1 for enabling UDP Endpoint */
 #define INET_CONFIG_ENABLE_UDP_ENDPOINT 1
