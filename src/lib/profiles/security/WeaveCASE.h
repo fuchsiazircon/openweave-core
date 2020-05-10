@@ -215,6 +215,7 @@ public:
 class WeaveCASEAuthDelegate
 {
 public:
+    virtual ~WeaveCASEAuthDelegate() {}
 
 #if !WEAVE_CONFIG_LEGACY_CASE_AUTH_DELEGATE
 
