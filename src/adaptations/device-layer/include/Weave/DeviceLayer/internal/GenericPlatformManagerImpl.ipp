@@ -45,6 +45,7 @@ namespace Weave {
 namespace DeviceLayer {
 namespace Internal {
 
+extern WEAVE_ERROR InitCASEAuthDelegate();
 extern WEAVE_ERROR InitEntropy();
 
 template<class ImplClass>
@@ -144,6 +145,10 @@ WEAVE_ERROR GenericPlatformManagerImpl<ImplClass>::_InitWeaveStack(void)
     // Arrange for the security manager to call a handler function whenever
     // a new secure session is established.
     SecurityMgr.OnSessionEstablished = ImplClass::HandleSessionEstablished;
+
+    // Initialize the CASE auth delegate object.
+    err = InitCASEAuthDelegate();
+    SuccessOrExit(err);
 
 #if WEAVE_CONFIG_SECURITY_TEST_MODE
     SecurityMgr.CASEUseKnownECDHKey = true;
