@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "0bd0c2c0_71411d9e",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/ConnectivityManager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-05-29T20:37:44Z",
+      "side": 1,
+      "message": "Without this, we can\u0027t invoke the Init() as its private. same issue as ConfigurationManager.",
+      "parentUuid": "6397fd0f_2dddf6c1",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 78
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43fcc7b6_54b89f7d",
         "filename": "src/inet/InetLayer.cpp",
         "patchSetId": 5
@@ -203,6 +227,30 @@
     },
     {
       "key": {
+        "uuid": "380ea4eb_871e118b",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-05-29T20:37:44Z",
+      "side": 1,
+      "message": "This was just for the sake of initializing and testing. We could use anything we want. Should we be using an IP from the same subnet as other interfaces?. Thoughts?",
+      "parentUuid": "20f94fe2_3b84ab02",
+      "range": {
+        "startLine": 76,
+        "startChar": 42,
+        "endLine": 76,
+        "endChar": 76
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74134af2_a54bf094",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 5
@@ -323,6 +371,30 @@
       "writtenOn": "2020-05-29T19:44:11Z",
       "side": 1,
       "message": "I\u0027d expect WARM to manage a lot of this, why do we set the tunnel address ourselves?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 25
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0fa5dc_0683b931",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-05-29T20:37:44Z",
+      "side": 1,
+      "message": "I just added a mac randomly for the sake of it...nothing specific...interesting that you mentioned warm will configure it?..how is that?\ncan you please point me to the code..",
+      "parentUuid": "0c14649b_353e99b9",
       "range": {
         "startLine": 127,
         "startChar": 0,
