@@ -1,0 +1,383 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0875f10d_a41f84ff",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "Limit what goes in public_deps to things that are exposed in the public headers. (e.g. If the Inet header now exposes TUN, then include it here, but otherwise, it should go into deps).",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d943c6a_57a03735",
+        "filename": "build/config/fuchsia/BuildConfig.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "We\u0027re making a point change in the Inet layer, I\u0027d instead recommend:\n\n1) In src/system/SystemConfig.h, introduce WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN. It should default to 0.\n2) In this file, set it to 1.",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6397fd0f_2dddf6c1",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/ConnectivityManager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "Why is this required?",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 78
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43fcc7b6_54b89f7d",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "Add a comment explaining why, we may need to figure out how to merge this later.",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 26
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22d21bf_2ba11067",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "Needs to be behind define.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f3b8475_982fe282",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "This should be inside the define, otherwise it would introduce unused warnings.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eedd1f9_0dd586ed",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "Use openweave-core naming convention, rxFrameTypes.",
+      "range": {
+        "startLine": 57,
+        "startChar": 53,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e5e04c_2c213d94",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "Add some comments between each section here.",
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f94fe2_3b84ab02",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "Why this MAC?",
+      "range": {
+        "startLine": 76,
+        "startChar": 42,
+        "endLine": 76,
+        "endChar": 76
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74134af2_a54bf094",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "These should return INET_ERROR types.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "296ac48a_62ceb1c0",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "Log an error here as well.",
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af6a9e5_0f6efdc9",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "While inside openweave-core, feel free to use the SuccessOrExit pattern.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765a0be5_560e17cb",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "nit: deviceDefinition",
+      "range": {
+        "startLine": 103,
+        "startChar": 40,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f1c0fb6_8529d6fa",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "If you\u0027re moving this, you should accept a unique_ptr, instead of a reference to it (it should be obvious from the function caller that they lose ownership of the pointer).",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c14649b_353e99b9",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "I\u0027d expect WARM to manage a lot of this, why do we set the tunnel address ourselves?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 25
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50442619_6e1bad97",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "These should also be behind the define.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c5333a_fec3e80d",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-05-29T19:44:11Z",
+      "side": 1,
+      "message": "nit: Remove unused and sort, keep similar types together if there is no other command type.\nnit: Any reason not to use \u0027fuchsia::net::tun::DeviceSyncPtr\u0027?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 26
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
