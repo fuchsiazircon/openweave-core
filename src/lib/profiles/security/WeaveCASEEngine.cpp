@@ -42,7 +42,7 @@
 #include <Weave/Support/crypto/EllipticCurve.h>
 #include <Weave/Support/CodeUtils.h>
 #include <Weave/Support/WeaveFaultInjection.h>
-
+#include <Weave/Profiles/security/WeaveSecurityDebug.h>
 
 namespace nl {
 namespace Weave {
@@ -613,7 +613,6 @@ WEAVE_ERROR WeaveCASEEngine::AppendCertInfo(BeginSessionContext & msgCtx, Packet
     // Capture the encoded length of the CertificateInformation structure, which will be included in
     // the message header.
     msgCtx.CertInfoLength = (uint16_t)writer.GetLengthWritten();
-
 #else // !WEAVE_CONFIG_LEGACY_CASE_AUTH_DELEGATE
 
     // Call the auth delegate to generate the certificate information for the local node and append it

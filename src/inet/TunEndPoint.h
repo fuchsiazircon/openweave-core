@@ -214,6 +214,7 @@ private:
     INET_ERROR CreateTunDevice();
     INET_ERROR CreateHostDevice(const char* intfName);
     INET_ERROR AddInterfaceToNetstack(fuchsia::hardware::network::DeviceSyncPtr& device, const char *intfName);
+    SocketEvents IsReadable();
 #endif
 
 #if WEAVE_SYSTEM_CONFIG_USE_LWIP

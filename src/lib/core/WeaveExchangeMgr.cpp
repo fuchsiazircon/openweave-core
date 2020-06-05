@@ -1606,8 +1606,9 @@ WEAVE_ERROR WeaveExchangeManager::SendFromRetransTable(RetransTableEntry *entry)
     //err is set to WEAVE_NO_ERROR.
     if (WeaveMessageLayer::IsSendErrorNonCritical(err))
     {
-        WeaveLogError(ExchangeManager, "Non-crit err %ld sending Weave MsgId:%08" PRIX32 " from retrans table",
-                      long(err), entry->msgId);
+        char ip[128] = {'\0'};
+        WeaveLogError(ExchangeManager, "Non-crit err %ld sending Weave MsgId:%08" PRIX32 " from retrans table for interface ipv6 %d addr %s, port %u if %u",
+                      long(err), entry->msgId, ec->PeerAddr.IsIPv6(), ec->PeerAddr.ToString(ip, 128), ec->PeerPort, ec->PeerIntf);
         err = WEAVE_NO_ERROR;
     }
     else

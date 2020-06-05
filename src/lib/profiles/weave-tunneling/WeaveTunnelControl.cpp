@@ -37,6 +37,7 @@
 #include <Weave/Profiles/ProfileCommon.h>
 #include <Weave/Core/WeaveServerBase.h>
 #include <Weave/Core/WeaveTLV.h>
+#include <Weave/Core/WeaveTLVDebug.hpp>
 
 #if WEAVE_CONFIG_ENABLE_TUNNELING
 
@@ -765,6 +766,18 @@ exit:
     return err;
 }
 
+static void _DumpWriter(const char *aFormat, ...)
+{
+    va_list args;
+
+    va_start(args, aFormat);
+
+    vprintf(aFormat, args);
+
+    va_end(args);
+}
+
+
 WEAVE_ERROR WeaveTunnelControl::ParseTunnelTLVData(StatusReport & report, bool & outIsRoutingRestricted)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
@@ -788,6 +801,7 @@ WEAVE_ERROR WeaveTunnelControl::ParseTunnelTLVData(StatusReport & report, bool &
 
     tunReader.Init(tlvData, tlvDataLen);
 
+    nl::Weave::TLV::Debug::Dump(tunReader, _DumpWriter);
     err = tunReader.Next();
     SuccessOrExit(err);
 
@@ -810,6 +824,7 @@ WEAVE_ERROR WeaveTunnelControl::ParseTunnelTLVData(StatusReport & report, bool &
     err = tunReader.Get(outIsRoutingRestricted);
     SuccessOrExit(err);
 
+    WeaveLogError(WeaveTunnel, "routingrestricted %d\n", outIsRoutingRestricted);
 exit:
     return err;
 }

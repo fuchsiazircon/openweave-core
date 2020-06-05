@@ -51,8 +51,8 @@
 #if WEAVE_CONFIG_USE_MICRO_ECC
 #define uECC_WORD_SIZE 4
 #define uECC_ENABLE_VLI_API 1
-#include <micro-ecc/uECC.h>
-#include <micro-ecc/uECC_vli.h>
+#include "uECC.h"
+#include "uECC_vli.h"
 #endif
 
 #if WEAVE_CONFIG_USE_OPENSSL_ECC && WEAVE_IS_ECJPAKE_ENABLED

@@ -1463,7 +1463,11 @@ void InetLayer::PrepareSelect(int& nfds, fd_set *readfds, fd_set *writefds, fd_s
     {
         TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
         if ((lEndPoint != NULL) && lEndPoint->IsCreatedByInetLayer(*this))
+#if FUCHSIA_PLATFORM
+            lEndPoint->PrepareIO();
+#else
             lEndPoint->PrepareIO().SetFDs(lEndPoint->mSocket, nfds, readfds, writefds, exceptfds);
+#endif
     }
 #endif // INET_CONFIG_ENABLE_TUN_ENDPOINT
 
@@ -1552,7 +1556,11 @@ void InetLayer::HandleSelectResult(int selectRes, fd_set *readfds, fd_set *write
             TunEndPoint* lEndPoint = TunEndPoint::sPool.Get(*mSystemLayer, i);
             if ((lEndPoint != NULL) && lEndPoint->IsCreatedByInetLayer(*this))
             {
+#if FUCHSIA_PLATFORM
+                lEndPoint->mPendingIO = lEndPoint->IsReadable();
+#else
                 lEndPoint->mPendingIO = SocketEvents::FromFDs(lEndPoint->mSocket, readfds, writefds, exceptfds);
+#endif
             }
         }
 #endif // INET_CONFIG_ENABLE_TUN_ENDPOINT

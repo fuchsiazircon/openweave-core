@@ -38,6 +38,7 @@
 #include <Weave/Profiles/security/WeaveCert.h>
 #include <Weave/Support/CodeUtils.h>
 #include <Weave/Support/TimeUtils.h>
+#include <Weave/Profiles/security/WeaveSecurityDebug.h>
 
 namespace nl {
 namespace Weave {
@@ -606,9 +607,12 @@ WEAVE_ERROR WeaveCertificateSet::FindValidCert(const WeaveDN& subjectDN, const C
         ExitNow();
 
     // For each cert in the set...
+    WeaveLogError(SecurityManager, "CertCount is %d", CertCount);
     for (uint8_t i = 0; i < CertCount; i++)
     {
         WeaveCertificateData& candidateCert = Certs[i];
+
+        PrintCert(stdout, candidateCert, NULL, 2, true);
 
         // Skip the certificate if its subject DN and key id do not match the input criteria.
         if (!subjectDN.IsEmpty() && !candidateCert.SubjectDN.IsEqual(subjectDN))

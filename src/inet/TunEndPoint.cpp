@@ -134,7 +134,20 @@ INET_ERROR TunEndPoint::AddInterfaceToNetstack(fuchsia::hardware::network::Devic
     WeaveLogError(Inet, "AddInterface address failed %d:%s\n", err, zx_status_get_string(err));
     return err;
   }
-  return INET_NO_ERROR;
+
+ /*  uint64_t globalId = 0;
+   IPAddress tunULAAddr;
+
+   globalId = WeaveFabricIdToIPv6GlobalId(ExchangeMgr.FabricState->FabricId);
+   tunULAAddr = IPAddress::MakeULA(globalId, kWeaveSubnetId_Service,
+                                   nl::Weave::WeaveNodeIdToIPv6InterfaceId(ExchangeMgr.FabricState->LocalNodeId));
+   err = InterfaceAddAddress(mInterfaceId, tunULAAddr, NL_INET_IPV6_MAX_PREFIX_LEN);
+   if (err != WEAVE_NO_ERROR)
+   {
+       WeaveLogError(WeaveTunnel, "Failed to add service address to Weave tunnel interface\n");
+       return err;
+   }*/
+    return INET_NO_ERROR;
 }
 
 INET_ERROR TunEndPoint::CreateHostDevice(const char *intfName) {
@@ -942,7 +955,34 @@ int TunEndPoint::TunGetInterface (int fd,
 }
 #endif
 
+#if FUCHSIA_PLATFORM
 /* Read packets from TUN device in Linux */
+SocketEvents TunEndPoint::IsReadable()
+{
+  SocketEvents res;
+
+  if (!mTunCtlSyncPtr.is_bound()) {
+    WeaveLogError(Inet, "Can't read as mtunctl is not bound");
+  }
+
+  zx::eventpair signals;
+  zx_status_t status = mTunDeviceHandle->GetSignals(&signals);
+  if (status != 0) {
+    WeaveLogError(Inet, "GetSignals status %d\n", status);
+    return res;
+  }
+
+  status = signals.wait_one(static_cast<uint32_t>(fuchsia::net::tun::Signals::READABLE),
+      zx::time(0), nullptr);
+  if (status != ZX_OK) {
+    WeaveLogError(Inet, "signals.wait_one failed %d", status);
+    return res;
+  }
+  res.SetRead();
+  return res;
+}
+#endif
+
 INET_ERROR TunEndPoint::TunDevRead (PacketBuffer *msg)
 {
     INET_ERROR err = INET_NO_ERROR;

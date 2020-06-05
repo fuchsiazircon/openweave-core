@@ -8,6 +8,11 @@
 /* #undef BLE_PLATFORM_CONFIG_INCLUDE */
 #define FUCHSIA_PLATFORM 1
 
+/* Enable debug for dumping certs */
+#define WEAVE_CONFIG_ENABLE_SECURITY_DEBUG_FUNCS 1
+
+#define WEAVE_CONFIG_DEBUG_CERT_VALIDATION 1
+
 /* Path to Weave BLE Layer platform config header file */
 #define BLE_PROJECT_CONFIG_INCLUDE <BleProjectConfig.h>
 
