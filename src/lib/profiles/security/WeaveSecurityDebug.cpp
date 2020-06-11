@@ -265,23 +265,29 @@ NL_DLL_EXPORT void PrintCertValidationResults(FILE *out, const WeaveCertificateS
 
     WEAVE_ERROR *certValidRes = validContext.CertValidationResults;
 
+    if (certSet.CertCount == 0) {
+      fprintf(out, "Certificate set is empty.\n");
+    }
+    if (validContext.CertValidationResultsLen <= 0) {
+      fprintf(out, "CertValidationResultsLen is 0\n");
+    }
     for (uint8_t i = 0; i < certSet.CertCount && i < validContext.CertValidationResultsLen; i++)
     {
         const WeaveCertificateData& cert = certSet.Certs[i];
         Indent(out, indent);
         if (certValidRes[i] == WEAVE_NO_ERROR)
-            printf("Cert %d: Validation successful\n", i);
+            fprintf(out, "Cert %d: Validation successful\n", i);
         else if (certValidRes[i] == WEAVE_CERT_NOT_USED)
-            printf("Cert %d: Not used during validation\n", i);
+            fprintf(out, "Cert %d: Not used during validation\n", i);
         else
-            printf("Cert %d: %s\n", i, nl::ErrorStr(certValidRes[i]));
+            fprintf(out, "Cert %d: %s\n", i, nl::ErrorStr(certValidRes[i]));
         PrintCert(out, cert, &certSet, indent + 2, false);
         if (&cert == validContext.TrustAnchor)
         {
             Indent(out, indent + 2);
-            printf("Is Trust Anchor: true\n");
+            fprintf(out, "Is Trust Anchor: true\n");
         }
-        printf("\n");
+        fprintf(out, "\n");
     }
 
 #endif // WEAVE_CONFIG_DEBUG_CERT_VALIDATION
