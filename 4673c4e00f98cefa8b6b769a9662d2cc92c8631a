@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "efe2822c_310b190a",
+        "filename": "build/config/fuchsia/BuildConfig.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d943c6a_57a03735",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6397fd0f_2dddf6c1",
         "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/ConnectivityManager.h",
         "patchSetId": 5
@@ -118,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "7c80ca74_2249f0aa",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43fcc7b6_54b89f7d",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 26
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d22d21bf_2ba11067",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 5
@@ -138,6 +186,30 @@
       "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85192ea8_bbeb3c20",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d22d21bf_2ba11067",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "0f4a1e07_b44c5bbb",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f3b8475_982fe282",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4eedd1f9_0dd586ed",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 5
@@ -187,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "6d4431d4_b3e70c77",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4eedd1f9_0dd586ed",
+      "range": {
+        "startLine": 57,
+        "startChar": 53,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27e5e04c_2c213d94",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 5
@@ -201,6 +321,24 @@
       "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad048a4_a5e3330a",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27e5e04c_2c213d94",
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -251,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "ee01d0ca_b1572c56",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack. Removed this as Warm is configuring the required ipv6 address.",
+      "parentUuid": "380ea4eb_871e118b",
+      "range": {
+        "startLine": 76,
+        "startChar": 42,
+        "endLine": 76,
+        "endChar": 76
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74134af2_a54bf094",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 5
@@ -274,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "209f78be_36a3861a",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74134af2_a54bf094",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "296ac48a_62ceb1c0",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 5
@@ -288,6 +474,24 @@
       "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16cf3f15_bb8a82b7",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "296ac48a_62ceb1c0",
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -314,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "e988ec75_3d41f61a",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1af6a9e5_0f6efdc9",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "765a0be5_560e17cb",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 5
@@ -337,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "789d615a_34bfb14b",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "765a0be5_560e17cb",
+      "range": {
+        "startLine": 103,
+        "startChar": 40,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f1c0fb6_8529d6fa",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 5
@@ -348,6 +600,30 @@
       "writtenOn": "2020-05-29T19:44:11Z",
       "side": 1,
       "message": "If you\u0027re moving this, you should accept a unique_ptr, instead of a reference to it (it should be obvious from the function caller that they lose ownership of the pointer).",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b08bb54_cd00e068",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "DeviceSyncPtr is a typedef for unique_ptr\u003cDeviceSync\u003e. So im using that as is and more so the constructor is deleted for copy.",
+      "parentUuid": "7f1c0fb6_8529d6fa",
       "range": {
         "startLine": 106,
         "startChar": 12,
@@ -407,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "77476976_07c9638c",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack. This is removed as i implemented the required apis in warm_support.",
+      "parentUuid": "fd0fa5dc_0683b931",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 25
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50442619_6e1bad97",
         "filename": "src/inet/TunEndPoint.h",
         "patchSetId": 5
@@ -430,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "35627b08_1551c3db",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50442619_6e1bad97",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85c5333a_fec3e80d",
         "filename": "src/inet/TunEndPoint.h",
         "patchSetId": 5
@@ -450,6 +774,30 @@
       "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7119cadd_78d5ab72",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-11T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85c5333a_fec3e80d",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 26
+      },
+      "revId": "4673c4e00f98cefa8b6b769a9662d2cc92c8631a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
