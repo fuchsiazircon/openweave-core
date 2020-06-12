@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4941cb9b_36177e63",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-12T17:51:43Z",
+      "side": 1,
+      "message": "May be we dont this print i suppose.",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dd76d16_9529fe4f",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-12T17:51:43Z",
+      "side": 1,
+      "message": "Ah. missed this. will remove this in the next patchset.",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
