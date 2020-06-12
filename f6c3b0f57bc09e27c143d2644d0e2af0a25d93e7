@@ -2,6 +2,350 @@
   "comments": [
     {
       "key": {
+        "uuid": "19378124_f0895f69",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "InetLayer.h:\n#include \u003clib/zx/eventpair.h\u003e\nTunEndpoint.h:\n#include \u003cfuchsia/net/tun/cpp/fidl.h\u003e\n#include \u003cfuchsia/net/stack/cpp/fidl.h\u003e\n#include \u003clib/sys/cpp/component_context.h\u003e\n\nThis list should be sorted and scoped to only dependencies you\u0027ve added to the headers. It looks like you only need:\n\n//sdk/fidl/fuchsia.net.stack,\n//sdk/fidl/fuchsia.netstack,\n//sdk/lib/sys/cpp,\n//src/connectivity/network/tun/fidl,\n//zircon/public/lib/zx\n\nThese should probably be added to src/include:common, if other source sets inside openweave-core need to refer to TunEndpoint.h. If you need any of the other libraries, they should go into the relevant sub-directories.",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "568691ab_d1e08adc",
+        "filename": "src/include/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "Only include things that appear in headers.",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eeb2de6_0fc4787a",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "nit: // Set platform data to null to explicitly allow its lifetime to end.",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 7
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8233e882_64e038d0",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "nit: Remove",
+      "range": {
+        "startLine": 1497,
+        "startChar": 0,
+        "endLine": 1497,
+        "endChar": 59
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "181c88bb_2fe59cbc",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "What do these TX flags mean? (Can you add some comments explaining why they are set to 0?)",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288eb526_dcfd34fe",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be used outside the context of CreateTunDevice, is it worth splitting into a separate function, given that its a one-liner?\n\nnit: You should also check the output of \u0027Connect\u0027.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcaa942c_066d7e2f",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "nit: static_cast\u003csys::ComponentContext*\u003e",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1af0354_069f7a31",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "nit: space between comment, and explicitly call out that PlatformData was NULL.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 46
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "829a032e_370dfbc4",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "Does this return a value we can check?",
+      "range": {
+        "startLine": 111,
+        "startChar": 11,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a629de85_4635185b",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "nit: Here and below, print out error codes and clarify NULL errors.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 43
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6acc5167_9c6244aa",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "\u0027protos\u0027 wasn\u0027t set, what\u0027s the default?",
+      "range": {
+        "startLine": 147,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 30
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f116910_bb811406",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "\"Failed to get signals from TUN: %s\\n\", zx_status_to_string(status)",
+      "range": {
+        "startLine": 161,
+        "startChar": 24,
+        "endLine": 161,
+        "endChar": 56
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98e62ec_0189f452",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem like this function is being used?",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ce7f308_fea5f94b",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "Just use the string error, both aren\u0027t required.",
+      "range": {
+        "startLine": 403,
+        "startChar": 53,
+        "endLine": 403,
+        "endChar": 94
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c8fddec_0dbd8a6c",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "This says \u0027silently ignore\u0027 but then fails below?",
+      "range": {
+        "startLine": 661,
+        "startChar": 0,
+        "endLine": 661,
+        "endChar": 52
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0ac1838_a568f0f0",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "Note?",
+      "range": {
+        "startLine": 679,
+        "startChar": 0,
+        "endLine": 679,
+        "endChar": 122
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4941cb9b_36177e63",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -19,6 +363,29 @@
     },
     {
       "key": {
+        "uuid": "df9d0d88_56ed024d",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "On failure, do we want to shut down the TunDevice?",
+      "range": {
+        "startLine": 897,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 63
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2dd76d16_9529fe4f",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -30,6 +397,52 @@
       "writtenOn": "2020-06-12T17:51:43Z",
       "side": 1,
       "message": "Ah. missed this. will remove this in the next patchset.",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc158d80_0eab9c33",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "Can we add comments above these functions explaining what they do + what the arguments are?",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 101
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c65a96_ad20b54c",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T18:36:30Z",
+      "side": 1,
+      "message": "If these are static, then they shouldn\u0027t be in the header and simply in an anonymous namespace inside the CPP file.",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 54
+      },
       "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
