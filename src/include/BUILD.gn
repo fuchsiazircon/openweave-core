@@ -811,6 +811,7 @@ group("common") {
   public_deps = [
     ":public_headers",
     "//third_party/boringssl",
+    "//third_party/micro-ecc",
     "//third_party/nlassert",
     "//third_party/nlio",
     "//third_party/openssl-ecjpake",

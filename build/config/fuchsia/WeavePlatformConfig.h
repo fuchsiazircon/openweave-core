@@ -7,6 +7,8 @@
 
 #include <zircon/status.h>
 
+// ==================== General Platform Adaptations ====================
+
 #define WEAVE_CONFIG_ERROR_TYPE zx_status_t
 #define WEAVE_CONFIG_NO_ERROR ZX_OK
 #define WEAVE_CONFIG_ERROR_MIN 4000000
@@ -61,5 +63,12 @@ extern void Log(uint8_t module, uint8_t category, const char * file, uint32_t li
     nl::Weave::Logging::Log(nl::Weave::Logging::kLogModule_##MOD, nl::Weave::Logging::kLogCategory_Retain, __FILE__, __LINE__,     \
                             MSG, ##__VA_ARGS__)
 #endif
+
+// ==================== Security Adaptations ====================
+
+/* Use uECC for elliptic curve support. This is required to support the
+ * prime192v1 EC curve, which is not supported by BoringSSL. */
+#define WEAVE_CONFIG_USE_OPENSSL_ECC 0
+#define WEAVE_CONFIG_USE_MICRO_ECC 1
 
 #endif /* WEAVEPLATFORMCONFIG_H */
