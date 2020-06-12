@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91c9d5eb_86839f78",
+        "filename": "src/lib/profiles/security/WeaveSecurityDebug.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T23:49:05Z",
+      "side": 1,
+      "message": "This is a uint8_t, so cannot be less than zero.",
+      "range": {
+        "startLine": 268,
+        "startChar": 16,
+        "endLine": 268,
+        "endChar": 25
+      },
+      "revId": "21dde7b283848584f29c45a1342f809377f00a97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "103bd0f3_14e3c313",
+        "filename": "src/lib/profiles/security/WeaveSecurityDebug.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-12T23:49:05Z",
+      "side": 1,
+      "message": "nit: \"Certificate set is empty.\\n\" (add newline to flush).",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 39
+      },
+      "revId": "21dde7b283848584f29c45a1342f809377f00a97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
