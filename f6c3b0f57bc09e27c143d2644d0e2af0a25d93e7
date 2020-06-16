@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e343f7bc_b34b2e83",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "19378124_f0895f69",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "568691ab_d1e08adc",
         "filename": "src/include/BUILD.gn",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9432c4af_8c26b2c3",
+        "filename": "src/include/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "568691ab_d1e08adc",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "1705bd25_812e6000",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1eeb2de6_0fc4787a",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 7
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8233e882_64e038d0",
         "filename": "src/inet/InetLayer.cpp",
         "patchSetId": 7
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "03a94e3a_dbe1409b",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8233e882_64e038d0",
+      "range": {
+        "startLine": 1497,
+        "startChar": 0,
+        "endLine": 1497,
+        "endChar": 59
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "181c88bb_2fe59cbc",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -96,6 +180,24 @@
       "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a913588d_ba553f01",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "181c88bb_2fe59cbc",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "517338c9_fa84939b",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "288eb526_dcfd34fe",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcaa942c_066d7e2f",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -142,6 +268,30 @@
       "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63bcf898_de0dc1ef",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dcaa942c_066d7e2f",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "7f9d3cc6_bb94bf80",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e1af0354_069f7a31",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 46
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "829a032e_370dfbc4",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -179,6 +353,30 @@
       "writtenOn": "2020-06-12T18:36:30Z",
       "side": 1,
       "message": "Does this return a value we can check?",
+      "range": {
+        "startLine": 111,
+        "startChar": 11,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf3faef_e01ade99",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Nope. its void.",
+      "parentUuid": "829a032e_370dfbc4",
       "range": {
         "startLine": 111,
         "startChar": 11,
@@ -214,6 +412,30 @@
     },
     {
       "key": {
+        "uuid": "a9bcc9d7_253611bc",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a629de85_4635185b",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 43
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc5167_9c6244aa",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -225,6 +447,30 @@
       "writtenOn": "2020-06-12T18:36:30Z",
       "side": 1,
       "message": "\u0027protos\u0027 wasn\u0027t set, what\u0027s the default?",
+      "range": {
+        "startLine": 147,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 30
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9349495_e2dd149d",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "protos.network device is set in Line:146. In my understanding its tying the network and host end of the tun devices, together.",
+      "parentUuid": "6acc5167_9c6244aa",
       "range": {
         "startLine": 147,
         "startChar": 14,
@@ -260,6 +506,30 @@
     },
     {
       "key": {
+        "uuid": "c61075ff_7b2a3d5a",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f116910_bb811406",
+      "range": {
+        "startLine": 161,
+        "startChar": 24,
+        "endLine": 161,
+        "endChar": 56
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f98e62ec_0189f452",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -271,6 +541,24 @@
       "writtenOn": "2020-06-12T18:36:30Z",
       "side": 1,
       "message": "It doesn\u0027t seem like this function is being used?",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "057fb4ba_8d06c630",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Im going to use this in InetLayer.",
+      "parentUuid": "f98e62ec_0189f452",
       "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -300,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "f09331f7_02b882a9",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ce7f308_fea5f94b",
+      "range": {
+        "startLine": 403,
+        "startChar": 53,
+        "endLine": 403,
+        "endChar": 94
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c8fddec_0dbd8a6c",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -320,6 +632,30 @@
       "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c07dd7_0d5eb652",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack. Wrong comment. Was for a previous patchset.",
+      "parentUuid": "7c8fddec_0dbd8a6c",
+      "range": {
+        "startLine": 661,
+        "startChar": 0,
+        "endLine": 661,
+        "endChar": 52
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -346,6 +682,30 @@
     },
     {
       "key": {
+        "uuid": "456cbdf8_b07a1c84",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack. Got the answer from Bruno for this. I can safely remove this.",
+      "parentUuid": "e0ac1838_a568f0f0",
+      "range": {
+        "startLine": 679,
+        "startChar": 0,
+        "endLine": 679,
+        "endChar": 122
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4941cb9b_36177e63",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -363,6 +723,24 @@
     },
     {
       "key": {
+        "uuid": "9e5774e1_4d98f172",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4941cb9b_36177e63",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df9d0d88_56ed024d",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -374,6 +752,30 @@
       "writtenOn": "2020-06-12T18:36:30Z",
       "side": 1,
       "message": "On failure, do we want to shut down the TunDevice?",
+      "range": {
+        "startLine": 897,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 63
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c081439c_0b21b651",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "I will check this. Adding to the netstack is done inside this api. I am not sure how to remove just the network(tun) end of the tun device. i dont see any fidls for it.",
+      "parentUuid": "df9d0d88_56ed024d",
       "range": {
         "startLine": 897,
         "startChar": 0,
@@ -403,6 +805,24 @@
     },
     {
       "key": {
+        "uuid": "17082d73_11968c7a",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2dd76d16_9529fe4f",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc158d80_0eab9c33",
         "filename": "src/inet/TunEndPoint.h",
         "patchSetId": 7
@@ -426,6 +846,30 @@
     },
     {
       "key": {
+        "uuid": "e9a73a97_891710f5",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc158d80_0eab9c33",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 101
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56c65a96_ad20b54c",
         "filename": "src/inet/TunEndPoint.h",
         "patchSetId": 7
@@ -446,6 +890,30 @@
       "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ae421d_b8b38d7e",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56c65a96_ad20b54c",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 54
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
