@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e82a7694_04f3b272",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T22:07:19Z",
+      "side": 1,
+      "message": "nit: Add space between function and namespace.",
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286a7c4a_249b0943",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T22:07:19Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 76,
+        "startChar": 41,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e1da6f_8a647bea",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T22:07:19Z",
+      "side": 1,
+      "message": "Minor nit: This doesn\u0027t seem to match the format above in the file:\n\n/* @brief Adds TUN interface to netstack.\n *\n * @param[in] device A pointer to host_end to the TUN device.\n * ...\n*/",
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

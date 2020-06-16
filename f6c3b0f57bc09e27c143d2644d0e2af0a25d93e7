@@ -389,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "ac002ee3_03b8bdc1",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T22:07:19Z",
+      "side": 1,
+      "message": "What happens on a failure? Can the state of the mTunCtl be checked?",
+      "parentUuid": "7cf3faef_e01ade99",
+      "range": {
+        "startLine": 111,
+        "startChar": 11,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a629de85_4635185b",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -483,6 +507,30 @@
     },
     {
       "key": {
+        "uuid": "0aa789b7_a973a689",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T22:07:19Z",
+      "side": 1,
+      "message": "Whoops, apologies, missed that. Thanks.",
+      "parentUuid": "e9349495_e2dd149d",
+      "range": {
+        "startLine": 147,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 30
+      },
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f116910_bb811406",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 7
@@ -562,6 +610,24 @@
       "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09491dcf_6321308b",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T22:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "057fb4ba_8d06c630",
+      "revId": "f6c3b0f57bc09e27c143d2644d0e2af0a25d93e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
