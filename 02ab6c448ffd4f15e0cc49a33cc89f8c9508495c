@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2b5d7f1_e8dccbbe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1a525cd_9bcf04b8",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 5
+      },
+      "revId": "02ab6c448ffd4f15e0cc49a33cc89f8c9508495c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "211d90b9_5a07825a",
         "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/ConnectivityManager.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "02ab6c448ffd4f15e0cc49a33cc89f8c9508495c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c3454be_17557fc2",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/ConnectivityManager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-16T17:58:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "211d90b9_5a07825a",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 78
+      },
+      "revId": "02ab6c448ffd4f15e0cc49a33cc89f8c9508495c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
