@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "d07b527c_94d3d4d5",
+        "filename": "build/config/fuchsia/BuildConfig.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T23:48:29Z",
+      "side": 1,
+      "message": "This should go in fuchsia/SystemProjectConfig.h.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90784ab3_590e4aad",
+        "filename": "build/config/fuchsia/BuildConfig.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T23:48:29Z",
+      "side": 1,
+      "message": "nit: Not required, these should be off by default.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf68bad_41763b3e",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T23:48:29Z",
+      "side": 1,
+      "message": "nit: There shouldn\u0027t be a need to copy the object.\n\nlEndPoint-\u003emPendingIO.Clear();\nlEndPoint-\u003emPendingIO.SetRead();\nlEndPoint-\u003eHandlePendingIO();",
+      "range": {
+        "startLine": 1437,
+        "startChar": 0,
+        "endLine": 1441,
+        "endChar": 39
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce03aebd_1e6c3a1c",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T23:48:29Z",
+      "side": 1,
+      "message": "May have asked this in a previous patchset, where does this number come from?",
+      "range": {
+        "startLine": 57,
+        "startChar": 33,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e82a7694_04f3b272",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 9
@@ -42,6 +134,52 @@
     },
     {
       "key": {
+        "uuid": "76b88ae8_3019316e",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T23:48:29Z",
+      "side": 1,
+      "message": "nit: format",
+      "range": {
+        "startLine": 103,
+        "startChar": 23,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13eea86b_d90416d8",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T23:48:29Z",
+      "side": 1,
+      "message": "mTunCtl?",
+      "range": {
+        "startLine": 998,
+        "startChar": 41,
+        "endLine": 998,
+        "endChar": 50
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48e1da6f_8a647bea",
         "filename": "src/inet/TunEndPoint.h",
         "patchSetId": 9
@@ -53,6 +191,47 @@
       "writtenOn": "2020-06-16T22:07:19Z",
       "side": 1,
       "message": "Minor nit: This doesn\u0027t seem to match the format above in the file:\n\n/* @brief Adds TUN interface to netstack.\n *\n * @param[in] device A pointer to host_end to the TUN device.\n * ...\n*/",
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7833b53a_479c1907",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T23:48:29Z",
+      "side": 1,
+      "message": "nit: It would also be useful to describe what this API expects: e.g. \u0027intfName\u0027, is that an arbitrary name? Who decides that?\n\nnit: This does not return 0 on success, it should return INET_OK. INET_OK does not need to be equal to zero.",
+      "parentUuid": "48e1da6f_8a647bea",
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b56d03_98c6bba3",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-16T23:48:29Z",
+      "side": 1,
+      "message": "This API surface is slightly confusing - \u0027IsReadable\u0027 implies that this should return a bool indicating that the socket is readable. Why does it return a SocketEvents?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 34
+      },
       "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
