@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84ce3dce_8a204181",
+        "filename": "src/include/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-06-17T20:07:41Z",
+      "side": 1,
+      "message": "Alphabetical order",
+      "revId": "dee58b14e831d2bd47d2c7959916d71e000ba01c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a373fd4_af4f51cf",
+        "filename": "src/inet/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-06-17T20:07:41Z",
+      "side": 1,
+      "message": "Alphabetical order",
+      "revId": "dee58b14e831d2bd47d2c7959916d71e000ba01c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
