@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e026bbc_7f50cfef",
+        "filename": "build/config/fuchsia/BuildConfig.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-17T01:01:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d07b527c_94d3d4d5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90784ab3_590e4aad",
         "filename": "build/config/fuchsia/BuildConfig.h",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35c5e780_cf0fdde4",
+        "filename": "build/config/fuchsia/BuildConfig.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-17T01:01:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90784ab3_590e4aad",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b3d19fce_fad086de",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-17T01:01:53Z",
+      "side": 1,
+      "message": "Ack. I was planning to use IsReadable() here. Did this just as a test. But your suggestion will work too.",
+      "parentUuid": "fbf68bad_41763b3e",
+      "range": {
+        "startLine": 1437,
+        "startChar": 0,
+        "endLine": 1441,
+        "endChar": 39
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce03aebd_1e6c3a1c",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 9
@@ -82,6 +154,30 @@
       "writtenOn": "2020-06-16T23:48:29Z",
       "side": 1,
       "message": "May have asked this in a previous patchset, where does this number come from?",
+      "range": {
+        "startLine": 57,
+        "startChar": 33,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccdf4040_215414cc",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-17T01:01:53Z",
+      "side": 1,
+      "message": "Used a standard MTU size which is 1500. I think this works for most cases unless we want to use jumbo MTUs for things like software update.",
+      "parentUuid": "ce03aebd_1e6c3a1c",
       "range": {
         "startLine": 57,
         "startChar": 33,
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "24af9761_43c0f0e2",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-17T01:01:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e82a7694_04f3b272",
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "286a7c4a_249b0943",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 9
@@ -131,6 +245,30 @@
       "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d246e67_9748695a",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-17T01:01:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "286a7c4a_249b0943",
+      "range": {
+        "startLine": 76,
+        "startChar": 41,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "4ef49fa4_f0bead55",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-17T01:01:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76b88ae8_3019316e",
+      "range": {
+        "startLine": 103,
+        "startChar": 23,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13eea86b_d90416d8",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 9
@@ -177,6 +339,30 @@
       "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0773a685_85a4a57a",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-17T01:01:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13eea86b_d90416d8",
+      "range": {
+        "startLine": 998,
+        "startChar": 41,
+        "endLine": 998,
+        "endChar": 50
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -215,6 +401,24 @@
     },
     {
       "key": {
+        "uuid": "3e6cfab4_47385e29",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-17T01:01:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7833b53a_479c1907",
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8b56d03_98c6bba3",
         "filename": "src/inet/TunEndPoint.h",
         "patchSetId": 9
@@ -235,6 +439,30 @@
       "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "460b433f_d0459faf",
+        "filename": "src/inet/TunEndPoint.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-17T01:01:53Z",
+      "side": 1,
+      "message": "Ack. Actually i changed my mind. We dont need this. will remove this API.",
+      "parentUuid": "e8b56d03_98c6bba3",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 34
+      },
+      "revId": "fe33c1fce4181a3d0fc45e015b90289fe5f082cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
