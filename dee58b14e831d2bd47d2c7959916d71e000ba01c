@@ -33,6 +33,23 @@
       "revId": "dee58b14e831d2bd47d2c7959916d71e000ba01c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e0efa41_56c5d87b",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-18T01:22:12Z",
+      "side": 1,
+      "message": "This seems to expose PrepareSelect and HandleSignals calls to library users. It seems that beyond holding the eventpair, the only piece of information that the upper layer holds is the dispatcher.\n\nWhy not pass the dispatcher as PlatformData, and then handle all of this internally?",
+      "revId": "dee58b14e831d2bd47d2c7959916d71e000ba01c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
