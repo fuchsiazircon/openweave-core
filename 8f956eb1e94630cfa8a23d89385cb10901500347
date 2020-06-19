@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d11cfc5_8c36fe3e",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-19T20:56:28Z",
+      "side": 1,
+      "message": "Do we need to manually managed the signal wait state? Could we use \u0027mSignalWaiter.is_pending()\u0027?",
+      "range": {
+        "startLine": 1448,
+        "startChar": 0,
+        "endLine": 1448,
+        "endChar": 31
+      },
+      "revId": "8f956eb1e94630cfa8a23d89385cb10901500347",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673ea8ad_c6926a4e",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-06-19T20:56:28Z",
+      "side": 1,
+      "message": "Thanks for cleaning this up!\n\nnit#1: Is there a need to have both SignalHandler and HandleSignals? (The names of these functions suggest that they do the same thing, and it looks like SignalHandler is a superset).",
+      "revId": "8f956eb1e94630cfa8a23d89385cb10901500347",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
