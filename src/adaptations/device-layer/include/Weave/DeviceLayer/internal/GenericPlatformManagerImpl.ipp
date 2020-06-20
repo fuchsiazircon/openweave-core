@@ -381,7 +381,7 @@ void GenericPlatformManagerImpl<ImplClass>::_DispatchEvent(const WeaveDeviceEven
     uint32_t delta = ((uint32_t)(System::Layer::GetClock_MonotonicHiRes() - startUS)) / 1000;
     if (delta > 100)
     {
-        WeaveLogError(DeviceLayer, "Long dispatch time: %" PRId32 " ms", delta);
+        WeaveLogProgress(DeviceLayer, "Long dispatch time: %" PRId32 " ms", delta);
     }
 #endif // WEAVE_PROGRESS_LOGGING
 }
