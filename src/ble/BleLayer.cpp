@@ -292,7 +292,7 @@ exit:
 
 // BleLayer implementation:
 
-BleLayer::BleLayer()
+BleLayer::BleLayer() : OnWeaveBleConnectReceived(NULL)
 {
     mState = kState_NotInitialized;
 }
