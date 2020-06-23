@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "daf8ee4f_541f526d",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-06-23T17:52:35Z",
+      "side": 1,
+      "message": "nit: can you run `fx format-code` on this change? I think this should be formatted differently.",
+      "range": {
+        "startLine": 1424,
+        "startChar": 0,
+        "endLine": 1425,
+        "endChar": 51
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee09368_edfb4c17",
+        "filename": "src/inet/InetLayer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-06-23T17:52:35Z",
+      "side": 1,
+      "message": "nit: can we just call this `ctx`?",
+      "range": {
+        "startLine": 210,
+        "startChar": 31,
+        "endLine": 210,
+        "endChar": 35
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad2cec3c_c33ce286",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-06-23T17:52:35Z",
+      "side": 1,
+      "message": "this seems like an incorrect error - we aren\u0027t passed these args. this seems more like an invalidate state?",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0002e044_821ede79",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-06-23T17:52:35Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 263,
+        "startChar": 7,
+        "endLine": 263,
+        "endChar": 10
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "635abba4_db8f6f55",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-06-23T17:52:35Z",
+      "side": 1,
+      "message": "can we make this \n```\n#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN\n...\n#elsif WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN\n...\n#endif?\n```\n\nWe can probably consolidate some of the stuff below too?",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 44
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb5c556_79bedc43",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-06-23T17:52:35Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 44
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "febb6654_fd507679",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-06-23T17:52:35Z",
+      "side": 1,
+      "message": "nit: I wouldn\u0027t used this since `mIntrefaceeId` since it is not an fd here. it is just a number that has no relationship with a file descriptor, right?",
+      "range": {
+        "startLine": 947,
+        "startChar": 17,
+        "endLine": 947,
+        "endChar": 39
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55ec7dab_c1c3f8c1",
+        "filename": "src/system/SystemConfig.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-06-23T17:52:35Z",
+      "side": 1,
+      "message": "nit: neeed an extra space (seee other briefs below)",
+      "range": {
+        "startLine": 327,
+        "startChar": 2,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
