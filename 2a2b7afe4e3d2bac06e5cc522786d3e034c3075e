@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d67bd85_4304ef5d",
+        "filename": "src/include/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-23T19:33:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8aba68ec_fc4f1638",
+      "range": {
+        "startLine": 814,
+        "startChar": 4,
+        "endLine": 814,
+        "endChar": 34
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "daf8ee4f_541f526d",
         "filename": "src/inet/InetLayer.cpp",
         "patchSetId": 13
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-23T17:52:35Z",
       "side": 1,
       "message": "nit: can you run `fx format-code` on this change? I think this should be formatted differently.",
+      "range": {
+        "startLine": 1424,
+        "startChar": 0,
+        "endLine": 1425,
+        "endChar": 51
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02545dcd_249d0fa0",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-23T19:33:58Z",
+      "side": 1,
+      "message": "I tried it but fx format-code introduces way too many changes and we will have trouble opensourcing this later on. So I don\u0027t recommend running our internal tools on third-party repos. Will try to fix this and make it better.",
+      "parentUuid": "daf8ee4f_541f526d",
       "range": {
         "startLine": 1424,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "17b9d5cb_33b3e653",
+        "filename": "src/inet/InetLayer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-23T19:33:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ee09368_edfb4c17",
+      "range": {
+        "startLine": 210,
+        "startChar": 31,
+        "endLine": 210,
+        "endChar": 35
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2cec3c_c33ce286",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 13
@@ -91,6 +163,30 @@
       "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8002ec5d_44d04a46",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-23T19:33:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad2cec3c_c33ce286",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0ab42ee1_de8667e2",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-23T19:33:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0002e044_821ede79",
+      "range": {
+        "startLine": 263,
+        "startChar": 7,
+        "endLine": 263,
+        "endChar": 10
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "635abba4_db8f6f55",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 13
@@ -137,6 +257,30 @@
       "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0985ed7_a09f73c5",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-23T19:33:58Z",
+      "side": 1,
+      "message": "Ack. I have done it a bit differently so that we dont remove #if *SOCKETS* added by openweave.",
+      "parentUuid": "635abba4_db8f6f55",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 44
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "efed524c_b18c2f9b",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-23T19:33:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fcb5c556_79bedc43",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 44
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "febb6654_fd507679",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 13
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "c88adb7e_85ec3981",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-23T19:33:58Z",
+      "side": 1,
+      "message": "Ack. fine.",
+      "parentUuid": "febb6654_fd507679",
+      "range": {
+        "startLine": 947,
+        "startChar": 17,
+        "endLine": 947,
+        "endChar": 39
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55ec7dab_c1c3f8c1",
         "filename": "src/system/SystemConfig.h",
         "patchSetId": 13
@@ -206,6 +398,30 @@
       "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b46d26ce_fab8ccfe",
+        "filename": "src/system/SystemConfig.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-23T19:33:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "55ec7dab_c1c3f8c1",
+      "range": {
+        "startLine": 327,
+        "startChar": 2,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
