@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "353676af_936e9e91",
+        "filename": "src/include/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-06-23T22:15:49Z",
+      "side": 1,
+      "message": "My bad, we need this for InterfaceConfig in TunEndPoint.cpp. So i will add this back.",
+      "parentUuid": "4d67bd85_4304ef5d",
+      "range": {
+        "startLine": 814,
+        "startChar": 4,
+        "endLine": 814,
+        "endChar": 34
+      },
+      "revId": "2a2b7afe4e3d2bac06e5cc522786d3e034c3075e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "daf8ee4f_541f526d",
         "filename": "src/inet/InetLayer.cpp",
         "patchSetId": 13
