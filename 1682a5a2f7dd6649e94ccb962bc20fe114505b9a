@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29a4094a_246acedf",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-06-24T05:38:28Z",
+      "side": 1,
+      "message": "how about:\n```\n#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN \n...\n#elseif WEAVE_SYSTEM_CONFIG_USE_SOCKETS\n...\n#endif\n```",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 45
+      },
+      "revId": "1682a5a2f7dd6649e94ccb962bc20fe114505b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
