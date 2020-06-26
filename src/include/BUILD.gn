@@ -311,7 +311,7 @@ openweave_headers("WeaveSupport_platform") {
 }
 
 group("WeaveSupport_headers") {
-  deps = [
+  public_deps = [
     ":WeaveSupport_base_headers",
     ":WeaveSupport_ASN1OID_headers",
     ":WeaveSupport_crypto_headers",
@@ -643,7 +643,7 @@ openweave_headers("WeaveProfiles_nestlabs_dropcam_legacy_pairing") {
 }
 
 group("WeaveProfiles_headers") {
-  deps = [
+  public_deps = [
     ":WeaveProfiles_base_headers",
     ":WeaveProfiles_bulk_data_transfer_development_headers",
     ":WeaveProfiles_bulk_data_transfer_headers",
@@ -672,7 +672,7 @@ group("WeaveProfiles_headers") {
     ":WeaveProfiles_nestlabs_dropcam_legacy_pairing_headers",
   ]
   if (weave_build_legacy_wdm) {
-    deps += [
+    public_deps += [
       ":WeaveProfiles_data_management_legacy_headers",
     ]
   }
@@ -782,6 +782,7 @@ openweave_headers("DeviceLayer_trait_support_telemetry") {
 group("DeviceLayer_headers") {
   public_deps = [
     ":DeviceLayer_common_headers",
+    ":DeviceLayer_internal_headers",
     ":DeviceLayer_trait_support_firmware_headers",
     ":DeviceLayer_trait_support_network_headers",
     ":DeviceLayer_trait_support_common_headers",
