@@ -456,6 +456,20 @@ exit:
 }
 
 /**
+ * A WARM API to perform a clean shutdown.
+ *
+ * @note
+ *   It must be called during shutdown of weave stack.
+ *
+ * @param[in]  inFabricState    A reference to a valid WeaveFabricState.
+ */
+void Shutdown(WeaveFabricState &inFabricState)
+{
+    sState.mInitState = kInitStateNotInitialized;
+    inFabricState.SetDelegate(NULL);
+}
+
+/**
  *  A WARM API to acquire a ULA for a specified interface type.
  *
  *  @note

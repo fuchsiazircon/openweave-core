@@ -378,6 +378,16 @@ namespace Platform {
 WEAVE_ERROR Init(WeaveFabricState &inFabricState);
 
 /**
+ * A WARM API to perform a clean shutdown.
+ *
+ * @note
+ *   It must be called during shutdown of weave stack.
+ *
+ * @param[in]  inFabricState    A reference to a valid WeaveFabricState.
+ */
+void Shutdown(WeaveFabricState &inFabricState);
+
+/**
  *  A WARM API called by a dedicated task to perform various platform API actions.
  *
  *  @brief
