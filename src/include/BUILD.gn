@@ -791,6 +791,14 @@ group("DeviceLayer_headers") {
   ]
 }
 
+openweave_headers("WeaveVersion") {
+  source_dirstem = "build/config/fuchsia"
+  dest_dirstem = "Weave"
+  sources = [
+    "WeaveVersion.h",
+  ]
+}
+
 # Set of public headers for libraries within OpenWeave.
 group("public_headers") {
   public_deps = [
@@ -805,6 +813,7 @@ group("public_headers") {
     ":WeaveSupport_headers",
     ":WeaveProfiles_headers",
     ":InetLayer_headers",
+    ":WeaveVersion_headers",
   ]
 }
 
