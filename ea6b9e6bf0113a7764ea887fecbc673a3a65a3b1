@@ -34,6 +34,24 @@
       "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d7175ea_b8adad8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2020-07-07T22:29:35Z",
+      "side": 1,
+      "message": "Clang supports all combinations: -include\u003cfile\u003e, --include\u003cfile\u003e, -include\u003d\u003cfile\u003e, --include\u003d\u003cfile\u003e.",
+      "parentUuid": "690e13cd_3eb1fb9b",
+      "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
