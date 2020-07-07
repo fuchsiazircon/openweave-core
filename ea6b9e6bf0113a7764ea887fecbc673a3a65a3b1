@@ -52,6 +52,24 @@
       "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbc87245_8a7b8d7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-07-07T22:38:24Z",
+      "side": 1,
+      "message": "When I attempt this, clang++ doesn\u0027t seem to be able to disambiguate:\n\n-includeXXX \u003d\u003e \u0027XXX\u0027\n-include\u003dXXX \u003d\u003e \u0027\u003dXXX\u0027\n\nTrying out the 2nd patchset here (ellipsis mask other file names):\n\n../../prebuilt/third_party/clang/linux-x64/bin/clang++ ... -include\u003dBuildConfig.h ...\n\n\u003cbuilt-in\u003e:1:10: error: \u0027\u003dBuildConfig.h\u0027 file not found, did you mean \u0027BuildConfig.h\u0027?\n#include \"\u003dBuildConfig.h\"\n         ^~~~~~~~~~~~~~~~~~\n         \"BuildConfig.h\"\n\nThe above clang-11 documentation also does not list \u0027-include\u003d\u003carg\u003e\u0027 as a valid format.",
+      "parentUuid": "9d7175ea_b8adad8f",
+      "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
