@@ -16,6 +16,29 @@
       "revId": "2325958efe263e787cbbea5232d04d2f348a551e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e594510_6826cfc2",
+        "filename": "src/include/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-07-07T20:03:03Z",
+      "side": 1,
+      "message": "This would fail compilation because this patches into all files:\n\n#include \"\u003ccontent following \u0027-include\u0027\u003e\"\n\nWhich in this case would produce:\n\n#include \"\u003dBuildConfig.h\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "2325958efe263e787cbbea5232d04d2f348a551e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
