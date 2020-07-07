@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "929f5a1d_2813bbcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12756
+      },
+      "writtenOn": "2020-07-07T21:47:35Z",
+      "side": 1,
+      "message": "https://goma-internal.googlesource.com/goma/+/3947635af7fcb3f6a14351b5b301da115a9d8ee7/remoteexec/gcc.go#19\n\n```var pathFlags \u003d []string{\n\t\"--sysroot\u003d\",\n\t\"-B\",\n\t\"-I\",\n\t\"-fcrash-diagnostics-dir\u003d\",\n\t\"-fprofile-instr-use\u003d\",\n\t\"-fprofile-sample-use\u003d\",\n\t\"-fsanitize-blacklist\u003d\",\n\t\"-include\u003d\",\n\t\"-isystem\",\n\t\"-o\",\n\t\"-resource-dir\u003d\",\n}```\n\nlooks like \u0027--include\u003d\u0027 is not included in Goma backend, only \u0027-include\u003d\u0027 . I can file a ticket to Goma team about this. ",
+      "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
