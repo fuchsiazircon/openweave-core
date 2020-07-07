@@ -6,7 +6,7 @@ import("//third_party/openweave-core/config.gni")
 # Public compilation flags for external users of OpenWeave.
 config("public") {
   include_dirs = [ "$target_gen_dir" ]
-  cflags = [ "-includeBuildConfig.h" ]
+  cflags = [ "-include=BuildConfig.h" ]
   # Once the file generation in mainline is fixed, we can remove this exception.
   # Until then, certain generated files have lower-case instead of upper-case paths.
   if (host_os == "mac") {
