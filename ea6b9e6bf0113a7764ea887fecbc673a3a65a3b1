@@ -16,6 +16,24 @@
       "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "690e13cd_3eb1fb9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-07-07T22:08:36Z",
+      "side": 1,
+      "message": "That would be great. I\u0027m using \u0027--include\u003d\u0027 here based on the clang documentation:\n\nhttps://clang.llvm.org/docs/ClangCommandLineReference.html#cmdoption-clang-include-file\n\nWhich suggests that these are the only valid patterns:\n\n-include\u003cfile\u003e, --include\u003cfile\u003e, --include\u003d\u003carg\u003e",
+      "parentUuid": "929f5a1d_2813bbcf",
+      "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
