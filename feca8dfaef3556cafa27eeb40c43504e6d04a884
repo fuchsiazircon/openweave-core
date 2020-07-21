@@ -16,6 +16,24 @@
       "revId": "feca8dfaef3556cafa27eeb40c43504e6d04a884",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdd94ce1_4886aca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47257
+      },
+      "writtenOn": "2020-07-21T23:10:37Z",
+      "side": 1,
+      "message": "Done (https://github.com/openweave/openweave-core/issues/613)",
+      "parentUuid": "73248cde_24f4dd3c",
+      "revId": "feca8dfaef3556cafa27eeb40c43504e6d04a884",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
