@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73248cde_24f4dd3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-07-21T21:29:38Z",
+      "side": 1,
+      "message": "Please file a bug and mark that for upstream as well.",
+      "revId": "feca8dfaef3556cafa27eeb40c43504e6d04a884",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
