@@ -130,6 +130,11 @@ INET_ERROR TunEndPoint::AddInterfaceToNetstack(fuchsia::hardware::network::Devic
     WeaveLogError(Inet, "PlatformData is NULL");
     return INET_ERROR_BAD_ARGS;
   }
+  err = platformData->ctx->svc()->Connect(mNetstackPtr.NewRequest());
+  if (err != ZX_OK) {
+    WeaveLogError(Inet, "connect to netstack fidl failed\n");
+    return err;
+  }
   err = platformData->ctx->svc()->Connect(mStackPtr.NewRequest());
   if (err != ZX_OK) {
     WeaveLogError(Inet,"connect to stack fidl failed\n");
@@ -345,22 +350,22 @@ bool TunEndPoint::IsInterfaceUp (void) const
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
-    if (!mStackPtr.is_bound()) {
-      WeaveLogError(Inet, "mStackPtr is not bound");
+    if (!mNetstackPtr.is_bound()) {
+      WeaveLogError(Inet, "mNetstackPtr is not bound");
       ExitNow(ret = false);
     }
     else {
       zx_status_t err;
-      fuchsia::net::stack::Stack_GetInterfaceInfo_Result result;
-      err = mStackPtr->GetInterfaceInfo(mInterfaceId, &result);
+      std::vector<fuchsia::netstack::NetInterface2> interfaces;
+      err = mNetstackPtr->GetInterfaces2(&interfaces);
       if (err != ZX_OK) {
-        WeaveLogError(Inet, "GetInterfaceInfo failed: %s", zx_status_get_string(err));
+        WeaveLogError(Inet, "GetInterfaces2 failed: %s", zx_status_get_string(err));
         ExitNow(ret = false);
       }
-      fuchsia::net::stack::Stack_GetInterfaceInfo_Response resp = std::move(result.response());
-      if (resp.info.properties.administrative_status == fuchsia::net::stack::AdministrativeStatus::ENABLED &&
-          resp.info.properties.physical_status == fuchsia::net::stack::PhysicalStatus::UP) {
-        ExitNow(ret = true);
+      for (auto it = interfaces.begin(); it != interfaces.end(); ++it) {
+        if (it->id == mInterfaceId && (it->flags & fuchsia::netstack::NetInterfaceFlagUp)) {
+          ExitNow(ret = true);
+        }
       }
     }
 #elif WEAVE_SYSTEM_CONFIG_USE_SOCKETS

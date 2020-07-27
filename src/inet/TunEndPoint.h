@@ -35,6 +35,7 @@
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
 #include <fuchsia/net/tun/cpp/fidl.h>
 #include <fuchsia/net/stack/cpp/fidl.h>
+#include <fuchsia/netstack/cpp/fidl.h>
 #include <lib/sys/cpp/component_context.h>
 #endif
 
@@ -207,6 +208,7 @@ private:
     fuchsia::net::tun::ControlSyncPtr mTunCtl;
     fuchsia::net::tun::DeviceSyncPtr mTunDevice;
     fuchsia::net::stack::StackSyncPtr mStackPtr;
+    fuchsia::netstack::NetstackSyncPtr mNetstackPtr;
     uint64_t mInterfaceId;
 
     /**
