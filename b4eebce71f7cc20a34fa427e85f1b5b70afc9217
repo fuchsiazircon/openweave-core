@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02957df9_f3aadb63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-07-27T22:55:02Z",
+      "side": 1,
+      "message": "I have not tested this CL and am not sure I have the means to do so. Please advise as to how this could be tested.",
+      "revId": "b4eebce71f7cc20a34fa427e85f1b5b70afc9217",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
