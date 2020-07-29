@@ -824,7 +824,7 @@ group("common") {
     "//sdk/fidl/fuchsia.netstack",
     "//sdk/lib/sys/cpp",
     "//src/connectivity/network/tun/fidl",
-    "//third_party/boringssl",
+    "//zircon/third_party/boringssl",
     "//third_party/micro-ecc",
     "//third_party/nlassert",
     "//third_party/nlio",
