@@ -1535,17 +1535,17 @@ WEAVE_ERROR NotificationEngine::BuildSingleNotifyRequest(SubscriptionHandler * a
     }
 
     maxNotificationSize = aSubHandler->GetMaxNotificationSize();
-
+WeaveLogDetail(DataManagement, "<NE> BuildSingleNotifyRequest1");
     err = aSubHandler->mBinding->AllocateRightSizedBuffer(buf, maxNotificationSize, WDM_MIN_NOTIFICATION_SIZE, maxPayloadSize);
     SuccessOrExit(err);
-
+WeaveLogDetail(DataManagement, "<NE> BuildSingleNotifyRequest2");
     // Create a notify request.
     err = notifyRequest.Init(buf, &writer, aSubHandler, maxPayloadSize);
     SuccessOrExit(err);
 
     // Fill in the DataList.  Allocation may take place
     subClean = true;
-
+WeaveLogDetail(DataManagement, "<NE> BuildSingleNotifyRequest3");
     err = BuildSingleNotifyRequestDataList(aSubHandler, notifyRequest, subClean, neWriteInProgress);
     SuccessOrExit(err);
 
@@ -1554,10 +1554,11 @@ WEAVE_ERROR NotificationEngine::BuildSingleNotifyRequest(SubscriptionHandler * a
 
 #if WEAVE_CONFIG_EVENT_LOGGING_WDM_OFFLOAD
     // Fill in the EventList.  Allocation may take place
+    WeaveLogDetail(DataManagement, "<NE> Fill in the EventList.  Allocation may take place");
     err = BuildSingleNotifyRequestEventList(aSubHandler, notifyRequest, subClean, neWriteInProgress);
     SuccessOrExit(err);
 #endif
-
+WeaveLogDetail(DataManagement, "<NE> BuildSingleNotifyRequest5");
     aIsSubscriptionClean &= subClean;
 
     // transition request builder to the Init state.  If buffer was
@@ -1566,7 +1567,7 @@ WEAVE_ERROR NotificationEngine::BuildSingleNotifyRequest(SubscriptionHandler * a
     // is non-null
     err = notifyRequest.MoveToState(kNotifyRequestBuilder_Idle);
     SuccessOrExit(err);
-
+WeaveLogDetail(DataManagement, "<NE> BuildSingleNotifyRequest6");
     // TODO: JIRA-1419. change the NotifyRequest to provide a facility of buffer
     // ownership transfer.  At this point, perhaps it is of minor
     // utility, but it we ever get tooling to track buffer ownership,
@@ -1589,7 +1590,7 @@ exit:
         // abort subscription, squash error, signal to upper
         // layers that the subscription is done
         aSubHandler->TerminateSubscription(err, NULL, false);
-
+WeaveLogDetail(DataManagement, "<NE> BuildSingleNotifyRequest7");
         aSubscriptionHandled = true;
         err                  = WEAVE_NO_ERROR;
     }
@@ -1739,7 +1740,7 @@ void NotificationEngine::Run()
            (numSubscriptionsHandled < SubscriptionEngine::kMaxNumSubscriptionHandlers))
     {
         subscriptionHandled = true;
-
+WeaveLogDetail(DataManagement, "<NE:Run> subHandler IsFree = %u", subHandler->IsFree());
         // limit the prints to handlers that are in meaingful subscribing/notifying states.
         if (subHandler->IsNotifying() || subHandler->IsSubscribing())
         {
@@ -1749,13 +1750,15 @@ void NotificationEngine::Run()
 
         if (subHandler->IsNotifiable())
         {
+
+            WeaveLogDetail(DataManagement, "<NE:Run> subHandler->IsNotifiable = %u", mNumNotifiesInFlight);
             // This is needed because some error could trigger abort on subscription, which leads to destroy of the handler
             subHandler->_AddRef();
             err = BuildSingleNotifyRequest(subHandler, subscriptionHandled, isSubscriptionClean);
             SuccessOrExit(err);
 
             if (isSubscriptionClean)
-            {
+            { WeaveLogDetail(DataManagement, "<NE:Run> SubscriptionClea = %u", mNumNotifiesInFlight);
                 // TODO: notification based on the event list state.
                 subHandler->OnNotifyProcessingComplete(false, NULL, 0);
             }
@@ -1763,7 +1766,7 @@ void NotificationEngine::Run()
         }
 
         if (subscriptionHandled)
-        {
+        {WeaveLogDetail(DataManagement, "<NE:Run> subscriptionHandled = %u", mNumNotifiesInFlight);
             numSubscriptionsHandled++;
         }
         else

@@ -116,7 +116,7 @@
  *
  */
 #ifndef WEAVE_CONFIG_EVENT_LOGGING_BYTE_THRESHOLD
-#define WEAVE_CONFIG_EVENT_LOGGING_BYTE_THRESHOLD 512
+#define WEAVE_CONFIG_EVENT_LOGGING_BYTE_THRESHOLD 500
 #endif /* WEAVE_CONFIG_EVENT_LOGGING_BYTE_THRESHOLD */
 
 /**
@@ -153,7 +153,7 @@
  *   to initialize the Weave LoggingConfiguration.
  */
 #ifndef WEAVE_CONFIG_EVENT_LOGGING_DEFAULT_IMPORTANCE
-#define WEAVE_CONFIG_EVENT_LOGGING_DEFAULT_IMPORTANCE nl::Weave::Profiles::DataManagement::Production
+#define WEAVE_CONFIG_EVENT_LOGGING_DEFAULT_IMPORTANCE nl::Weave::Profiles::DataManagement::Debug
 #endif
 
 /**

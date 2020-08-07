@@ -66,6 +66,7 @@ NetworkProvisioningServer::NetworkProvisioningServer()
  */
 WEAVE_ERROR NetworkProvisioningServer::Init(WeaveExchangeManager *exchangeMgr)
 {
+    WeaveLogProgress(DeviceManager, "A.NetworkProvisioningServer() INIT 1");
     ExchangeMgr = exchangeMgr;
     FabricState = exchangeMgr->FabricState;
     mCurOp = NULL;
@@ -102,7 +103,7 @@ WEAVE_ERROR NetworkProvisioningServer::Shutdown()
  * @param[in] delegate  A pointer to the Network Provisioning Delegate.
  */
 void NetworkProvisioningServer::SetDelegate(NetworkProvisioningDelegate *delegate)
-{
+{ WeaveLogProgress(DeviceManager, "A.NetworkProvisioningServer() SetDelegate 1");
     mDelegate = delegate;
 }
 
@@ -281,7 +282,7 @@ void NetworkProvisioningServer::HandleRequest(ExchangeContext *ec, const IPPacke
     uint8_t flags;
     uint16_t dataLen;
     const uint8_t *p;
-
+WeaveLogProgress(DeviceManager, "HandleRequest 1");
     // Fail messages for the wrong profile. This shouldn't happen, but better safe than sorry.
     if (profileId != kWeaveProfile_NetworkProvisioning)
     {
@@ -400,7 +401,7 @@ void NetworkProvisioningServer::HandleRequest(ExchangeContext *ec, const IPPacke
         }
 
 #endif // WEAVE_CONFIG_REQUIRE_AUTH_NETWORK_PROV
-
+WeaveLogProgress(DeviceManager, "HandleRequest rendezvousMode %d", rendezvousMode);
         err = delegate->HandleSetRendezvousMode(rendezvousMode);
         break;
 

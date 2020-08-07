@@ -123,15 +123,22 @@ WEAVE_ERROR LoggingManagement::EnsureSpace(size_t inRequiredSpace)
     CircularEventBuffer * eventBuffer = mEventBuffer;
     WeaveCircularTLVBuffer * circularBuffer;
     ReclaimEventCtx ctx;
+    WeaveLogProgress(
+                EventLogging, "EnsureSpace1");
 
     // check whether we actually need to do anything, exit if we don't
     VerifyOrExit(requiredSpace > eventBuffer->mBuffer.AvailableDataLength(), err = WEAVE_NO_ERROR);
-
+    WeaveLogProgress(
+                EventLogging, "EnsureSpace2");
     while (true)
     {
         circularBuffer = &(eventBuffer->mBuffer);
         // check that the request can ultimately be satisfied.
+        WeaveLogProgress(
+                EventLogging, "EnsureSpace3 requiredSpace %d, GetQueueSize %d", requiredSpace, circularBuffer->GetQueueSize());
         VerifyOrExit(requiredSpace <= circularBuffer->GetQueueSize(), err = WEAVE_ERROR_BUFFER_TOO_SMALL);
+        WeaveLogProgress(
+                EventLogging, "EnsureSpace4");
 
         if (requiredSpace > circularBuffer->AvailableDataLength())
         {
@@ -142,13 +149,20 @@ WEAVE_ERROR LoggingManagement::EnsureSpace(size_t inRequiredSpace)
             circularBuffer->mAppData               = &ctx;
             err                                    = circularBuffer->EvictHead();
 
+            WeaveLogProgress(
+                EventLogging, "EnsureSpace5");
+
             // one of two things happened: either the element was evicted,
             // or we figured out how much space we need to evict it into
             // the next buffer
 
             if (err != WEAVE_NO_ERROR)
             {
+                WeaveLogProgress(
+                EventLogging, "EnsureSpace6");
                 VerifyOrExit(ctx.mSpaceNeededForEvent != 0, /* no-op, return err */);
+                WeaveLogProgress(
+                EventLogging, "EnsureSpace7");
                 if (ctx.mSpaceNeededForEvent <= eventBuffer->mNext->mBuffer.AvailableDataLength())
                 {
                     // we can copy the event outright.  copy event and
@@ -158,8 +172,11 @@ WEAVE_ERROR LoggingManagement::EnsureSpace(size_t inRequiredSpace)
                     // that there is space in the next buffer, we don't expect
                     // this to fail.
                     err = CopyToNextBuffer(eventBuffer);
+                    WeaveLogProgress(
+                EventLogging, "EnsureSpace8");
                     SuccessOrExit(err);
-
+WeaveLogProgress(
+                EventLogging, "EnsureSpace9");
                     // success; evict head unconditionally
                     circularBuffer->mProcessEvictedElement = NULL;
                     err                                    = circularBuffer->EvictHead();
@@ -169,6 +186,8 @@ WEAVE_ERROR LoggingManagement::EnsureSpace(size_t inRequiredSpace)
                     // caller know that we could not honor the
                     // request
                     SuccessOrExit(err);
+                    WeaveLogProgress(
+                EventLogging, "EnsureSpace10");
                     continue;
                 }
                 // we cannot copy event outright. We remember the
@@ -194,6 +213,8 @@ WEAVE_ERROR LoggingManagement::EnsureSpace(size_t inRequiredSpace)
             eventBuffer   = eventBuffer->mPrev;
             requiredSpace = reinterpret_cast<size_t>(eventBuffer->mBuffer.mAppData);
             err           = WEAVE_NO_ERROR;
+            WeaveLogProgress(
+                EventLogging, "EnsureSpace11");
         }
     }
 
@@ -486,13 +507,15 @@ LoggingManagement::LoggingManagement(nl::Weave::WeaveExchangeManager * inMgr,
         i = inNumBuffers - 1 - j;
 
         next = (i > 0) ? static_cast<CircularEventBuffer *>(inLogStorageResources[i - 1].mBuffer) : NULL;
+        
 
         VerifyOrDie(inLogStorageResources[i].mBufferSize > sizeof(CircularEventBuffer));
 
         new (inLogStorageResources[i].mBuffer)
             CircularEventBuffer(static_cast<uint8_t *>(inLogStorageResources[i].mBuffer) + sizeof(CircularEventBuffer),
                                 inLogStorageResources[i].mBufferSize - sizeof(CircularEventBuffer), prev, next);
-
+WeaveLogProgress(
+                EventLogging, "LoggingManagement %d",  inLogStorageResources[i].mBufferSize - sizeof(CircularEventBuffer));
         current = prev                          = static_cast<CircularEventBuffer *>(inLogStorageResources[i].mBuffer);
         current->mBuffer.mProcessEvictedElement = AlwaysFail;
         current->mBuffer.mAppData               = NULL;
@@ -1104,6 +1127,8 @@ inline event_id_t LoggingManagement::LogEventPrivate(const EventSchema & inSchem
                                                      const EventOptions * inOptions)
 {
     event_id_t event_id = 0;
+    WeaveLogProgress(
+                EventLogging, "LogEventPrivate");
     CircularTLVWriter writer;
     WEAVE_ERROR err    = WEAVE_NO_ERROR;
     size_t requestSize = WEAVE_CONFIG_EVENT_SIZE_RESERVE;
@@ -1115,9 +1140,12 @@ inline event_id_t LoggingManagement::LogEventPrivate(const EventSchema & inSchem
     EventLoadOutContext ctxt =
         EventLoadOutContext(writer, inSchema.mImportance, GetImportanceBuffer(inSchema.mImportance)->mLastEventID, NULL);
     EventOptions opts = EventOptions(static_cast<timestamp_t>(System::Timer::GetCurrentEpoch()));
-
+WeaveLogProgress(
+                EventLogging, "LogEventPrivate2");
     // check whether the entry is to be logged or discarded silently
     VerifyOrExit(inSchema.mImportance <= GetCurrentImportance(inSchema.mProfileId), /* no-op */);
+    WeaveLogProgress(
+                EventLogging, "LogEventPrivate3");
 
     // Create all event specific data
     // Timestamp; encoded as a delta time
@@ -1171,7 +1199,8 @@ inline event_id_t LoggingManagement::LogEventPrivate(const EventSchema & inSchem
 #if WEAVE_CONFIG_EVENT_LOGGING_UTC_TIMESTAMPS
     ctxt.mCurrentUTCTime = GetImportanceBuffer(inSchema.mImportance)->mLastEventUTCTimestamp;
 #endif // WEAVE_CONFIG_EVENT_LOGGING_UTC_TIMESTAMPS
-
+WeaveLogProgress(
+                EventLogging, "LogEventPrivate4");
     // Begin writing
     while (!didWriteEvent)
     {
@@ -1198,6 +1227,7 @@ inline event_id_t LoggingManagement::LogEventPrivate(const EventSchema & inSchem
         if (err == WEAVE_ERROR_NO_MEMORY)
         {
             // try again
+            WeaveLogProgress(EventLogging, "LogEventPrivate WEAVE_ERROR_NO_MEMORY");
             err = WEAVE_NO_ERROR;
             requestSize += WEAVE_CONFIG_EVENT_SIZE_INCREMENT;
             mEventBuffer->mBuffer = checkpoint;
@@ -1205,6 +1235,8 @@ inline event_id_t LoggingManagement::LogEventPrivate(const EventSchema & inSchem
         }
 
         didWriteEvent = true;
+        WeaveLogProgress(
+                EventLogging, "LogEventPrivate didWriteEvent");
     }
 
     {
@@ -1228,11 +1260,16 @@ exit:
     if (err != WEAVE_NO_ERROR)
     {
         mEventBuffer->mBuffer = checkpoint;
+         WeaveLogProgress(
+                EventLogging, "LogEvent event Failed %ld", err);
+        
     }
     else if (inSchema.mImportance <= GetCurrentImportance(inSchema.mProfileId))
     {
         event_id = GetImportanceBuffer(inSchema.mImportance)->VendEventID();
-
+        WeaveLogProgress(
+                EventLogging, "LogEvent event Success %ld", err);
+       
 #if WEAVE_CONFIG_EVENT_LOGGING_UTC_TIMESTAMPS
         if (opts.timestampType == kTimestampType_UTC)
         {
@@ -1255,8 +1292,8 @@ exit:
                 event_id, inSchema.mImportance, inSchema.mProfileId, inSchema.mStructureType, opts.timestamp.systemTimestamp);
 #endif // WEAVE_CONFIG_EVENT_LOGGING_VERBOSE_DEBUG_LOGS
         }
-
-        ScheduleFlushIfNeeded(inOptions == NULL ? false : inOptions->urgent);
+        ScheduleFlushIfNeeded(true);
+        //ScheduleFlushIfNeeded(inOptions == NULL ? false : inOptions->urgent);
     }
 
     return event_id;
@@ -1834,17 +1871,25 @@ WEAVE_ERROR LoggingManagement::ScheduleFlushIfNeeded(bool inRequestFlush)
 #if WEAVE_CONFIG_EVENT_LOGGING_WDM_OFFLOAD
     inRequestFlush |= CheckShouldRunWDM();
 #endif // WEAVE_CONFIG_EVENT_LOGGING_WDM_OFFLOAD
+WeaveLogProgress(
+                EventLogging, "ScheduleFlushIfNeeded1 %ld", err);
 
     if (inRequestFlush && __sync_bool_compare_and_swap(&mUploadRequested, false, true))
     {
+        WeaveLogProgress(
+                EventLogging, "ScheduleFlushIfNeeded2 %ld", err);
         if ((mExchangeMgr != NULL) && (mExchangeMgr->MessageLayer != NULL) && (mExchangeMgr->MessageLayer->SystemLayer != NULL))
         {
+            WeaveLogProgress(
+                EventLogging, "ScheduleFlushIfNeeded3 %ld", err);
             mExchangeMgr->MessageLayer->SystemLayer->ScheduleWork(LoggingFlushHandler, this);
         }
         else
         {
             err              = WEAVE_ERROR_INCORRECT_STATE;
             mUploadRequested = false;
+            WeaveLogProgress(
+                EventLogging, "ScheduleFlushIfNeeded4 %ld", err);
         }
     }
 

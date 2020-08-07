@@ -102,6 +102,7 @@ WEAVE_ERROR NetworkTelemetryManager::Init(void)
 
 #if WEAVE_DEVICE_CONFIG_ENABLE_TUNNEL_TELEMETRY
     mTunnelTelemetry.Init(WEAVE_DEVICE_CONFIG_DEFAULT_TUNNEL_TELEMETRY_INTERVAL_MS);
+    WeaveLogProgress(DeviceLayer, "Initiating Tunnel Telemetry\n");
 #endif
 
     return err;
@@ -155,6 +156,7 @@ exit:
 #if WEAVE_DEVICE_CONFIG_ENABLE_TUNNEL_TELEMETRY
 void TunnelTelemetry::GetTelemetryStatsAndLogEvent(void)
 {
+    WeaveLogProgress(DeviceLayer, "Logging Tunnel Telemetry\n");
     nl::Weave::Profiles::DataManagement_Current::event_id_t eventId;
     nl::Weave::Profiles::WeaveTunnel::WeaveTunnelStatistics tunnelStats;
     Schema::Weave::Trait::Telemetry::Tunnel::TelemetryTunnelTrait::TelemetryTunnelStatsEvent statsEvent;
@@ -212,20 +214,20 @@ void TunnelTelemetry::GetTelemetryStatsAndLogEvent(void)
     }
 
     WeaveLogProgress(DeviceLayer,
-                     "Weave Tunnel Counters\n"
-                     "Tx Messages:                   %d\n"
-                     "Rx Messages:                   %d\n"
-                     "Tunnel Down Count:             %d\n"
-                     "Tunnel Conn Attempt Count:     %d\n"
-                     "Tunnel State:                  %d\n"
-                     "CurrentActiveTunnel:           %d\n",
+                     "Weave Tunnel Counters==>"
+                     "Tx Messages:                   %d==>"
+                     "Rx Messages:                   %d==>"
+                     "Tunnel Down Count:             %d==>"
+                     "Tunnel Conn Attempt Count:     %d==>"
+                     "Tunnel State:                  %d==>"
+                     "CurrentActiveTunnel:           %d==>",
                      statsEvent.txMessagesToService, statsEvent.rxMessagesFromService, statsEvent.tunnelDownCount, statsEvent.tunnelConnAttemptCount,
                      statsEvent.currentTunnelState, statsEvent.currentActiveTunnel);
 
     WeaveLogProgress(DeviceLayer,
-                     "Weave Tunnel Time Stamps\n"
-                     "LastTime TunnelWentDown:       %" PRIu64 "\n"
-                     "LastTime TunnelEstablished:    %" PRIu64 "\n",
+                     "Weave Tunnel Time Stamps==>"
+                     "LastTime TunnelWentDown:       %" PRIu64 "==>"
+                     "LastTime TunnelEstablished:    %" PRIu64 "==>",
                      statsEvent.lastTimeTunnelWentDown, statsEvent.lastTimeTunnelEstablished);
 
     eventId = nl::LogEvent(&statsEvent);
