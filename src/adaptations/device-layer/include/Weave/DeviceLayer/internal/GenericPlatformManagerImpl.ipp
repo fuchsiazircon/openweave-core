@@ -213,6 +213,7 @@ WEAVE_ERROR GenericPlatformManagerImpl<ImplClass>::_InitWeaveStack(void)
     {
         WeaveLogError(DeviceLayer, "Weave Network Provisioning server initialization failed: %s", ErrorStr(err));
     }
+    WeaveLogError(DeviceLayer, "Weave Network Provisioning server initialization success: %s", ErrorStr(err));
     SuccessOrExit(err);
 
     // Initialize the Fabric Provisioning server.
@@ -416,7 +417,9 @@ void GenericPlatformManagerImpl<ImplClass>::DispatchEventToDeviceLayer(const Wea
     ConnectivityMgr().OnPlatformEvent(event);
     DeviceControlSvr().OnPlatformEvent(event);
     DeviceDescriptionSvr().OnPlatformEvent(event);
+    WeaveLogError(DeviceLayer, "Sent NetworkProvisioningSvr().OnPlatformEvent");
     NetworkProvisioningSvr().OnPlatformEvent(event);
+    
     FabricProvisioningSvr().OnPlatformEvent(event);
     ServiceProvisioningSvr().OnPlatformEvent(event);
 #if WEAVE_DEVICE_CONFIG_ENABLE_TRAIT_MANAGER

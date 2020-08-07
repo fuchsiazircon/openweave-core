@@ -89,12 +89,12 @@ private:
 
 typedef TraitCatalogImpl<TraitDataSink> TraitSinkCatalog;
 typedef TraitCatalogImpl<TraitDataSource> TraitSourceCatalog;
-
+/*
 enum
 {
     // TODO: eliminate this when the Weave code defining service endpoints is cleaned-up
     kServiceEndpoint_Data_Management = 0x18B4300200000003ull
-};
+};*/
 
 SubscriptionEngine WdmSubscriptionEngine;
 TraitSinkCatalog SubscribedServiceTraits;
@@ -209,9 +209,10 @@ void TraitManager::OnPlatformEvent(const WeaveDeviceEvent* event)
 {
     // If connectivity to the service has changed...
     if (event->Type == DeviceEventType::kServiceConnectivityChange)
-    {
+    { WeaveLogProgress(DeviceLayer, "TraitManager::OnPlatformEvent");
         // Update the service subscription state as needed.
         DriveServiceSubscriptionState(true);
+        
     }
 }
 
@@ -221,29 +222,31 @@ void TraitManager::DriveServiceSubscriptionState(bool serviceConnectivityChanged
             (mServiceSubMode == kServiceSubscriptionMode_Enabled &&
              ConnectivityMgr().IsWiFiStationProvisioned() &&
              ConfigurationMgr().IsPairedToAccount());
+             WeaveLogProgress(DeviceLayer, "TraitManager::DriveServiceSubscriptionState  serviceSubShouldBeActivated %d",
+             serviceSubShouldBeActivated);
 
     // If the service subscription activation state needs to change...
     if (GetFlag(mFlags, kFlag_ServiceSubscriptionActivated) != serviceSubShouldBeActivated)
-    {
+    {WeaveLogProgress(DeviceLayer, "TraitManager::DriveServiceSubscriptionState1");
         // If the system currently has service connectivity...
         if (ConnectivityMgr().HaveServiceConnectivity())
-        {
+        {WeaveLogProgress(DeviceLayer, "TraitManager::DriveServiceSubscriptionState2");
             // Update the activation state.
             SetFlag(mFlags, kFlag_ServiceSubscriptionActivated, serviceSubShouldBeActivated);
 
             // If service subscription should be activated, schedule an async work item to activate it.
             if (serviceSubShouldBeActivated)
-            {
+            {WeaveLogProgress(DeviceLayer, "TraitManager::DriveServiceSubscriptionState3");
                 PlatformMgr().ScheduleWork(ActivateServiceSubscription);
             }
 
             // If the service subscription should be deactivated...
             else
-            {
+            {WeaveLogProgress(DeviceLayer, "TraitManager::DriveServiceSubscriptionState4");
                 // Abort both the outgoing and incoming service subscriptions, if established.
                 mServiceSubClient->AbortSubscription();
                 if (mServiceCounterSubHandler != NULL)
-                {
+                {WeaveLogProgress(DeviceLayer, "TraitManager::DriveServiceSubscriptionState5");
                     mServiceCounterSubHandler->AbortSubscription();
                     mServiceCounterSubHandler = NULL;
                 }
@@ -252,7 +255,7 @@ void TraitManager::DriveServiceSubscriptionState(bool serviceConnectivityChanged
                 // counter subscription) change the state and raise an event announcing the loss of the
                 // subscription.
                 if (GetFlag(sInstance.mFlags, kFlag_ServiceSubscriptionEstablished))
-                {
+                {WeaveLogProgress(DeviceLayer, "TraitManager::DriveServiceSubscriptionState6");
                     ClearFlag(sInstance.mFlags, kFlag_ServiceSubscriptionEstablished);
                     WeaveDeviceEvent event;
                     event.Type = DeviceEventType::kServiceSubscriptionStateChange;
@@ -267,7 +270,7 @@ void TraitManager::DriveServiceSubscriptionState(bool serviceConnectivityChanged
     // be active, but currently isn't, kick-start the resubscription process.
     else if (serviceConnectivityChanged && ConnectivityMgr().HaveServiceConnectivity() &&
              serviceSubShouldBeActivated && !mServiceSubClient->IsInProgressOrEstablished())
-    {
+    {WeaveLogProgress(DeviceLayer, "TraitManager::DriveServiceSubscriptionState7");
         mServiceSubClient->ResetResubscribe();
     }
 }
