@@ -89,12 +89,12 @@ private:
 
 typedef TraitCatalogImpl<TraitDataSink> TraitSinkCatalog;
 typedef TraitCatalogImpl<TraitDataSource> TraitSourceCatalog;
-
+/*
 enum
 {
     // TODO: eliminate this when the Weave code defining service endpoints is cleaned-up
     kServiceEndpoint_Data_Management = 0x18B4300200000003ull
-};
+};*/
 
 SubscriptionEngine WdmSubscriptionEngine;
 TraitSinkCatalog SubscribedServiceTraits;
@@ -209,9 +209,10 @@ void TraitManager::OnPlatformEvent(const WeaveDeviceEvent* event)
 {
     // If connectivity to the service has changed...
     if (event->Type == DeviceEventType::kServiceConnectivityChange)
-    {
+    { WeaveLogProgress(DeviceLayer, "TraitManager::OnPlatformEvent");
         // Update the service subscription state as needed.
         DriveServiceSubscriptionState(true);
+        
     }
 }
 
