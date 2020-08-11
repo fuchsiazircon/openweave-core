@@ -1675,6 +1675,34 @@ void InetLayer::HandleSelectResult(int selectRes, fd_set *readfds, fd_set *write
 #endif // INET_CONFIG_PROVIDE_OBSOLESCENT_INTERFACES
 }
 
+/**
+ * Register a socket close handler, which will be invoked before closing a socket.
+ */
+void InetLayer::SetPlatformSocketCloseHandler(PlatformSocketCloseHandler handler, intptr_t args)
+{
+    if (!handler) {
+        WeaveLogError(Inet, "PlatformSocketCloseHandler is NULL");
+        return;
+    }
+    mSocketCloseHandler.handler = handler;
+    mSocketCloseHandler.args = args;
+}
+
+/**
+ * Invoke the registered socket close handler in the platform with |fd|.
+ */
+void InetLayer::HandlePlatformSocketClose(int fd)
+{
+  if (fd <= 0) {
+    WeaveLogError(Inet, "Invalid fd %d", fd);
+    return;
+  }
+
+  if (mSocketCloseHandler.handler) {
+    mSocketCloseHandler.handler(fd, mSocketCloseHandler.args);
+  }
+}
+
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
 /**
