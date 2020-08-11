@@ -707,7 +707,6 @@ template<class ImplClass>
 WEAVE_ERROR GenericNetworkProvisioningServerImpl<ImplClass>::HandleSetRendezvousMode(uint16_t rendezvousMode)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
-    WeaveLogProgress(DeviceLayer, "HandleSetRendezvousMode %d", rendezvousMode);
     VerifyOrExit(mState == kState_Idle, err = WEAVE_ERROR_INCORRECT_STATE);
 
     // Fail with Common:UnsupportedMessage if any unsupported modes were specified.
@@ -723,7 +722,6 @@ WEAVE_ERROR GenericNetworkProvisioningServerImpl<ImplClass>::HandleSetRendezvous
 
         if ((rendezvousMode & ~kSupportedModes) != 0)
         {
-            WeaveLogProgress(DeviceLayer, "HandleSetRendezvousMode1 %d", rendezvousMode);
             err = SendStatusReport(kWeaveProfile_Common, kStatus_UnsupportedMessage);
             ExitNow();
         }
@@ -733,7 +731,7 @@ WEAVE_ERROR GenericNetworkProvisioningServerImpl<ImplClass>::HandleSetRendezvous
 
     // If the request is to start the WiFi "rendezvous network" (a.k.a. the WiFi AP interface)...
     if ((rendezvousMode & kRendezvousMode_EnableWiFiRendezvousNetwork) != 0)
-    {WeaveLogProgress(DeviceLayer, "HandleSetRendezvousMode2 %d", rendezvousMode);
+    {
         // Reject the request if the application is currently in control of the WiFi AP
         // OR if the AP interface has been expressly disabled by the application.
         const ConnectivityManager::WiFiAPMode apMode = ConnectivityMgr().GetWiFiAPMode();
@@ -755,7 +753,7 @@ WEAVE_ERROR GenericNetworkProvisioningServerImpl<ImplClass>::HandleSetRendezvous
     // to stop the AP interface if it has been demand started.  This will have no effect if the
     // interface is already stopped, or if the application has expressly enabled the interface.
     else
-    {WeaveLogProgress(DeviceLayer, "HandleSetRendezvousMode3 %d", rendezvousMode);
+    {
         ConnectivityMgr().StopOnDemandWiFiAP();
     }
 
@@ -764,8 +762,8 @@ WEAVE_ERROR GenericNetworkProvisioningServerImpl<ImplClass>::HandleSetRendezvous
 #if WEAVE_DEVICE_CONFIG_ENABLE_THREAD
 
     // If the request is to enable Thread "rendezvous"--i.e. enable Thread joinable mode...
-    if ((rendezvousMode & kRendezvousMode_EnableWiFiRendezvousNetwork) != 0)
-    {WeaveLogProgress(DeviceLayer, "HandleSetRendezvousMode3 %d", rendezvousMode);
+    if ((rendezvousMode & kRendezvousMode_EnableThreadRendezvous) != 0)
+    {
         // Reject the request if the application is currently in control of the Thread Network
         // OR if the Thread interface has been expressly disabled by the application
         // OR if the Thread network has not been provisioned.
@@ -785,13 +783,10 @@ WEAVE_ERROR GenericNetworkProvisioningServerImpl<ImplClass>::HandleSetRendezvous
     // Otherwise the request is to stop the Thread rendezvous...
     else
     {
-        WeaveLogProgress(DeviceLayer, "HandleSetRendezvousMode4 %d", rendezvousMode);
-        // TODO: implement this
-        ExitNow(err = WEAVE_ERROR_UNSUPPORTED_WEAVE_FEATURE);
+        // TODO: implement this when EnableThreadRendezvous supported
     }
 
 #endif // WEAVE_DEVICE_CONFIG_ENABLE_THREAD
-WeaveLogProgress(DeviceLayer, "HandleSetRendezvousMode5 %d", rendezvousMode);
     // Respond with a Success response.
     err = SendSuccessResponse();
     SuccessOrExit(err);
