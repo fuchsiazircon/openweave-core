@@ -1675,6 +1675,15 @@ void InetLayer::HandleSelectResult(int selectRes, fd_set *readfds, fd_set *write
 #endif // INET_CONFIG_PROVIDE_OBSOLESCENT_INTERFACES
 }
 
+void InetLayer::SetPreSocketCloseHandler(std::function<void(int)> handler)
+{
+    if (!handler) {
+        WeaveLogError(Inet, "PreSocketCloseHandler is NULL");
+        return;
+    }
+    mPreSocketCloseHandler = handler;
+}
+
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
 /**
