@@ -1675,6 +1675,16 @@ void InetLayer::HandleSelectResult(int selectRes, fd_set *readfds, fd_set *write
 #endif // INET_CONFIG_PROVIDE_OBSOLESCENT_INTERFACES
 }
 
+void InetLayer::SetPlatformSocketCloseHandler(PlatformSocketCloseHandler handler, intptr_t args)
+{
+    if (!handler) {
+        WeaveLogError(Inet, "PlatformSocketCloseHandler is NULL");
+        return;
+    }
+    mSocketCloseHandler.handler = handler;
+    mSocketCloseHandler.args = args;
+}
+
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
 /**

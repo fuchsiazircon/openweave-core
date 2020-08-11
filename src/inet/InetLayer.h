@@ -299,6 +299,12 @@ class NL_DLL_EXPORT InetLayer
 #if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
     void PrepareSelect(int& nfds, fd_set *readfds, fd_set *writefds, fd_set *exceptfds, struct timeval& sleepTime);
     void HandleSelectResult(int selectRes, fd_set *readfds, fd_set *writefds, fd_set *exceptfds);
+    typedef void (*PlatformSocketCloseHandler)(int fd, intptr_t args);
+    typedef struct {
+        PlatformSocketCloseHandler handler;
+        intptr_t args;
+    } SocketCloseHandler;
+    void SetPlatformSocketCloseHandler(PlatformSocketCloseHandler handler, intptr_t args);
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
     static void UpdateSnapshot(nl::Weave::System::Stats::Snapshot &aSnapshot);
@@ -375,6 +381,10 @@ class NL_DLL_EXPORT InetLayer
     static void HandleTCPInactivityTimer(Weave::System::Layer* aSystemLayer, void* aAppState, Weave::System::Error aError);
 #endif // INET_CONFIG_ENABLE_TCP_ENDPOINT && INET_TCP_IDLE_CHECK_INTERVAL > 0
 
+#if WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+    SocketCloseHandler  mSocketCloseHandler;
+#endif
+
 private:
     void*                   mContext;
     void*                   mPlatformData;
@@ -411,6 +421,7 @@ private:
     friend INET_ERROR Platform::InetLayer::StartTimer(Inet::InetLayer *aLayer, void *aContext, uint32_t aDurMS);
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 #endif // INET_CONFIG_PROVIDE_OBSOLESCENT_INTERFACES
+
 };
 
 inline Weave::System::Layer* InetLayer::SystemLayer(void) const
