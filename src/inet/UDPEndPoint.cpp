@@ -370,6 +370,9 @@ void UDPEndPoint::Close(void)
             // Wake the thread calling select so that it recognizes the socket is closed.
             lSystemLayer.WakeSelect();
 
+            // On Fuchsia, invoke the registered handler to perform the required cleanup
+            // before closing mSocket, as failing to do so will result in a crash.
+            Layer().HandlePlatformSocketClose(mSocket);
             close(mSocket);
             mSocket = INET_INVALID_SOCKET_FD;
         }
