@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5537f735_28c58fd0",
+        "filename": "src/inet/IPEndPointBasis.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-08-12T21:36:29Z",
+      "side": 1,
+      "message": "If this is scoped purely to Fuchsia, can we limit it to our build? (e.g. How would we mainline this change, perhaps block it with `#if ipproto_option not supported`)",
+      "range": {
+        "startLine": 1060,
+        "startChar": 0,
+        "endLine": 1060,
+        "endChar": 72
+      },
+      "revId": "6d6da2ad94866605324687ac56d12adf897b1404",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
