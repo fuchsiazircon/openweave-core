@@ -1057,6 +1057,11 @@ void IPEndPointBasis::HandlePendingIO(uint16_t aPort)
             {
                 lPacketInfo.SrcAddress = IPAddress::FromIPv6(lPeerSockAddr.in6.sin6_addr);
                 lPacketInfo.SrcPort = ntohs(lPeerSockAddr.in6.sin6_port);
+                // IPv6_PKTINFO provides the incoming interface id for rendezvous over
+                // ipv6. Currently eventhough IPv6_PKTINFO is supported, it's not implemented on Fuchsia.
+                // So as a workaround, use sin6_scoped_id to retrieve the incoming interface id.
+                // TODO: fxb/58279 will remove this change when IPv6_PKTINFO is implemented.
+                lPacketInfo.Interface = lPeerSockAddr.in6.sin6_scope_id;
             }
 #if INET_CONFIG_ENABLE_IPV4
             else if (lPeerSockAddr.any.sa_family == AF_INET)
