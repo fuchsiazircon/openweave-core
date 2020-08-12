@@ -1057,6 +1057,7 @@ void IPEndPointBasis::HandlePendingIO(uint16_t aPort)
             {
                 lPacketInfo.SrcAddress = IPAddress::FromIPv6(lPeerSockAddr.in6.sin6_addr);
                 lPacketInfo.SrcPort = ntohs(lPeerSockAddr.in6.sin6_port);
+                lPacketInfo.Interface = lPeerSockAddr.in6.sin6_scope_id;
             }
 #if INET_CONFIG_ENABLE_IPV4
             else if (lPeerSockAddr.any.sa_family == AF_INET)
