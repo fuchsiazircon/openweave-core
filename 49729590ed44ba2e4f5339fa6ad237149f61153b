@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b667efd3_f9190c98",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericNetworkProvisioningServerImpl.ipp",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-08-12T16:53:44Z",
+      "side": 1,
+      "message": "Is this an error in mainline?",
+      "range": {
+        "startLine": 765,
+        "startChar": 26,
+        "endLine": 765,
+        "endChar": 64
+      },
+      "revId": "49729590ed44ba2e4f5339fa6ad237149f61153b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe328c21_e88ab1da",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericNetworkProvisioningServerImpl.ipp",
+        "patchSetId": 3
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-08-12T16:53:44Z",
+      "side": 1,
+      "message": "This should be \u0027DisableThreadRendezvous\u0027, correct?",
+      "range": {
+        "startLine": 786,
+        "startChar": 37,
+        "endLine": 786,
+        "endChar": 59
+      },
+      "revId": "49729590ed44ba2e4f5339fa6ad237149f61153b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
