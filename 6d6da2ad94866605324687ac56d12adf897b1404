@@ -46,6 +46,30 @@
       "revId": "6d6da2ad94866605324687ac56d12adf897b1404",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b489c90_219c54fc",
+        "filename": "src/inet/IPEndPointBasis.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-08-13T19:42:11Z",
+      "side": 1,
+      "message": "We ideally shouldn\u0027t be relying on the behavior that it gets overwritten, if there\u0027s a possibility that this may be wrong on certain platforms. However, I agree that it\u0027s not really meaningful to introduce another define here.\n\nCan you add a wordy comment here that explains why we\u0027re adding this, and the overwrite behavior? We should also attach a bug that removes this in favor of IPV6_PKTINFO.",
+      "parentUuid": "221977d5_f7cf0370",
+      "range": {
+        "startLine": 1060,
+        "startChar": 0,
+        "endLine": 1060,
+        "endChar": 72
+      },
+      "revId": "6d6da2ad94866605324687ac56d12adf897b1404",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
