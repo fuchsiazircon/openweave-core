@@ -70,6 +70,30 @@
       "revId": "6d6da2ad94866605324687ac56d12adf897b1404",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d05a6869_0ae58ba9",
+        "filename": "src/inet/IPEndPointBasis.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-08-13T20:38:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b489c90_219c54fc",
+      "range": {
+        "startLine": 1060,
+        "startChar": 0,
+        "endLine": 1060,
+        "endChar": 72
+      },
+      "revId": "6d6da2ad94866605324687ac56d12adf897b1404",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
