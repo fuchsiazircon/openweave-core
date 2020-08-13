@@ -22,6 +22,30 @@
       "revId": "6d6da2ad94866605324687ac56d12adf897b1404",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221977d5_f7cf0370",
+        "filename": "src/inet/IPEndPointBasis.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-08-13T19:28:21Z",
+      "side": 1,
+      "message": "We cant do that, because IPv6_PKTINFO is defined on our platform but it\u0027s not implemented. So i cant really check for anything, may be fuchsia?, but im not sure if its good to do that. One thing we can safely assume is, this will be overwritten on Line:1097 when IPv6_PKTINFO is implemented and shouldn\u0027t affect other platforms, because PKT_INFO is a requirement for link local ipv6.",
+      "parentUuid": "5537f735_28c58fd0",
+      "range": {
+        "startLine": 1060,
+        "startChar": 0,
+        "endLine": 1060,
+        "endChar": 72
+      },
+      "revId": "6d6da2ad94866605324687ac56d12adf897b1404",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
