@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "372a919f_9dfe43e0",
+        "filename": "src/inet/IPEndPointBasis.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-08-13T20:40:39Z",
+      "side": 1,
+      "message": "nit, formatting:\n\n// TODO(\u003cuse public fuchsia bug link\u003e): Remove this when IPV6_PKTINFO is implemented. As a\n// workaround, use sin6_scoped_id to retrieve the incoming interface id.",
+      "revId": "1cc725936bf95be8d146cc283b1f87f69b9e23d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
