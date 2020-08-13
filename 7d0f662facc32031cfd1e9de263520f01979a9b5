@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8e94c4f_c6a92839",
+        "filename": "src/inet/InetLayer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-08-13T20:38:20Z",
+      "side": 1,
+      "message": "Two nits, mention \u0027Platform\u0027 somewhere in the name.\n\nPrefer expressing this as a typedef with a comment explaining what this is.\n\ntypedef std::function\u003cvoid(int)\u003e PlatformSocketCloseHandler",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 41
+      },
+      "revId": "7d0f662facc32031cfd1e9de263520f01979a9b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8821df84_97dfdb91",
+        "filename": "src/inet/TCPEndPoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-08-13T20:38:20Z",
+      "side": 1,
+      "message": "Are we confident this is the only location? Should we split off all \u0027close\u0027 operations into a proxy function?",
+      "range": {
+        "startLine": 1553,
+        "startChar": 16,
+        "endLine": 1553,
+        "endChar": 21
+      },
+      "revId": "7d0f662facc32031cfd1e9de263520f01979a9b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
