@@ -128,6 +128,30 @@
       "revId": "7d0f662facc32031cfd1e9de263520f01979a9b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d9f0e3_f914ebfa",
+        "filename": "src/inet/TCPEndPoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-08-13T23:04:50Z",
+      "side": 1,
+      "message": "I checked and can confirm DoClose() is the entry point to closing the tcp endpoint. So we should be good i suppose. I can wrap the whole change of invoking the callback into an API in TCPEndPoint called CloseSocket(). So in the worst case, if we face an issue(i hope not), we can switch close() to CloseSocket() wherever required. Would you like to do that?",
+      "parentUuid": "d6ec7681_e48464ab",
+      "range": {
+        "startLine": 1553,
+        "startChar": 16,
+        "endLine": 1553,
+        "endChar": 21
+      },
+      "revId": "7d0f662facc32031cfd1e9de263520f01979a9b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
