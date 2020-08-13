@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "005f294d_cb0d7850",
+        "filename": "src/inet/InetLayer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 47257
+      },
+      "writtenOn": "2020-08-13T20:41:59Z",
+      "side": 1,
+      "message": "This may cause issues in upstreaming, std::function is C++11 and from my understanding Weave in general does not require a C++11 compiler (DeviceLayer does, however).",
+      "revId": "7d0f662facc32031cfd1e9de263520f01979a9b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8821df84_97dfdb91",
         "filename": "src/inet/TCPEndPoint.cpp",
         "patchSetId": 1
