@@ -176,6 +176,30 @@
       "revId": "7d0f662facc32031cfd1e9de263520f01979a9b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336cd65f_5cf8d6c5",
+        "filename": "src/inet/TCPEndPoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-08-14T01:10:57Z",
+      "side": 1,
+      "message": "Hmmm good catch. I think we ought to do things a little bit differently, for TunEndPoint, its a little bit tricky, because we dont maintain the socket, we only have the interface id, during close, we just call DelEthernetInterface(interface_id) and we just install/register a signalHandler(). For UDP however we might have to do something similar. Do you want to do that in this CL?",
+      "parentUuid": "136f3de3_0aa48ae6",
+      "range": {
+        "startLine": 1553,
+        "startChar": 16,
+        "endLine": 1553,
+        "endChar": 21
+      },
+      "revId": "7d0f662facc32031cfd1e9de263520f01979a9b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
