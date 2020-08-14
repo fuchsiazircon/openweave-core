@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cac4df9e_297f3e65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-08-14T23:04:44Z",
+      "side": 1,
+      "message": "lets not repeat the commit message\n\nwe can write this as \n\n```\n...before closing the socket. \n\nFailing to do this will result in a crash\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "731c80396f893f66c5ef931e70bd9e25080a92e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0077c76_5a20077f",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-08-14T23:04:44Z",
+      "side": 1,
+      "message": "should we also log this or is this expected?",
+      "range": {
+        "startLine": 1697,
+        "startChar": 4,
+        "endLine": 1697,
+        "endChar": 10
+      },
+      "revId": "731c80396f893f66c5ef931e70bd9e25080a92e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
