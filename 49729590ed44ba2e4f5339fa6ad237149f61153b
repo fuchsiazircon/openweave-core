@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "65682533_8e286f14",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericNetworkProvisioningServerImpl.ipp",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-08-14T18:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e3470ed_ab36bcc1",
+      "range": {
+        "startLine": 765,
+        "startChar": 26,
+        "endLine": 765,
+        "endChar": 64
+      },
+      "revId": "49729590ed44ba2e4f5339fa6ad237149f61153b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe328c21_e88ab1da",
         "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericNetworkProvisioningServerImpl.ipp",
         "patchSetId": 3
@@ -93,6 +117,30 @@
       "revId": "49729590ed44ba2e4f5339fa6ad237149f61153b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd190566_26592a15",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericNetworkProvisioningServerImpl.ipp",
+        "patchSetId": 3
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 46699
+      },
+      "writtenOn": "2020-08-14T18:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d206b6fa_72d9e9cb",
+      "range": {
+        "startLine": 786,
+        "startChar": 37,
+        "endLine": 786,
+        "endChar": 59
+      },
+      "revId": "49729590ed44ba2e4f5339fa6ad237149f61153b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
