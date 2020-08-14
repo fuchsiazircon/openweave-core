@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf5db12_a99340a4",
+        "filename": "src/inet/TCPEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-08-14T00:51:27Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be the job of the caller to know to pass args. Rather you probably want this function in InetLayer:\n\nvoid HandlePlatformSocketClose_NotSureAboutThisName(int socketfd) {\n  if (mSocketCloseHandler.handler) {\n    mSocketCloseHandler.handler(socketfd, mSocketCloseHandler.args);\n  }\n}\n\nThis should just be: Layer().HandlePlatformSocketClose_NotSureAboutThisName(mSocket);",
+      "range": {
+        "startLine": 1552,
+        "startChar": 16,
+        "endLine": 1552,
+        "endChar": 43
+      },
+      "revId": "0548f923c529d441f0935b0a933858aa0d5ddd49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
