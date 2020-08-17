@@ -22,6 +22,30 @@
       "revId": "0548f923c529d441f0935b0a933858aa0d5ddd49",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abca4502_a9bc8f33",
+        "filename": "src/inet/TCPEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-08-17T22:00:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ebf5db12_a99340a4",
+      "range": {
+        "startLine": 1552,
+        "startChar": 16,
+        "endLine": 1552,
+        "endChar": 43
+      },
+      "revId": "0548f923c529d441f0935b0a933858aa0d5ddd49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
