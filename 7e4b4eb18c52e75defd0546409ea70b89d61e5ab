@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06e5f2dc_cc2cb5a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-08-17T20:01:25Z",
+      "side": 1,
+      "message": "Ack. missed the typo.",
+      "parentUuid": "934f1076_167b2da6",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "7e4b4eb18c52e75defd0546409ea70b89d61e5ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1388870_b0d0446d",
         "filename": "src/inet/InetLayer.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "7e4b4eb18c52e75defd0546409ea70b89d61e5ab",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600c7a49_e9a23e8e",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-08-17T20:01:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1388870_b0d0446d",
+      "range": {
+        "startLine": 1697,
+        "startChar": 33,
+        "endLine": 1697,
+        "endChar": 35
+      },
+      "revId": "7e4b4eb18c52e75defd0546409ea70b89d61e5ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
