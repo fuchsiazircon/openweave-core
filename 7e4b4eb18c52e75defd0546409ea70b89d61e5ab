@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "934f1076_167b2da6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-08-17T19:14:38Z",
+      "side": 1,
+      "message": "\"to do this\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "7e4b4eb18c52e75defd0546409ea70b89d61e5ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1388870_b0d0446d",
+        "filename": "src/inet/InetLayer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-08-17T19:14:38Z",
+      "side": 1,
+      "message": "I would log the fd value as well.",
+      "range": {
+        "startLine": 1697,
+        "startChar": 33,
+        "endLine": 1697,
+        "endChar": 35
+      },
+      "revId": "7e4b4eb18c52e75defd0546409ea70b89d61e5ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
