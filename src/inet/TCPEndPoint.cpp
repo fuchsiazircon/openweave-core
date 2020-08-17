@@ -1544,6 +1544,9 @@ INET_ERROR TCPEndPoint::DoClose(INET_ERROR err, bool suppressCallback)
                     WeaveLogError(Inet, "SO_LINGER: %d", errno);
             }
 
+            // On Fuchsia, invoke the registered handler to perform the required cleanup
+            // before closing mSocket, as failing to do so will result in a crash.
+            Layer().HandlePlatformSocketClose(mSocket);
             if (close(mSocket) != 0 && err == INET_NO_ERROR)
                 err = Weave::System::MapErrorPOSIX(errno);
             mSocket = INET_INVALID_SOCKET_FD;
