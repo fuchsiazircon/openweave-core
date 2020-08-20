@@ -412,6 +412,9 @@ INET_ERROR InetLayer::Shutdown(void)
     // Set platform data to null to explicitly allow its lifetime to end.
     SetPlatformData(NULL);
 
+    // Set the socket close handler to NULL.
+    mSocketCloseHandler.handler = NULL;
+
 exit:
     Platform::InetLayer::DidShutdown(this, mContext, err);
 
