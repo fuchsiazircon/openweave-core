@@ -427,6 +427,7 @@ openweave_headers("WeaveProfiles_data_management_current") {
   source_dirstem = "src/lib/profiles/data-management/Current"
   dest_dirstem = "Weave/Profiles/data-management/Current"
   sources = [
+    "GenericTraitCatalogImpl.ipp",
     "DataManagement.h",
     "MessageDef.h",
     "ResourceIdentifier.h",

@@ -65,8 +65,9 @@ public:
     virtual WEAVE_ERROR DispatchEvent(uint16_t aEvent, void * aContext) const;
     virtual void Iterate(IteratorCallback aCallback, void * aContext);
 #if WEAVE_CONFIG_ENABLE_WDM_UPDATE
-    virtual WEAVE_ERROR GetInstanceId(TraitDataHandle aHandle, uint64_t &aInstanceId) const;
-    virtual WEAVE_ERROR GetResourceId(TraitDataHandle aHandle, ResourceIdentifier &aResourceId) const;
+    OOF
+    // virtual WEAVE_ERROR GetInstanceId(TraitDataHandle aHandle, uint64_t &aInstanceId) const;
+    // virtual WEAVE_ERROR GetResourceId(TraitDataHandle aHandle, ResourceIdentifier &aResourceId) const;
 #endif // WEAVE_CONFIG_ENABLE_WDM_UPDATE
 
 private:
@@ -89,12 +90,6 @@ private:
 
 typedef TraitCatalogImpl<TraitDataSink> TraitSinkCatalog;
 typedef TraitCatalogImpl<TraitDataSource> TraitSourceCatalog;
-
-enum
-{
-    // TODO: eliminate this when the Weave code defining service endpoints is cleaned-up
-    kServiceEndpoint_Data_Management = 0x18B4300200000003ull
-};
 
 SubscriptionEngine WdmSubscriptionEngine;
 TraitSinkCatalog SubscribedServiceTraits;
