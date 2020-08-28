@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c54f643e_2350408e",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/WeaveDeviceConfig.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 47257
+      },
+      "writtenOn": "2020-08-28T19:17:10Z",
+      "side": 1,
+      "message": "This change should be made in adaptation/weave_device_platform_config.h instead (will override this default instead of changing the default itself.)",
+      "revId": "8762354501897589723dbeba5d4093e8eb403f79",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
