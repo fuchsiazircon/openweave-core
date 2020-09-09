@@ -70,6 +70,23 @@
       "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee7ebc2d_57dcdcd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5390
+      },
+      "writtenOn": "2020-09-09T10:48:37Z",
+      "side": 1,
+      "message": "Should this change be abandonned?",
+      "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
