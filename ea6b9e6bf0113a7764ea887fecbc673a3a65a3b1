@@ -87,6 +87,24 @@
       "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "258e06d7_ab50c5c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-09-09T15:45:25Z",
+      "side": 1,
+      "message": "+1 The upstream fix to support the \u0027includeXXX\u0027 pattern is in, so this is no longer required.",
+      "parentUuid": "ee7ebc2d_57dcdcd7",
+      "revId": "ea6b9e6bf0113a7764ea887fecbc673a3a65a3b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
