@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14f15fa4_72b282bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-09-09T19:46:49Z",
+      "side": 1,
+      "message": "Bug?",
+      "revId": "f6a02e7e8d101402811c76c3af9dcb1cbaafb631",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d21347d_c3303120",
+        "filename": "src/lib/support/RandUtils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-09-09T19:46:49Z",
+      "side": 1,
+      "message": "nit: Remove this space.",
+      "revId": "f6a02e7e8d101402811c76c3af9dcb1cbaafb631",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
