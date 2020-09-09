@@ -85,6 +85,7 @@ WEAVE_ERROR WeaveExchangeManager::Init(WeaveMessageLayer *msgLayer)
     FabricState = msgLayer->FabricState;
 
     NextExchangeId = GetRandU16();
+    WeaveLogProgress(ExchangeManager, "ec id init: %d", NextExchangeId);
 
     memset(ContextPool, 0, sizeof(ContextPool));
     mContextsInUse = 0;
