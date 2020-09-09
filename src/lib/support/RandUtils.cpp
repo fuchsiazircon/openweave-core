@@ -30,6 +30,10 @@
 #include <stdlib.h>
 #include <limits.h>
 
+#if defined(__Fuchsia__)
+#include <zircon/syscalls.h>
+#endif
+
 #include "RandUtils.h"
 
 #ifndef __STDC_LIMIT_MACROS
@@ -38,6 +42,26 @@
 
 namespace nl {
 namespace Weave {
+
+namespace {
+
+/**
+ *  Invokes the platform RNG function. Wrapper functions in this file should
+ *  invoke this function to request random ints from the platform, rather than
+ *  directly invoke syscalls like 'rand()'.
+ */
+int GetPlatformRand()
+{
+#if defined(__Fuchsia__)
+  int r;
+  zx_cprng_draw(static_cast<void*>(&r), sizeof(int));
+  return r;
+#else
+  return rand();
+#endif
+}
+
+} // namespace
 
 /**
  *  @def NORMALIZED_RAND_RANGE(reqRange)
@@ -74,7 +98,7 @@ uint32_t GetRandU32()
     // Check if (RAND_MAX == UINT32_MAX) but it is unlikely because rand() returns signed int,
     // which maximum possible value is 0x7FFFFFFF (smaller that UINT32_MAX = 0xFFFFFFFF).
 #if RAND_MAX == UINT32_MAX
-    return static_cast<uint32_t>(rand());
+    return static_cast<uint32_t>(GetPlatformRand());
 #else
     return static_cast<uint32_t>(GetRandU16()) ^
           (static_cast<uint32_t>(GetRandU16()) << (sizeof(uint16_t) * CHAR_BIT));
@@ -86,12 +110,12 @@ uint16_t GetRandU16()
 #if RAND_MAX >= UINT16_MAX
  #if (RAND_MAX == INT_MAX) || (RAND_MAX == NORMALIZED_RAND_RANGE(UINT16_MAX))
     // rand() random output range normalization is not needed.
-    return static_cast<uint16_t>(rand());
+    return static_cast<uint16_t>(GetPlatformRand());
  #else
     // Otherwise, Normilize the output range of rand() and reject rand() outputs outside of that range.
     while (true)
     {
-        int r = rand();
+        int r = GetPlatformRand();
         if (r < NORMALIZED_RAND_RANGE(UINT16_MAX))
             return static_cast<uint16_t>(r);
     }
@@ -106,12 +130,12 @@ uint8_t GetRandU8()
 {
 #if (RAND_MAX == INT_MAX) || (RAND_MAX == NORMALIZED_RAND_RANGE(UINT8_MAX))
     // rand() random output range normalization is not needed.
-    return static_cast<uint8_t>(rand());
+    return static_cast<uint8_t>(GetPlatformRand());
 #else
     // Otherwise, Normilize the output range of rand() and reject rand() outputs outside of that range.
     while (true)
     {
-        int r = rand();
+        int r = GetPlatformRand();
         if (r < NORMALIZED_RAND_RANGE(UINT8_MAX))
             return static_cast<uint8_t>(r);
     }
