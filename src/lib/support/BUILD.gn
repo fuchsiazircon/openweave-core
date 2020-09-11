@@ -6,8 +6,8 @@ import("//third_party/openweave-core/config.gni")
 source_set("WeaveSupport") {
   top_builddir = rebase_path("//third_party/openweave-core")
   sources = [
-    "$top_builddir/src/lib/support/ASN1OID.cpp",
     "$top_builddir/src/lib/support/ASN1Error.cpp",
+    "$top_builddir/src/lib/support/ASN1OID.cpp",
     "$top_builddir/src/lib/support/ASN1Reader.cpp",
     "$top_builddir/src/lib/support/ASN1Writer.cpp",
     "$top_builddir/src/lib/support/Base64.cpp",
@@ -25,46 +25,45 @@ source_set("WeaveSupport") {
     "$top_builddir/src/lib/support/TimeUtils.cpp",
     "$top_builddir/src/lib/support/WeaveCounter.cpp",
     "$top_builddir/src/lib/support/WeaveNames.cpp",
-    "$top_builddir/src/lib/support/nlargparser.cpp",
-    "$top_builddir/src/lib/support/crypto/AESBlockCipher-OpenSSL.cpp",
     "$top_builddir/src/lib/support/crypto/AESBlockCipher-AESNI.cpp",
+    "$top_builddir/src/lib/support/crypto/AESBlockCipher-OpenSSL.cpp",
     "$top_builddir/src/lib/support/crypto/AESBlockCipher-mbedTLS.cpp",
     "$top_builddir/src/lib/support/crypto/CTRMode.cpp",
     "$top_builddir/src/lib/support/crypto/DRBG.cpp",
-    "$top_builddir/src/lib/support/crypto/EllipticCurve.cpp",
     "$top_builddir/src/lib/support/crypto/EllipticCurve-OpenSSL.cpp",
     "$top_builddir/src/lib/support/crypto/EllipticCurve-uECC.cpp",
+    "$top_builddir/src/lib/support/crypto/EllipticCurve.cpp",
     "$top_builddir/src/lib/support/crypto/HKDF.cpp",
     "$top_builddir/src/lib/support/crypto/HMAC.cpp",
-    "$top_builddir/src/lib/support/crypto/HashAlgos-OpenSSL.cpp",
     "$top_builddir/src/lib/support/crypto/HashAlgos-MinCrypt.cpp",
+    "$top_builddir/src/lib/support/crypto/HashAlgos-OpenSSL.cpp",
     "$top_builddir/src/lib/support/crypto/HashAlgos-mbedTLS.cpp",
-    "$top_builddir/src/lib/support/crypto/WeaveCrypto.cpp",
     "$top_builddir/src/lib/support/crypto/WeaveCrypto-OpenSSL.cpp",
-    "$top_builddir/src/lib/support/crypto/WeaveRNG-OpenSSL.cpp",
+    "$top_builddir/src/lib/support/crypto/WeaveCrypto.cpp",
     "$top_builddir/src/lib/support/crypto/WeaveRNG-NestDRBG.cpp",
-    "$top_builddir/src/lib/support/logging/WeaveLogging.cpp",
+    "$top_builddir/src/lib/support/crypto/WeaveRNG-OpenSSL.cpp",
     "$top_builddir/src/lib/support/logging/DecodedIPPacket.cpp",
+    "$top_builddir/src/lib/support/logging/WeaveLogging.cpp",
+    "$top_builddir/src/lib/support/nlargparser.cpp",
   ]
   if (weave_with_verhoeff) {
     sources += [
+      "$top_builddir/src/lib/support/pairing-code/KryptonitePairingCodeUtils.cpp",
+      "$top_builddir/src/lib/support/pairing-code/NevisPairingCodeUtils.cpp",
+      "$top_builddir/src/lib/support/pairing-code/PairingCodeUtils.cpp",
       "$top_builddir/src/lib/support/verhoeff/Verhoeff.cpp",
       "$top_builddir/src/lib/support/verhoeff/Verhoeff10.cpp",
       "$top_builddir/src/lib/support/verhoeff/Verhoeff16.cpp",
       "$top_builddir/src/lib/support/verhoeff/Verhoeff32.cpp",
       "$top_builddir/src/lib/support/verhoeff/Verhoeff36.cpp",
-      "$top_builddir/src/lib/support/pairing-code/PairingCodeUtils.cpp",
-      "$top_builddir/src/lib/support/pairing-code/NevisPairingCodeUtils.cpp",
-      "$top_builddir/src/lib/support/pairing-code/KryptonitePairingCodeUtils.cpp",
     ]
   }
   if (weave_with_nlfaultinjection) {
-    sources += [
-      "$top_builddir/src/lib/support/WeaveFaultInjection.cpp",
-    ]
+    sources += [ "$top_builddir/src/lib/support/WeaveFaultInjection.cpp" ]
   }
   configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
   public_deps = [ "//third_party/openweave-core/src/include:common" ]
+
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
-
-
