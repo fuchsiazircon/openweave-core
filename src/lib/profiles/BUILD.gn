@@ -13,25 +13,25 @@ source_set("WeaveProfiles") {
     "$top_builddir/src/lib/profiles/bulk-data-transfer/Development/BDXTransferState.cpp",
     "$top_builddir/src/lib/profiles/common/RetainedPacketBuffer.cpp",
     "$top_builddir/src/lib/profiles/common/WeaveMessage.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/MessageDef.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/ResourceIdentifier.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/NotificationEngine.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/SingleResourceTraitCatalog.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/SubscriptionClient.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/SubscriptionEngine.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/SubscriptionHandler.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/TraitData.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/TraitPathStore.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/ViewClient.cpp",
     "$top_builddir/src/lib/profiles/data-management/Current/Command.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/UpdateClient.cpp",
-    "$top_builddir/src/lib/profiles/data-management/Current/UpdateEncoder.cpp",
     "$top_builddir/src/lib/profiles/data-management/Current/EventLogging.cpp",
     "$top_builddir/src/lib/profiles/data-management/Current/EventLoggingTypes.cpp",
     "$top_builddir/src/lib/profiles/data-management/Current/EventProcessor.cpp",
     "$top_builddir/src/lib/profiles/data-management/Current/LogBDXUpload.cpp",
     "$top_builddir/src/lib/profiles/data-management/Current/LoggingConfiguration.cpp",
     "$top_builddir/src/lib/profiles/data-management/Current/LoggingManagement.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/MessageDef.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/NotificationEngine.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/ResourceIdentifier.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/SingleResourceTraitCatalog.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/SubscriptionClient.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/SubscriptionEngine.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/SubscriptionHandler.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/TraitData.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/TraitPathStore.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/UpdateClient.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/UpdateEncoder.cpp",
+    "$top_builddir/src/lib/profiles/data-management/Current/ViewClient.cpp",
     "$top_builddir/src/lib/profiles/device-control/DeviceControl.cpp",
     "$top_builddir/src/lib/profiles/device-description/DeviceDescription.cpp",
     "$top_builddir/src/lib/profiles/device-description/DeviceDescriptionClient.cpp",
@@ -102,4 +102,7 @@ source_set("WeaveProfiles") {
   }
   configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
   public_deps = [ "//third_party/openweave-core/src/include:common" ]
+
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
