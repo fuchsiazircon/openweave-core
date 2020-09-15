@@ -16,6 +16,24 @@
       "revId": "5e90e806969a8f3dfc3050c08561db11761a3e6b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604174e3_67ab8b2f",
+        "filename": "src/adaptations/device-layer/ServiceTunnelAgent.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-09-15T19:20:48Z",
+      "side": 1,
+      "message": "It\u0027s fine to do this for all targets - by default, we pass nullptr.",
+      "parentUuid": "2c7df06a_3757582c",
+      "revId": "5e90e806969a8f3dfc3050c08561db11761a3e6b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
