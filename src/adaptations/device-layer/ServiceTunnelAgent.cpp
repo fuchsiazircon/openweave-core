@@ -36,8 +36,7 @@ namespace Internal {
 
 WeaveTunnelAgent ServiceTunnelAgent;
 
-WEAVE_ERROR InitServiceTunnelAgent()
-{
+WEAVE_ERROR InitServiceTunnelAgent(void* appContext) {
     WEAVE_ERROR err;
 
     new (&ServiceTunnelAgent) WeaveTunnelAgent();
@@ -66,7 +65,8 @@ WEAVE_ERROR InitServiceTunnelAgent()
         ESP_LOGW(TAG, "Using fixed tunnel server address: %s", CONFIG_TUNNEL_SERVER_ADDRESS);
 
         err = ServiceTunnelAgent.Init(&InetLayer, &ExchangeMgr, kServiceEndpoint_WeaveTunneling,
-                tunnelServerAddr, kWeaveAuthMode_CASE_ServiceEndPoint);
+                tunnelServerAddr, kWeaveAuthMode_CASE_ServiceEndPoint, TUN_DEFAULT_INTF_NAME,
+                kClientRole_BorderGateway, appContext);
         SuccessOrExit(err);
 
         // This is necessary because the Init() function doesn't provide a way to specify the port.
@@ -80,7 +80,8 @@ WEAVE_ERROR InitServiceTunnelAgent()
 #endif
 
     err = ServiceTunnelAgent.Init(&InetLayer, &ExchangeMgr, kServiceEndpoint_WeaveTunneling,
-            kWeaveAuthMode_CASE_ServiceEndPoint, &ServiceDirectoryMgr);
+            kWeaveAuthMode_CASE_ServiceEndPoint, &ServiceDirectoryMgr, TUN_DEFAULT_INTF_NAME,
+            kClientRole_BorderGateway, appContext);
     SuccessOrExit(err);
 
 #endif // WEAVE_DEVICE_CONFIG_ENABLE_FIXED_TUNNEL_SERVER

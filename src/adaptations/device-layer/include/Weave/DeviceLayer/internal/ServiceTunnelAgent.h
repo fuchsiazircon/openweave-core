@@ -31,7 +31,7 @@ namespace Internal {
 
 extern ::nl::Weave::Profiles::WeaveTunnel::WeaveTunnelAgent ServiceTunnelAgent;
 
-extern WEAVE_ERROR InitServiceTunnelAgent();
+extern WEAVE_ERROR InitServiceTunnelAgent(void* appContext = nullptr);
 
 } // namespace Internal
 } // namespace DeviceLayer
