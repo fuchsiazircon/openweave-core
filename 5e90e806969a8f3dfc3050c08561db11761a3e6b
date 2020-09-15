@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c7df06a_3757582c",
+        "filename": "src/adaptations/device-layer/ServiceTunnelAgent.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-09-15T19:19:50Z",
+      "side": 1,
+      "message": "Should we do this only for fuchsia? ifdef __fuchsia__ ?",
+      "revId": "5e90e806969a8f3dfc3050c08561db11761a3e6b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
