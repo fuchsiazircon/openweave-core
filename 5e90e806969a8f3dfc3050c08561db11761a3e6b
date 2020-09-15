@@ -34,6 +34,24 @@
       "revId": "5e90e806969a8f3dfc3050c08561db11761a3e6b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e85acb2_58d96dde",
+        "filename": "src/adaptations/device-layer/ServiceTunnelAgent.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-09-15T19:24:28Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "604174e3_67ab8b2f",
+      "revId": "5e90e806969a8f3dfc3050c08561db11761a3e6b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
