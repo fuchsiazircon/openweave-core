@@ -167,6 +167,7 @@ public:
 #endif
 
     WeaveTunnelAgent(void);
+    virtual ~WeaveTunnelAgent(void) {};
 
 #if WEAVE_CONFIG_ENABLE_SERVICE_DIRECTORY
 /**
@@ -373,30 +374,30 @@ public:
  * Start the Service Tunnel. This enables the tunnel and tries to establish a connection
  * to the Service.
  */
-    WEAVE_ERROR StartServiceTunnel(void);
+    virtual WEAVE_ERROR StartServiceTunnel(void);
 
 /**
  * Start the Service Tunnel. This enables the tunnel and tries to establish a connection
  * to the Service.
  */
-    WEAVE_ERROR StartServiceTunnel(uint64_t dstNodeId,
-                                   IPAddress dstIPAddr,
-                                   WeaveAuthMode authMode);
+    virtual WEAVE_ERROR StartServiceTunnel(uint64_t dstNodeId,
+                                           IPAddress dstIPAddr,
+                                           WeaveAuthMode authMode);
 
 /**
  * Close the Tunnel connection to the Service.
  */
-    void StopServiceTunnel(void);
+    virtual void StopServiceTunnel(void);
 
 /**
  * Close the Tunnel connection to the Service.
  */
-    void StopServiceTunnel(WEAVE_ERROR err);
+    virtual void StopServiceTunnel(WEAVE_ERROR err);
 
 /**
  *  Check if the tunnel is subject to routing restrictions by the service.
  */
-    bool IsTunnelRoutingRestricted(void);
+    virtual bool IsTunnelRoutingRestricted(void);
 
 #if WEAVE_CONFIG_TUNNEL_ENABLE_STATISTICS
 /**
