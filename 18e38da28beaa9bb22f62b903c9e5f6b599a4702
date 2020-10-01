@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "966e9e24_274171d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8945
+      },
+      "writtenOn": "2020-10-01T08:07:17Z",
+      "side": 1,
+      "message": "Specifically, my fx set was:\n\n```\nfx set core.x64 --release --with-base //bundles/buildbot:core,//garnet/packages/prod:tracing --variant host_asan\n```",
+      "revId": "18e38da28beaa9bb22f62b903c9e5f6b599a4702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
