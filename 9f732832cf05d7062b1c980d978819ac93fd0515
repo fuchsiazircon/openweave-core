@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a938302_3ff96e60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-10-01T15:05:56Z",
+      "side": 1,
+      "message": "I can\u0027t reproduce this at ToT (integration at 48a768f477).\nRolling this back would cause breaking because https://fuchsia-review.googlesource.com/c/fuchsia/+/433441 deleted the old reference openweave was using",
+      "revId": "9f732832cf05d7062b1c980d978819ac93fd0515",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
