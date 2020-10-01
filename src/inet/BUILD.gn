@@ -44,9 +44,9 @@ source_set("InetLayer") {
   configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
   public_deps = [
     "//sdk/fidl/fuchsia.net.stack",
-    "//sdk/fidl/fuchsia.net.tun",
     "//sdk/fidl/fuchsia.netstack",
     "//sdk/lib/sys/cpp",
+    "//src/connectivity/network/tun/fidl",
     "//third_party/openweave-core/src/include:common",
     "//zircon/public/lib/zx",
   ]

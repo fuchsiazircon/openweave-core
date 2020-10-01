@@ -7,7 +7,6 @@ import("//third_party/openweave-core/config.gni")
 config("public") {
   include_dirs = [ "$target_gen_dir" ]
   cflags = [ "-includeBuildConfig.h" ]
-
   # Once the file generation in mainline is fixed, we can remove this exception.
   # Until then, certain generated files have lower-case instead of upper-case paths.
   if (host_os == "mac") {
@@ -18,7 +17,6 @@ config("public") {
 # Common compilation flags for all components in OpenWeave.
 config("fuchsia") {
   configs = [ ":public" ]
-
   # Temporarily adding ignore cases for openweave warnings.
   # TODO(fxb/46070): Resolve these warnings in mainline.
   cflags = [
@@ -55,21 +53,24 @@ template("openweave_headers") {
     foreach(source, invoker.sources) {
       sources += [ root_dirstem + "/" + invoker.source_dirstem + "/" + source ]
     }
-    outputs =
-        [ "$target_gen_dir/" + invoker.dest_dirstem + "/{{source_file_part}}" ]
+    outputs = [ "$target_gen_dir/" + invoker.dest_dirstem + "/{{source_file_part}}" ]
   }
 }
 
 openweave_headers("BuildConfig") {
   source_dirstem = "build/config/fuchsia"
   dest_dirstem = "."
-  sources = [ "BuildConfig.h" ]
+  sources = [
+    "BuildConfig.h",
+  ]
 }
 
 openweave_headers("PlatformConfig") {
   source_dirstem = "build/config/fuchsia"
   dest_dirstem = "."
-  sources = [ "WeavePlatformConfig.h" ]
+  sources = [
+    "WeavePlatformConfig.h",
+  ]
 }
 
 openweave_headers("ProjectConfig") {
@@ -96,8 +97,8 @@ openweave_headers("BleLayer") {
     "BleLayer.h",
     "BlePlatformDelegate.h",
     "BleUUID.h",
-    "WeaveBleServiceData.h",
     "WoBle.h",
+    "WeaveBleServiceData.h",
   ]
 }
 
@@ -108,19 +109,19 @@ openweave_headers("InetLayer") {
   sources = [
     "EndPointBasis.h",
     "IANAConstants.h",
-    "IPAddress.h",
-    "IPEndPointBasis.h",
-    "IPPrefix.h",
     "Inet.h",
     "InetBuffer.h",
     "InetConfig.h",
     "InetError.h",
-    "InetFaultInjection.h",
     "InetInterface.h",
     "InetLayer.h",
     "InetLayerBasis.h",
     "InetLayerEvents.h",
     "InetTimer.h",
+    "IPAddress.h",
+    "IPEndPointBasis.h",
+    "IPPrefix.h",
+    "InetFaultInjection.h",
   ]
   if (inet_want_endpoint_dns) {
     sources += [ "DNSResolver.h" ]
@@ -157,12 +158,12 @@ openweave_headers("SystemLayer") {
     "SystemError.h",
     "SystemEvent.h",
     "SystemFaultInjection.h",
+    "SystemStats.h",
     "SystemLayer.h",
     "SystemMutex.h",
     "SystemObject.h",
-    "SystemPacketBuffer.h",
-    "SystemStats.h",
     "SystemTimer.h",
+    "SystemPacketBuffer.h",
   ]
 }
 
@@ -182,19 +183,19 @@ openweave_headers("WeaveCore") {
   dest_dirstem = "Weave/Core"
   sources = [
     "HostPortList.h",
-    "WeaveBDXConfig.h",
+    "WeaveKeyIds.h",
     "WeaveBinding.h",
-    "WeaveCircularTLVBuffer.h",
+    "WeaveBDXConfig.h",
     "WeaveConfig.h",
     "WeaveCore.h",
     "WeaveDMConfig.h",
+    "WeaveTimeConfig.h",
     "WeaveEncoding.h",
     "WeaveError.h",
     "WeaveEventLoggingConfig.h",
     "WeaveExchangeMgr.h",
     "WeaveFabricState.h",
     "WeaveGlobals.h",
-    "WeaveKeyIds.h",
     "WeaveMessageLayer.h",
     "WeaveSecurityMgr.h",
     "WeaveServerBase.h",
@@ -205,9 +206,9 @@ openweave_headers("WeaveCore") {
     "WeaveTLVTags.h",
     "WeaveTLVTypes.h",
     "WeaveTLVUtilities.hpp",
-    "WeaveTimeConfig.h",
-    "WeaveTunnelConfig.h",
+    "WeaveCircularTLVBuffer.h",
     "WeaveVendorIdentifiers.hpp",
+    "WeaveTunnelConfig.h",
     "WeaveWRMPConfig.h",
   ]
 }
@@ -215,7 +216,9 @@ openweave_headers("WeaveCore") {
 openweave_headers("WeaveCommon") {
   source_dirstem = "src/lib/schema/common"
   dest_dirstem = "Weave/Common"
-  sources = [ "ResourceTypeEnum.h" ]
+  sources = [
+    "ResourceTypeEnum.h",
+  ]
 }
 
 # Weave - Support
@@ -253,7 +256,9 @@ openweave_headers("WeaveSupport_base") {
 openweave_headers("WeaveSupport_ASN1OID") {
   source_dirstem = "build/config/fuchsia"
   dest_dirstem = "Weave/Support"
-  sources = [ "ASN1OID.h" ]
+  sources = [
+    "ASN1OID.h",
+  ]
 }
 
 openweave_headers("WeaveSupport_crypto") {
@@ -267,8 +272,8 @@ openweave_headers("WeaveSupport_crypto") {
     "HKDF.h",
     "HMAC.h",
     "HashAlgos.h",
-    "WeaveCrypto.h",
     "WeaveRNG.h",
+    "WeaveCrypto.h",
   ]
 }
 
@@ -276,38 +281,44 @@ openweave_headers("WeaveSupport_logging") {
   source_dirstem = "src/lib/support/logging"
   dest_dirstem = "Weave/Support/logging"
   sources = [
-    "DecodedIPPacket.h",
     "WeaveLogging.h",
+    "DecodedIPPacket.h",
   ]
 }
 
 openweave_headers("WeaveSupport_verhoeff") {
   source_dirstem = "src/lib/support/verhoeff"
   dest_dirstem = "Weave/Support/verhoeff"
-  sources = [ "Verhoeff.h" ]
+  sources = [
+    "Verhoeff.h",
+  ]
 }
 
 openweave_headers("WeaveSupport_pairing_code") {
   source_dirstem = "src/lib/support/pairing-code"
   dest_dirstem = "Weave/Support/pairing-code"
-  sources = [ "PairingCodeUtils.h" ]
+  sources = [
+    "PairingCodeUtils.h",
+  ]
 }
 
 openweave_headers("WeaveSupport_platform") {
   source_dirstem = "src/lib/support/platform"
   dest_dirstem = "Weave/Support/platform"
-  sources = [ "PersistedStorage.h" ]
+  sources = [
+    "PersistedStorage.h",
+  ]
 }
 
 group("WeaveSupport_headers") {
   public_deps = [
-    ":WeaveSupport_ASN1OID_headers",
     ":WeaveSupport_base_headers",
+    ":WeaveSupport_ASN1OID_headers",
     ":WeaveSupport_crypto_headers",
     ":WeaveSupport_logging_headers",
+    ":WeaveSupport_verhoeff_headers",
     ":WeaveSupport_pairing_code_headers",
     ":WeaveSupport_platform_headers",
-    ":WeaveSupport_verhoeff_headers",
   ]
 }
 
@@ -362,11 +373,27 @@ openweave_headers("WeaveProfiles_data_management") {
     "Binding.h",
     "ClientDataManager.h",
     "ClientNotifier.h",
-    "Command.h",
     "DMClient.h",
     "DMConstants.h",
     "DMPublisher.h",
     "DataManagement.h",
+    "ProfileDatabase.h",
+    "ProtocolEngine.h",
+    "PublisherDataManager.h",
+    "TopicIdentifier.h",
+    "WdmManagedNamespace.h",
+    "MessageDef.h",
+    "ViewClient.h",
+    "TraitData.h",
+    "TraitCatalog.h",
+    "TraitPathStore.h",
+    "SubscriptionEngine.h",
+    "SubscriptionClient.h",
+    "SubscriptionHandler.h",
+    "NotificationEngine.h",
+    "Command.h",
+    "UpdateClient.h",
+    "UpdateEncoder.h",
     "EventLogging.h",
     "EventLoggingTags.h",
     "EventLoggingTypes.h",
@@ -374,22 +401,6 @@ openweave_headers("WeaveProfiles_data_management") {
     "LogBDXUpload.h",
     "LoggingConfiguration.h",
     "LoggingManagement.h",
-    "MessageDef.h",
-    "NotificationEngine.h",
-    "ProfileDatabase.h",
-    "ProtocolEngine.h",
-    "PublisherDataManager.h",
-    "SubscriptionClient.h",
-    "SubscriptionEngine.h",
-    "SubscriptionHandler.h",
-    "TopicIdentifier.h",
-    "TraitCatalog.h",
-    "TraitData.h",
-    "TraitPathStore.h",
-    "UpdateClient.h",
-    "UpdateEncoder.h",
-    "ViewClient.h",
-    "WdmManagedNamespace.h",
   ]
 }
 
@@ -416,8 +427,23 @@ openweave_headers("WeaveProfiles_data_management_current") {
   source_dirstem = "src/lib/profiles/data-management/Current"
   dest_dirstem = "Weave/Profiles/data-management/Current"
   sources = [
-    "Command.h",
     "DataManagement.h",
+    "MessageDef.h",
+    "ResourceIdentifier.h",
+    "ViewClient.h",
+    "TraitData.h",
+    "TraitCatalog.h",
+    "TraitPathStore.h",
+    "SingleResourceTraitCatalog.h",
+    "SingleResourceTraitCatalog.ipp",
+    "SubscriptionEngine.h",
+    "SubscriptionClient.h",
+    "SubscriptionHandler.h",
+    "NotificationEngine.h",
+    "Command.h",
+    "UpdateClient.h",
+    "UpdateEncoder.h",
+    "WdmManagedNamespace.h",
     "EventLogging.h",
     "EventLoggingTags.h",
     "EventLoggingTypes.h",
@@ -425,46 +451,39 @@ openweave_headers("WeaveProfiles_data_management_current") {
     "LogBDXUpload.h",
     "LoggingConfiguration.h",
     "LoggingManagement.h",
-    "MessageDef.h",
-    "NotificationEngine.h",
-    "ResourceIdentifier.h",
-    "SingleResourceTraitCatalog.h",
-    "SingleResourceTraitCatalog.ipp",
-    "SubscriptionClient.h",
-    "SubscriptionEngine.h",
-    "SubscriptionHandler.h",
-    "TraitCatalog.h",
-    "TraitData.h",
-    "TraitPathStore.h",
-    "UpdateClient.h",
-    "UpdateEncoder.h",
-    "ViewClient.h",
-    "WdmManagedNamespace.h",
   ]
 }
 
 openweave_headers("WeaveProfiles_device_control") {
   source_dirstem = "src/lib/profiles/device-control"
   dest_dirstem = "Weave/Profiles/device-control"
-  sources = [ "DeviceControl.h" ]
+  sources = [
+    "DeviceControl.h",
+  ]
 }
 
 openweave_headers("WeaveProfiles_device_description") {
   source_dirstem = "src/lib/profiles/device-description"
   dest_dirstem = "Weave/Profiles/device-description"
-  sources = [ "DeviceDescription.h" ]
+  sources = [
+    "DeviceDescription.h"
+  ]
 }
 
 openweave_headers("WeaveProfiles_echo") {
   source_dirstem = "src/lib/profiles/echo"
   dest_dirstem = "Weave/Profiles/echo"
-  sources = [ "WeaveEcho.h" ]
+  sources = [
+    "WeaveEcho.h",
+  ]
 }
 
 openweave_headers("WeaveProfiles_echo_current") {
   source_dirstem = "src/lib/profiles/echo/Current"
   dest_dirstem = "Weave/Profiles/echo/Current"
-  sources = [ "WeaveEcho.h" ]
+  sources = [
+    "WeaveEcho.h",
+  ]
 }
 
 openweave_headers("WeaveProfiles_echo_next") {
@@ -480,13 +499,17 @@ openweave_headers("WeaveProfiles_echo_next") {
 openweave_headers("WeaveProfiles_fabric_provisioning") {
   source_dirstem = "src/lib/profiles/fabric-provisioning"
   dest_dirstem = "Weave/Profiles/fabric-provisioning"
-  sources = [ "FabricProvisioning.h" ]
+  sources = [
+    "FabricProvisioning.h"
+  ]
 }
 
 openweave_headers("WeaveProfiles_heartbeat") {
   source_dirstem = "src/lib/profiles/heartbeat"
   dest_dirstem = "Weave/Profiles/heartbeat"
-  sources = [ "WeaveHeartbeat.h" ]
+  sources = [
+    "WeaveHeartbeat.h",
+  ]
 }
 
 openweave_headers("WeaveProfiles_locale") {
@@ -521,9 +544,10 @@ openweave_headers("WeaveProfiles_security") {
     "WeaveCASE.h",
     "WeaveCert.h",
     "WeaveDummyGroupKeyStore.h",
+    "WeavePASE.h",
+    "WeaveTAKE.h",
     "WeaveKeyExport.h",
     "WeaveKeyExportClient.h",
-    "WeavePASE.h",
     "WeavePasscodes.h",
     "WeavePrivateKey.h",
     "WeaveProvBundle.h",
@@ -531,20 +555,23 @@ openweave_headers("WeaveProfiles_security") {
     "WeaveSecurity.h",
     "WeaveSecurityDebug.h",
     "WeaveSig.h",
-    "WeaveTAKE.h",
   ]
 }
 
 openweave_headers("WeaveProfiles_service_directory") {
   source_dirstem = "src/lib/profiles/service-directory"
   dest_dirstem = "Weave/Profiles/service-directory"
-  sources = [ "ServiceDirectory.h" ]
+  sources = [
+    "ServiceDirectory.h",
+  ]
 }
 
 openweave_headers("WeaveProfiles_service_provisioning") {
   source_dirstem = "src/lib/profiles/service-provisioning"
   dest_dirstem = "Weave/Profiles/service-provisioning"
-  sources = [ "ServiceProvisioning.h" ]
+  sources = [
+    "ServiceProvisioning.h",
+  ]
 }
 
 openweave_headers("WeaveProfiles_software_update") {
@@ -559,19 +586,25 @@ openweave_headers("WeaveProfiles_software_update") {
 openweave_headers("WeaveProfiles_time") {
   source_dirstem = "src/lib/profiles/time"
   dest_dirstem = "Weave/Profiles/time"
-  sources = [ "WeaveTime.h" ]
+  sources = [
+    "WeaveTime.h"
+  ]
 }
 
 openweave_headers("WeaveProfiles_token_pairing") {
   source_dirstem = "src/lib/profiles/token-pairing"
   dest_dirstem = "Weave/Profiles/token-pairing"
-  sources = [ "TokenPairing.h" ]
+  sources = [
+    "TokenPairing.h",
+  ]
 }
 
 openweave_headers("WeaveProfiles_status_report") {
   source_dirstem = "src/lib/profiles/status-report"
   dest_dirstem = "Weave/Profiles/status-report"
-  sources = [ "StatusReportProfile.h" ]
+  sources = [
+    "StatusReportProfile.h"
+  ]
 }
 
 openweave_headers("WeaveProfiles_weave_tunneling") {
@@ -579,28 +612,34 @@ openweave_headers("WeaveProfiles_weave_tunneling") {
   dest_dirstem = "Weave/Profiles/weave-tunneling"
   sources = [
     "WeaveTunnelAgent.h",
+    "WeaveTunnelControl.h",
     "WeaveTunnelCommon.h",
     "WeaveTunnelConnectionMgr.h",
-    "WeaveTunnelControl.h",
   ]
 }
 
 openweave_headers("WeaveProfiles_nestlabs_device_description") {
   source_dirstem = "src/lib/profiles/vendor/nestlabs/device-description"
   dest_dirstem = "Weave/Profiles/vendor/nestlabs/device-description"
-  sources = [ "NestProductIdentifiers.hpp" ]
+  sources = [
+    "NestProductIdentifiers.hpp",
+  ]
 }
 
 openweave_headers("WeaveProfiles_nestlabs_thermostat") {
   source_dirstem = "src/lib/profiles/vendor/nestlabs/thermostat"
   dest_dirstem = "Weave/Profiles/vendor/nestlabs/thermostat"
-  sources = [ "NestThermostatWeaveConstants.h" ]
+  sources = [
+    "NestThermostatWeaveConstants.h",
+  ]
 }
 
 openweave_headers("WeaveProfiles_nestlabs_dropcam_legacy_pairing") {
   source_dirstem = "src/lib/profiles/vendor/nestlabs/dropcam-legacy-pairing"
   dest_dirstem = "Weave/Profiles/vendor/nestlabs/dropcam-legacy-pairing"
-  sources = [ "DropcamLegacyPairing.h" ]
+  sources = [
+    "DropcamLegacyPairing.h"
+  ]
 }
 
 group("WeaveProfiles_headers") {
@@ -609,19 +648,16 @@ group("WeaveProfiles_headers") {
     ":WeaveProfiles_bulk_data_transfer_development_headers",
     ":WeaveProfiles_bulk_data_transfer_headers",
     ":WeaveProfiles_common_headers",
-    ":WeaveProfiles_data_management_current_headers",
     ":WeaveProfiles_data_management_headers",
+    ":WeaveProfiles_data_management_current_headers",
     ":WeaveProfiles_device_control_headers",
     ":WeaveProfiles_device_description_headers",
-    ":WeaveProfiles_echo_current_headers",
     ":WeaveProfiles_echo_headers",
+    ":WeaveProfiles_echo_current_headers",
     ":WeaveProfiles_echo_next_headers",
     ":WeaveProfiles_fabric_provisioning_headers",
     ":WeaveProfiles_heartbeat_headers",
     ":WeaveProfiles_locale_headers",
-    ":WeaveProfiles_nestlabs_device_description_headers",
-    ":WeaveProfiles_nestlabs_dropcam_legacy_pairing_headers",
-    ":WeaveProfiles_nestlabs_thermostat_headers",
     ":WeaveProfiles_network_provisioning_headers",
     ":WeaveProfiles_security_headers",
     ":WeaveProfiles_service_directory_headers",
@@ -631,9 +667,14 @@ group("WeaveProfiles_headers") {
     ":WeaveProfiles_time_headers",
     ":WeaveProfiles_token_pairing_headers",
     ":WeaveProfiles_weave_tunneling_headers",
+    ":WeaveProfiles_nestlabs_device_description_headers",
+    ":WeaveProfiles_nestlabs_thermostat_headers",
+    ":WeaveProfiles_nestlabs_dropcam_legacy_pairing_headers",
   ]
   if (weave_build_legacy_wdm) {
-    public_deps += [ ":WeaveProfiles_data_management_legacy_headers" ]
+    public_deps += [
+      ":WeaveProfiles_data_management_legacy_headers",
+    ]
   }
 }
 
@@ -657,8 +698,7 @@ openweave_headers("DeviceLayer_common") {
 }
 
 openweave_headers("DeviceLayer_internal") {
-  source_dirstem =
-      "src/adaptations/device-layer/include/Weave/DeviceLayer/internal"
+  source_dirstem = "src/adaptations/device-layer/include/Weave/DeviceLayer/internal"
   dest_dirstem = "Weave/DeviceLayer/internal"
   sources = [
     "BLEManager.h",
@@ -671,16 +711,16 @@ openweave_headers("DeviceLayer_internal") {
     "FabricProvisioningServer.h",
     "FactoryProvisioning.h",
     "FactoryProvisioning.ipp",
-    "GenericConfigurationManagerImpl.h",
-    "GenericConfigurationManagerImpl.ipp",
     "GenericConnectivityManagerImpl.h",
     "GenericConnectivityManagerImpl_BLE.h",
     "GenericConnectivityManagerImpl_BLE.ipp",
     "GenericConnectivityManagerImpl_NoBLE.h",
-    "GenericConnectivityManagerImpl_NoThread.h",
-    "GenericConnectivityManagerImpl_NoWiFi.h",
     "GenericConnectivityManagerImpl_Thread.h",
     "GenericConnectivityManagerImpl_Thread.ipp",
+    "GenericConnectivityManagerImpl_NoThread.h",
+    "GenericConnectivityManagerImpl_NoWiFi.h",
+    "GenericConfigurationManagerImpl.h",
+    "GenericConfigurationManagerImpl.ipp",
     "GenericNetworkProvisioningServerImpl.h",
     "GenericNetworkProvisioningServerImpl.ipp",
     "GenericPlatformManagerImpl.h",
@@ -700,7 +740,9 @@ openweave_headers("DeviceLayer_internal") {
 openweave_headers("DeviceLayer_trait_support_firmware") {
   source_dirstem = "src/adaptations/device-layer/trait-support"
   dest_dirstem = "nest/trait/firmware"
-  sources = [ "nest/trait/firmware/SoftwareUpdateTrait.h" ]
+  sources = [
+    "nest/trait/firmware/SoftwareUpdateTrait.h",
+  ]
 }
 
 openweave_headers("DeviceLayer_trait_support_network") {
@@ -716,29 +758,35 @@ openweave_headers("DeviceLayer_trait_support_network") {
 openweave_headers("DeviceLayer_trait_support_common") {
   source_dirstem = "src/adaptations/device-layer/trait-support"
   dest_dirstem = "weave/common"
-  sources = [ "weave/common/ProfileSpecificStatusCodeStructSchema.h" ]
+  sources = [
+    "weave/common/ProfileSpecificStatusCodeStructSchema.h",
+  ]
 }
 
 openweave_headers("DeviceLayer_trait_support_description") {
   source_dirstem = "src/adaptations/device-layer/trait-support"
   dest_dirstem = "weave/trait/description"
-  sources = [ "weave/trait/description/DeviceIdentityTrait.h" ]
+  sources = [
+    "weave/trait/description/DeviceIdentityTrait.h",
+  ]
 }
 
 openweave_headers("DeviceLayer_trait_support_telemetry") {
   source_dirstem = "src/adaptations/device-layer/trait-support"
   dest_dirstem = "weave/trait/telemetry/tunnel"
-  sources = [ "weave/trait/telemetry/tunnel/TelemetryTunnelTrait.h" ]
+  sources = [
+    "weave/trait/telemetry/tunnel/TelemetryTunnelTrait.h",
+  ]
 }
 
 group("DeviceLayer_headers") {
   public_deps = [
     ":DeviceLayer_common_headers",
     ":DeviceLayer_internal_headers",
-    ":DeviceLayer_trait_support_common_headers",
-    ":DeviceLayer_trait_support_description_headers",
     ":DeviceLayer_trait_support_firmware_headers",
     ":DeviceLayer_trait_support_network_headers",
+    ":DeviceLayer_trait_support_common_headers",
+    ":DeviceLayer_trait_support_description_headers",
     ":DeviceLayer_trait_support_telemetry_headers",
   ]
 }
@@ -746,24 +794,26 @@ group("DeviceLayer_headers") {
 openweave_headers("WeaveVersion") {
   source_dirstem = "build/config/fuchsia"
   dest_dirstem = "Weave"
-  sources = [ "WeaveVersion.h" ]
+  sources = [
+    "WeaveVersion.h",
+  ]
 }
 
 # Set of public headers for libraries within OpenWeave.
 group("public_headers") {
   public_deps = [
-    ":BleLayer_headers",
     ":BuildConfig_headers",
-    ":InetLayer_headers",
     ":PlatformConfig_headers",
     ":ProjectConfig_headers",
+    ":BleLayer_headers",
     ":SystemLayer_headers",
     ":Warm_headers",
-    ":WeaveCommon_headers",
     ":WeaveCore_headers",
-    ":WeaveProfiles_headers",
+    ":WeaveCommon_headers",
     ":WeaveSupport_headers",
+    ":WeaveProfiles_headers",
     ":WeaveVersion_headers",
+    ":InetLayer_headers",
   ]
 }
 
@@ -771,14 +821,14 @@ group("common") {
   public_deps = [
     ":public_headers",
     "//sdk/fidl/fuchsia.net.stack",
-    "//sdk/fidl/fuchsia.net.tun",
     "//sdk/fidl/fuchsia.netstack",
     "//sdk/lib/sys/cpp",
+    "//src/connectivity/network/tun/fidl",
     "//third_party/boringssl",
     "//third_party/micro-ecc",
     "//third_party/nlassert",
     "//third_party/nlio",
     "//third_party/openssl-ecjpake",
     "//zircon/public/lib/zx",
-  ]
+]
 }
