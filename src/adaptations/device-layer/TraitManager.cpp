@@ -30,6 +30,7 @@
 #include <Weave/DeviceLayer/TraitManager.h>
 #include <Weave/Profiles/security/ApplicationKeysTraitDataSink.h>
 #include <Weave/DeviceLayer/internal/DeviceIdentityTraitDataSource.h>
+#include <Weave/DeviceLayer/internal/LocaleSettingsTraitDataSink.h>
 
 using namespace ::nl::Weave;
 using namespace ::nl::Weave::DeviceLayer;
@@ -90,18 +91,16 @@ private:
 typedef TraitCatalogImpl<TraitDataSink> TraitSinkCatalog;
 typedef TraitCatalogImpl<TraitDataSource> TraitSourceCatalog;
 
-enum
-{
-    // TODO: eliminate this when the Weave code defining service endpoints is cleaned-up
-    kServiceEndpoint_Data_Management = 0x18B4300200000003ull
-};
-
 SubscriptionEngine WdmSubscriptionEngine;
 TraitSinkCatalog SubscribedServiceTraits;
 TraitSourceCatalog PublishedTraits;
+#if !defined(__Fuchsia__)
 ApplicationKeysTraitDataSink AppKeysTraitDataSink;
 DeviceIdentityTraitDataSource DeviceIdTraitDataSource;
-
+#else
+LocaleSettingsTraitDataSink LocaleSettings;
+DeviceIdentityTraitDataSource DeviceIdTraitDataSource;
+#endif
 } // unnamed namespace
 
 namespace nl {
@@ -185,6 +184,7 @@ WEAVE_ERROR TraitManager::Init(void)
     err = SubscriptionEngine::GetInstance()->EnablePublisher(NULL, &PublishedTraits);
     SuccessOrExit(err);
 
+#if !defined(__Fuchsia__)
     AppKeysTraitDataSink.SetGroupKeyStore(ConfigurationMgr().GetGroupKeyStore());
 
     {
@@ -195,6 +195,15 @@ WEAVE_ERROR TraitManager::Init(void)
         err = PublishedTraits.Add(resourceId, 0, kRootPropertyPathHandle, &DeviceIdTraitDataSource, handle);
         SuccessOrExit(err);
     }
+#else
+    {
+        TraitDataHandle handle;
+        err = SubscribedServiceTraits.Add(nl::Weave::FabricState.LocalNodeId, 0, kRootPropertyPathHandle, &LocaleSettings, handle);
+        SuccessOrExit(err);
+        err = PublishedTraits.Add(nl::Weave::FabricState.LocalNodeId, 0, kRootPropertyPathHandle, &DeviceIdTraitDataSource, handle);
+        SuccessOrExit(err);
+    }
+#endif
 
     mServiceSubMode = kServiceSubscriptionMode_Enabled;
     mServicePathList = NULL;

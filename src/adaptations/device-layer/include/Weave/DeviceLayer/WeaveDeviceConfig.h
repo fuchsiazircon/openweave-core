@@ -597,7 +597,7 @@
  * NOTE: The Trait Manager is an experimental feature of the Weave Device Layer.
  */
 #ifndef WEAVE_DEVICE_CONFIG_ENABLE_TRAIT_MANAGER
-#define WEAVE_DEVICE_CONFIG_ENABLE_TRAIT_MANAGER 0
+#define WEAVE_DEVICE_CONFIG_ENABLE_TRAIT_MANAGER 1
 #endif
 
 // -------------------- Test Configuration --------------------
