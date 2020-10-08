@@ -17,6 +17,7 @@ template("openweave_adaptation_layer") {
       "$top_builddir/src/adaptations/device-layer/Fuchsia/Logging.cpp",
       "$top_builddir/src/adaptations/device-layer/GeneralUtils.cpp",
       "$top_builddir/src/adaptations/device-layer/Globals.cpp",
+      "$top_builddir/src/adaptations/device-layer/LocaleSettingsTraitDataSink.cpp",
       "$top_builddir/src/adaptations/device-layer/NetworkTelemetryManager.cpp",
       "$top_builddir/src/adaptations/device-layer/PersistedStorage.cpp",
       "$top_builddir/src/adaptations/device-layer/ServiceDirectoryManager.cpp",
@@ -32,6 +33,7 @@ template("openweave_adaptation_layer") {
       "$top_builddir/src/adaptations/device-layer/trait-support/nest/trait/network/TelemetryNetworkWpanTrait.cpp",
       "$top_builddir/src/adaptations/device-layer/trait-support/weave/common/ProfileSpecificStatusCodeStructSchema.cpp",
       "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/description/DeviceIdentityTrait.cpp",
+      "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/locale/LocaleSettingsTrait.cpp",
       "$top_builddir/src/adaptations/device-layer/trait-support/weave/trait/telemetry/tunnel/TelemetryTunnelTrait.cpp",
     ]
     public_configs = [

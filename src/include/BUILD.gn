@@ -689,6 +689,7 @@ openweave_headers("DeviceLayer_internal") {
     "GenericSoftwareUpdateManagerImpl.ipp",
     "GenericSoftwareUpdateManagerImpl_BDX.h",
     "GenericSoftwareUpdateManagerImpl_BDX.ipp",
+    "LocaleSettingsTraitDataSink.h",
     "NetworkProvisioningServer.h",
     "ServiceDirectoryManager.h",
     "ServiceProvisioningServer.h",
@@ -722,7 +723,10 @@ openweave_headers("DeviceLayer_trait_support_common") {
 openweave_headers("DeviceLayer_trait_support_description") {
   source_dirstem = "src/adaptations/device-layer/trait-support"
   dest_dirstem = "weave/trait/description"
-  sources = [ "weave/trait/description/DeviceIdentityTrait.h" ]
+  sources = [
+    "weave/trait/description/DeviceIdentityTrait.h",
+    "weave/trait/locale/LocaleSettingsTrait.h",
+  ]
 }
 
 openweave_headers("DeviceLayer_trait_support_telemetry") {
