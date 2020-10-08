@@ -39,6 +39,7 @@ class PlatformManagerImpl;
 namespace Internal {
 template<class> class GenericPlatformManagerImpl;
 template<class> class GenericPlatformManagerImpl_FreeRTOS;
+template<class> class GenericPlatformManagerImpl_Fuchsia;
 }
 
 /**
@@ -87,6 +88,7 @@ private:
     friend class ::nl::Weave::DeviceLayer::PlatformManagerImpl;
     template<class> friend class Internal::GenericPlatformManagerImpl;
     template<class> friend class Internal::GenericPlatformManagerImpl_FreeRTOS;
+    template<class> friend class Internal::GenericPlatformManagerImpl_Fuchsia;
     friend TraitManager & TraitMgr(void);
 
     static TraitManager sInstance;
