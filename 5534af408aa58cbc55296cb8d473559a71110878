@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdb61da1_125bd68d",
+        "filename": "build/config/fuchsia/WeaveProjectConfig.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-10-19T21:08:11Z",
+      "side": 1,
+      "message": "Currently, enabling this fails compilation. ../../third_party/openweave-core/src/adaptations/device-layer/TraitManager.cpp:69:25: error: function \u0027(anonymous namespace)::TraitCatalogImpl\u003cnl::Weave::Profiles::DataManagement_Current::TraitDataSink\u003e::GetInstanceId\u0027 has internal linkage but is not defined [-Werror,-Wundefined-internal]\n    virtual WEAVE_ERROR GetInstanceId(TraitDataHandle aHandle, uint64_t \u0026aInstanceId) const;\n                        ^\n../../third_party/openweave-core/src/adaptations/device-layer/TraitManager.cpp:847:16: note: used here\ntemplate class TraitCatalogImpl\u003cTraitDataSink\u003e;\n               ^\n../../third_party/openweave-core/src/adaptations/device-layer/TraitManager.cpp:70:25: error: function \u0027(anonymous namespace)::TraitCatalogImpl\u003cnl::Weave::Profiles::DataManagement_Current::TraitDataSink\u003e::GetResourceId\u0027 has internal linkage but is not defined [-Werror,-Wundefined-internal]\n    virtual WEAVE_ERROR GetResourceId(TraitDataHandle aHandle, ResourceIdentifier \u0026aResourceId) const;\n                        ^\n../../third_party/openweave-core/src/adaptations/device-layer/TraitManager.cpp:847:16: note: used here\ntemplate class TraitCatalogImpl\u003cTraitDataSink\u003e;\n               ^\n../../third_party/openweave-core/src/adaptations/device-layer/TraitManager.cpp:69:25: error: function \u0027(anonymous namespace)::TraitCatalogImpl\u003cnl::Weave::Profiles::DataManagement_Current::TraitDataSource\u003e::GetInstanceId\u0027 has internal linkage but is not defined [-Werror,-Wundefined-internal]\n    virtual WEAVE_ERROR GetInstanceId(TraitDataHandle aHandle, uint64_t \u0026aInstanceId) const;\n                        ^\n../../third_party/openweave-core/src/adaptations/device-layer/TraitManager.cpp:848:16: note: used here\ntemplate class TraitCatalogImpl\u003cTraitDataSource\u003e;\n               ^\n../../third_party/openweave-core/src/adaptations/device-layer/TraitManager.cpp:70:25: error: function \u0027(anonymous namespace)::TraitCatalogImpl\u003cnl::Weave::Profiles::DataManagement_Current::TraitDataSource\u003e::GetResourceId\u0027 has internal linkage but is not defined [-Werror,-Wundefined-internal]\n    virtual WEAVE_ERROR GetResourceId(TraitDataHandle aHandle, ResourceIdentifier \u0026aResourceId) const;\n                        ^\n../../third_party/openweave-core/src/adaptations/device-layer/TraitManager.cpp:848:16: note: used here\ntemplate class TraitCatalogImpl\u003cTraitDataSource\u003e;\n\nSo lets fix this properly by implementing those APIs referring to other implementations for instance SingleResourceTraitCatalog* and then reenable the flag. So lets disable it for now.",
+      "parentUuid": "23006815_0ffa5900",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "5534af408aa58cbc55296cb8d473559a71110878",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8e9db0e_8d9417af",
         "filename": "src/adaptations/device-layer/LocaleSettingsTraitDataSink.cpp",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2020-10-16T23:21:10Z",
       "side": 1,
       "message": "nit: Please format these new files.",
+      "revId": "5534af408aa58cbc55296cb8d473559a71110878",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4801ec5e_7e4b38dc",
+        "filename": "src/adaptations/device-layer/LocaleSettingsTraitDataSink.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-10-19T21:08:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a8e9db0e_8d9417af",
       "revId": "5534af408aa58cbc55296cb8d473559a71110878",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -125,6 +167,30 @@
       "writtenOn": "2020-10-16T23:21:10Z",
       "side": 1,
       "message": "nit: Run formatter.",
+      "range": {
+        "startLine": 726,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 45
+      },
+      "revId": "5534af408aa58cbc55296cb8d473559a71110878",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66219356_bfecf671",
+        "filename": "src/include/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2020-10-19T21:08:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f9b7f71_05419d79",
       "range": {
         "startLine": 726,
         "startChar": 0,
