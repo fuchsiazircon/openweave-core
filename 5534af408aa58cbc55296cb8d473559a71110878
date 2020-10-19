@@ -78,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e09ec7ee_3e8550f2",
+        "filename": "src/adaptations/device-layer/TraitManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-10-19T17:22:29Z",
+      "side": 1,
+      "message": "Correct. Once we have applets implemented, the trait list should be deferred to it.",
+      "parentUuid": "d86e9cb1_ffb5efdb",
+      "revId": "5534af408aa58cbc55296cb8d473559a71110878",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f9b7f71_05419d79",
         "filename": "src/include/BUILD.gn",
         "patchSetId": 1
