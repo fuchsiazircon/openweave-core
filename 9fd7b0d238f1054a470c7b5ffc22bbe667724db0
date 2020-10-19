@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe7cc2c_03ef58db",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/WeaveDeviceConfig.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-10-19T23:10:54Z",
+      "side": 1,
+      "message": "nit: Intentional?",
+      "range": {
+        "startLine": 600,
+        "startChar": 49,
+        "endLine": 600,
+        "endChar": 50
+      },
+      "revId": "9fd7b0d238f1054a470c7b5ffc22bbe667724db0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
