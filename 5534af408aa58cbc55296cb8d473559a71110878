@@ -120,6 +120,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2353ff4a_501c4141",
+        "filename": "build/config/fuchsia/WeaveProjectConfig.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2020-10-20T18:02:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d008bad_f96fe8e5",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "5534af408aa58cbc55296cb8d473559a71110878",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8e9db0e_8d9417af",
