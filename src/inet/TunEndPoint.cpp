@@ -230,7 +230,7 @@ INET_ERROR TunEndPoint::Open (const char *intfName)
     err = TunDevOpen(intfName);
     SuccessOrExit(err);
 
-    WeaveLogError(Inet, "Opened tunnel device: %s\n", intfName);
+    WeaveLogProgress(Inet, "Opened tunnel device: %s\n", intfName);
 
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
