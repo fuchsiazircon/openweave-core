@@ -68,7 +68,7 @@ public:
  * @brief This is a singleton hosting all WDM Next subscriptions, both client and publisher sides.
  *
  */
-class SubscriptionEngine
+class NL_DLL_EXPORT SubscriptionEngine
 {
 public:
     /**

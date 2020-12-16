@@ -43,7 +43,7 @@ namespace Internal {
  * parameter.
  */
 template<class ImplClass>
-class GenericConfigurationManagerImpl
+class NL_DLL_EXPORT GenericConfigurationManagerImpl
 {
 public:
 

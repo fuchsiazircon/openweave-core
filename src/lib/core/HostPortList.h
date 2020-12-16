@@ -30,6 +30,7 @@
 #include <stdint.h>
 
 #include <Weave/Core/WeaveError.h>
+#include <Weave/Support/NLDLLUtil.h>
 
 namespace nl {
 namespace Weave {
@@ -43,7 +44,7 @@ namespace Weave {
  *    associated with the Weave Service Directory.
  *
  */
-class HostPortList
+class NL_DLL_EXPORT HostPortList
 {
  public:
     HostPortList(void);

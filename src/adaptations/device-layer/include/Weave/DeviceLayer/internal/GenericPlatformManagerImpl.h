@@ -39,7 +39,7 @@ namespace Internal {
  * parameter.
  */
 template<class ImplClass>
-class GenericPlatformManagerImpl
+class NL_DLL_EXPORT GenericPlatformManagerImpl
 {
 protected:
 

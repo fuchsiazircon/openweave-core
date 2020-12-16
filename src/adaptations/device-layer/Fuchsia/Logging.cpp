@@ -35,6 +35,7 @@ namespace nl {
 namespace Weave {
 namespace Logging {
 
+NL_DLL_EXPORT
 void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, const char * msg, va_list v)
 {
     if (IsCategoryEnabled(category))
@@ -74,6 +75,7 @@ void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, con
     }
 }
 
+NL_DLL_EXPORT
 void Log(uint8_t module, uint8_t category, const char * msg, ...)
 {
     va_list vargs;
@@ -82,6 +84,7 @@ void Log(uint8_t module, uint8_t category, const char * msg, ...)
     va_end(vargs);
 }
 
+NL_DLL_EXPORT
 void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, const char * msg, ...)
 {
     va_list vargs;

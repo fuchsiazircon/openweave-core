@@ -32,11 +32,13 @@ namespace PersistedStorage {
 
 using namespace ::nl::Weave::DeviceLayer;
 
+NL_DLL_EXPORT
 WEAVE_ERROR Read(Key key, uint32_t & value)
 {
     return ConfigurationMgr().ReadPersistedStorageValue(key, value);
 }
 
+NL_DLL_EXPORT
 WEAVE_ERROR Write(Key key, uint32_t value)
 {
     return ConfigurationMgr().WritePersistedStorageValue(key, value);
