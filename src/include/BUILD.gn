@@ -11,7 +11,9 @@ config("public") {
 
     # Suppress deprecated implicit copy constructor warnings
     "-Wno-deprecated-copy",
+    "-Wno-deprecated-anon-enum-enum-conversion",
   ]
+
 
   # Once the file generation in mainline is fixed, we can remove this exception.
   # Until then, certain generated files have lower-case instead of upper-case paths.
