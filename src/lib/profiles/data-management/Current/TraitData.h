@@ -851,7 +851,7 @@ private:
 
 class Command;
 
-class TraitDataSource : private TraitSchemaEngine::IGetDataDelegate
+class NL_DLL_EXPORT TraitDataSource : private TraitSchemaEngine::IGetDataDelegate
 {
 public:
     TraitDataSource(const TraitSchemaEngine * aEngine);

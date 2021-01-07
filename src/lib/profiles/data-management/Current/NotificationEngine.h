@@ -99,7 +99,7 @@ public:
  *           gracefully by generating sub-optimal notify messages that have more data in them while still being protocol correct.
  *
  */
-class NotificationEngine
+class NL_DLL_EXPORT NotificationEngine
 {
 public:
     /**

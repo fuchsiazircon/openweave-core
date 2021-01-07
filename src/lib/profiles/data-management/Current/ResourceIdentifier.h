@@ -64,7 +64,7 @@ namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNames
  * ID of the DEVICE, and constructors are provided for the most common
  * usecases.
  */
-class ResourceIdentifier
+class NL_DLL_EXPORT ResourceIdentifier
 {
 public:
     /**
