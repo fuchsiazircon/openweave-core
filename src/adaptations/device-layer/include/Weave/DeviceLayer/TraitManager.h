@@ -45,7 +45,7 @@ template<class> class GenericPlatformManagerImpl_Fuchsia;
 /**
  * Manages publication and subscription of Weave Data Management traits for a Weave device.
  */
-class TraitManager final
+class NL_DLL_EXPORT TraitManager final
 {
     typedef ::nl::Weave::Profiles::DataManagement_Current::SubscriptionClient SubscriptionClient;
     typedef ::nl::Weave::Profiles::DataManagement_Current::SubscriptionEngine SubscriptionEngine;
