@@ -39,7 +39,7 @@ namespace Internal {
  *    Implements a data source for the Weave DeviceIdentityTrait.
  *
  */
-class DeviceIdentityTraitDataSource final
+class NL_DLL_EXPORT DeviceIdentityTraitDataSource final
     : public ::nl::Weave::Profiles::DataManagement_Current::TraitDataSource
 {
 public:
