@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1e2f54_5ad400da",
+        "filename": "src/adaptations/device-layer/TraitManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2021-01-21T21:00:37Z",
+      "side": 0,
+      "message": "nit: Can you provide this in a separate CL with a commit explaining what\u0027s being done here?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 54
+      },
+      "revId": "5db9c886c039bd96e829a550c9ce71c8c0ecdf4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
