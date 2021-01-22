@@ -99,7 +99,6 @@ ApplicationKeysTraitDataSink AppKeysTraitDataSink;
 DeviceIdentityTraitDataSource DeviceIdTraitDataSource;
 #else
 LocaleSettingsTraitDataSink LocaleSettings;
-DeviceIdentityTraitDataSource DeviceIdTraitDataSource;
 #endif
 } // unnamed namespace
 
@@ -199,8 +198,6 @@ WEAVE_ERROR TraitManager::Init(void)
     {
         TraitDataHandle handle;
         err = SubscribedServiceTraits.Add(nl::Weave::FabricState.LocalNodeId, 0, kRootPropertyPathHandle, &LocaleSettings, handle);
-        SuccessOrExit(err);
-        err = PublishedTraits.Add(nl::Weave::FabricState.LocalNodeId, 0, kRootPropertyPathHandle, &DeviceIdTraitDataSource, handle);
         SuccessOrExit(err);
     }
 #endif
