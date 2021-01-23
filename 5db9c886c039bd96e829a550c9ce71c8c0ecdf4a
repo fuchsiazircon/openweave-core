@@ -22,6 +22,30 @@
       },
       "revId": "5db9c886c039bd96e829a550c9ce71c8c0ecdf4a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad053cb_29e9126b",
+        "filename": "src/adaptations/device-layer/TraitManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2021-01-23T04:35:04Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "2d1e2f54_5ad400da",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 54
+      },
+      "revId": "5db9c886c039bd96e829a550c9ce71c8c0ecdf4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
