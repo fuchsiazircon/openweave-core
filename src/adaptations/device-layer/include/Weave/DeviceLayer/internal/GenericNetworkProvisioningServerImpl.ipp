@@ -776,16 +776,23 @@ WEAVE_ERROR GenericNetworkProvisioningServerImpl<ImplClass>::HandleSetRendezvous
             ExitNow();
         }
 
-        // TODO(fx.dev/bug/58249): implement this
-        ExitNow(err = WEAVE_ERROR_UNSUPPORTED_WEAVE_FEATURE);
+        err = ThreadStackMgrImpl().SetThreadJoinable(true);
+        if (err != WEAVE_NO_ERROR)
+        {
+          SendStatusReport(kWeaveProfile_Common, kStatus_InternalError);
+        }
+        ExitNow();
     }
 
     // Otherwise the request is to stop the Thread rendezvous...
     else
     {
-        // TODO(fx.dev/bug/58249): In order to support tests that disable rendezvous mode,
-        // make the disable operation a no-op instead of failing. 
-        // When EnableThreadRendezvous is supported, add the implementation to disable it here.
+        err = ThreadStackMgrImpl().SetThreadJoinable(false);
+        if (err != WEAVE_NO_ERROR)
+        {
+          SendStatusReport(kWeaveProfile_Common, kStatus_InternalError);
+        }
+        ExitNow();
     }
 
 #endif // WEAVE_DEVICE_CONFIG_ENABLE_THREAD
