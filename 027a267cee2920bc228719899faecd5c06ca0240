@@ -16,6 +16,24 @@
       "message": "We should keep WEAVE_ERROR_UNSUPPORTED_WEAVE_FEATURE in the #else condition.",
       "revId": "027a267cee2920bc228719899faecd5c06ca0240",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef652c74_8051cfbd",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericNetworkProvisioningServerImpl.ipp",
+        "patchSetId": 3
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 47257
+      },
+      "writtenOn": "2021-02-05T06:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3457111_754a883f",
+      "revId": "027a267cee2920bc228719899faecd5c06ca0240",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
