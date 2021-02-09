@@ -225,6 +225,9 @@ WEAVE_ERROR WeaveTunnelRoute::DecodeFabricTunnelRoutes(uint64_t *fabricId,
     {
         tunRoutes->numOfPrefixes = Read8(p);
 
+        if (tunRoutes->numOfPrefixes >= MAX_NUM_ROUTES) {
+            return WEAVE_ERROR_INVALID_ARGUMENT;
+        }
         // Now verify if the message data length is exactly the size of the routes to be read.
 
         expectedRouteFieldsLen = (NL_INET_IPV6_ADDR_LEN_IN_BYTES + NL_IPV6_PREFIX_LEN_FIELD_SIZE_IN_BYTES +
