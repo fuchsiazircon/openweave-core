@@ -37,7 +37,7 @@ namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNames
  *   LoggingConfiguration encapsulates the configurable component
  *   of the Weave Event Logging subsystem.
  */
-class LoggingConfiguration
+class NL_DLL_EXPORT LoggingConfiguration
 {
 public:
     LoggingConfiguration(void);
