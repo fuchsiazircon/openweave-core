@@ -85,6 +85,22 @@ NetworkTelemetryManager::NetworkTelemetryManager(void)
 {
 }
 
+NetworkTelemetryManager::~NetworkTelemetryManager()
+{
+#if WEAVE_DEVICE_CONFIG_ENABLE_WIFI_TELEMETRY
+    mWiFiTelemetry.Disable();
+#endif
+
+#if WEAVE_DEVICE_CONFIG_ENABLE_THREAD_TELEMETRY
+    mThreadTelemetry.Disable();
+    mThreadTopology.Disable();
+#endif
+
+#if WEAVE_DEVICE_CONFIG_ENABLE_TUNNEL_TELEMETRY
+    mTunnelTelemetry.Disable();
+#endif
+}
+
 WEAVE_ERROR NetworkTelemetryManager::Init(void)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
