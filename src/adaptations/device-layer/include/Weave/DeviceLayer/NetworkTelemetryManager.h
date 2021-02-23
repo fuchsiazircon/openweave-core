@@ -119,10 +119,11 @@ protected:
 #endif // WEAVE_DEVICE_CONFIG_ENABLE_TUNNEL_TELEMETRY
 
 
-class NetworkTelemetryManager
+class NL_DLL_EXPORT NetworkTelemetryManager
 {
 public:
     NetworkTelemetryManager(void);
+    ~NetworkTelemetryManager();
 
     WEAVE_ERROR Init(void);
 
