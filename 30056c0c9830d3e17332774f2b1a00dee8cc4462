@@ -34,6 +34,24 @@
       "parentUuid": "336210b6_f4df4940",
       "revId": "30056c0c9830d3e17332774f2b1a00dee8cc4462",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c46551_4a026534",
+        "filename": "src/adaptations/device-layer/NetworkTelemetryManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 47257
+      },
+      "writtenOn": "2021-02-24T01:12:13Z",
+      "side": 1,
+      "message": "Ah, that makes sense! I didn\u0027t realize that the timers weren\u0027t cleaned up on destruction.",
+      "parentUuid": "75a715e6_1cbf73e1",
+      "revId": "30056c0c9830d3e17332774f2b1a00dee8cc4462",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
