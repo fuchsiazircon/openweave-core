@@ -16,6 +16,24 @@
       "message": "This is interesting, why is this required? Wouldn\u0027t these three members be deconstructed anyways after?",
       "revId": "30056c0c9830d3e17332774f2b1a00dee8cc4462",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a715e6_1cbf73e1",
+        "filename": "src/adaptations/device-layer/NetworkTelemetryManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2021-02-24T01:07:43Z",
+      "side": 1,
+      "message": "Even if they get destructed, im afraid, no one will invoke Disable() which will cancel the polling timer. IMHO, its possible to have a scenario, that a timer was scheduled and expires and the object is probably invalid at that point(may be we re in the middle of shutdown/restart? and we crash?. I think this cleanup is good to do, as its safe and the timers are no longer valid since the object isnt.",
+      "parentUuid": "336210b6_f4df4940",
+      "revId": "30056c0c9830d3e17332774f2b1a00dee8cc4462",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
