@@ -19,3 +19,9 @@ source_set("openweave-core") {
   public_configs = [ "//third_party/openweave-core/src/include:public" ]
   public_deps = [ "//third_party/openweave-core/src/include:common" ]
 }
+
+# Provides OpenWeave plus the minimal dependencies to build.
+source_set("openweave-core-minimal") {
+  public_deps = [ ":openweave-core" ]
+  sources = [ "src/adaptations/device-layer/PersistedStorage-Stub.cpp" ]
+}
