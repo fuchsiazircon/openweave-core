@@ -22,6 +22,30 @@
       },
       "revId": "2765f7f9b974d6c71235c4138e65cfc81bf84b9a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "652934ca_4a499c8c",
+        "filename": "src/adaptations/device-layer/PersistedStorage-Stub.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 47257
+      },
+      "writtenOn": "2021-03-09T00:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31619b63_e9beab7f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "2765f7f9b974d6c71235c4138e65cfc81bf84b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
