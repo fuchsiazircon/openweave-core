@@ -1204,6 +1204,8 @@ WEAVE_ERROR WeaveTunnelControl::SendTunnelMessage(TunnelCtrlMsgType msgType,
 
     VerifyOrExit(msgBuf != NULL, err = WEAVE_ERROR_NO_MEMORY);
 
+    VerifyOrExit(conMgr != NULL && conMgr->mServiceCon != NULL, err = WEAVE_ERROR_INVALID_ARGUMENT);
+
     // Create an ExchangeContext
 
     err = CreateContext(conMgr->mServiceCon, onMsgRcvd);
