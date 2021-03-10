@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad5ec97_196dcdce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2021-03-10T21:09:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49b6574a_474fdaf1",
+      "revId": "b96cbf5006a7710f3bc0920af89ec0e9f0587255",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "425fa4b4_1eb222fd",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-03-10T05:39:00Z",
       "side": 1,
       "message": "Manual tests?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "b96cbf5006a7710f3bc0920af89ec0e9f0587255",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b3ac7c_8dfc413e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2021-03-10T21:09:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "425fa4b4_1eb222fd",
       "range": {
         "startLine": 13,
         "startChar": 0,
