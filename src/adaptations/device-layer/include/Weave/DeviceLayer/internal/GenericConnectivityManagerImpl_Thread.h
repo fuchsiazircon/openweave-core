@@ -48,7 +48,7 @@ namespace Internal {
  *
  */
 template<class ImplClass>
-class GenericConnectivityManagerImpl_Thread
+class NL_DLL_EXPORT GenericConnectivityManagerImpl_Thread
 {
 protected:
 
