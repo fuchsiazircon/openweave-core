@@ -23,5 +23,9 @@ source_set("openweave-core") {
 # Provides OpenWeave plus the minimal dependencies to build.
 source_set("openweave-core-minimal") {
   public_deps = [ ":openweave-core" ]
-  sources = [ "src/adaptations/device-layer/PersistedStorage-Stub.cpp" ]
+  sources = [
+    "src/adaptations/device-layer/Fuchsia/minimal/CriticalSection-Stub.cpp",
+    "src/adaptations/device-layer/Fuchsia/minimal/Logging.cpp",
+    "src/adaptations/device-layer/Fuchsia/minimal/PersistedStorage-Stub.cpp",
+  ]
 }
