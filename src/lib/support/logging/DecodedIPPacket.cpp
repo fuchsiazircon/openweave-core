@@ -73,6 +73,8 @@ INET_ERROR DecodedIPPacket::PacketHeaderDecode(const uint8_t *p, uint16_t pktLen
     VerifyOrExit(ipProtoVersion == NL_IP_VERSION_6, err = INET_ERROR_WRONG_ADDRESS_TYPE);
 
     ip6PayloadLen = BigEndian::Read16(p);
+    VerifyOrExit(ip6PayloadLen <= pktLen - NL_IP6_HDR_LEN, err = INET_ERROR_INVALID_IPV6_PKT);
+
     ipPktSize = NL_IP6_HDR_LEN + ip6PayloadLen;
     VerifyOrExit(ipPktSize == pktLen, err = INET_ERROR_INVALID_IPV6_PKT);
 
