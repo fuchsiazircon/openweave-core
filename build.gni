@@ -1,0 +1,111 @@
+# Copyright 2021 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//third_party/openweave-core/openweave-core.gni")
+
+# OpenWeave installs headers into namespaces that don't map directly to their
+# location in the source tree. For instance, BLE headers live in src/ble, but
+# are placed in include/BleLayer at compile-time. In order to enable this, we
+# provide a template here to perform this conversion and return a config that
+# points to the remapped headers.
+#
+# To use this template, in addition to depending on this target, parent targets
+# should include "openweave_headers.configs" to get the generated include dirs.
+#
+# Parameters
+#
+#   files
+#     List of scopes describing the headers and their intended destination namespace.
+#     See the "File scopes" section for how to describe files.
+#
+#
+# File scopes
+#
+# Each scope describes a set of files to be mapped to a new namespace. The supported
+# attributes are:
+#
+#  stem (required)
+#    Relative path to the source files, from //third_party/openweave-core.
+#
+#  dest (required)
+#    Namespace in include directory to map the files into.
+#
+#  headers (required)
+#    List of files relative to the stem to move.
+
+template("openweave_headers") {
+  _public_deps = []
+  foreach(file_scope, invoker.files) {
+    _stem = string_replace("${file_scope.stem}_${file_scope.dest}", "/", "_")
+    if (file_scope.headers != []) {
+      copy("${_stem}_headers") {
+          sources = []
+          foreach(header, file_scope.headers) {
+            sources += [ "//third_party/openweave-core/${file_scope.stem}/${header}" ]
+          }
+          outputs = [ "$target_gen_dir/${file_scope.dest}/{{source_file_part}}" ]
+      }
+    _public_deps += [ ":${_stem}_headers" ]
+    }
+  }
+
+  config("${target_name}.configs") {
+    include_dirs = [ "$target_gen_dir" ]
+  }
+
+  group(target_name) {
+    forward_variables_from(invoker, "*")
+    public_deps = _public_deps
+  }
+}
+
+template("openweave_core_library") {
+  _library_name = target_name
+
+  build_config = "//third_party/openweave-core/build/config/fuchsia/BuildConfig.h"
+  if (defined(invoker.build_config)) {
+    build_config = invoker.build_config
+  }
+
+  copy("${_library_name}.build-defines") {
+    sources = [ build_config ]
+    outputs = [ "$target_gen_dir/${_library_name}/BuildConfig.h" ]
+  }
+
+  config("${_library_name}.defines-configs") {
+    include_dirs = [ "$target_gen_dir/${_library_name}" ]
+    if (defined(invoker.build_config)) {
+      include_dirs += [ "//third_party/openweave-core/build/config/fuchsia" ]
+    }
+  }
+
+  source_set(_library_name) {
+    forward_variables_from(invoker, "*", [ "sources", "public_deps", "public_configs" ])
+    sources = []
+    foreach(file_scope, openweave_core_sources) {
+      foreach(source, file_scope.sources) {
+        sources += [ "//third_party/openweave-core/${file_scope.stem}/${source}" ]
+      }
+    }
+    public_deps = [
+      ":${_library_name}.build-defines",
+      "//third_party/openweave-core:openweave-core-headers",
+      "//third_party/openweave-core:openweave-core-deps",
+    ]
+    public_configs = [
+      ":${_library_name}.defines-configs",
+      "//third_party/openweave-core:openweave-core-headers.configs",
+      "//third_party/openweave-core:openweave-config",
+    ]
+    if (defined(invoker.sources)) {
+      sources += invoker.sources
+    }
+    if (defined(invoker.public_deps)) {
+      public_deps += invoker.public_deps
+    }
+    if (defined(invoker.public_configs)) {
+      public_configs += invoker.public_configs
+    }
+  }
+}

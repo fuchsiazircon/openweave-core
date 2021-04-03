@@ -1,28 +1,47 @@
 # Copyright 2019 The Fuchsia Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-import("//third_party/openweave-core/config.gni")
+import("//third_party/openweave-core/build.gni")
 
-source_set("openweave-core") {
-  deps = [
-    "src/ble:BleLayer",
-    "src/inet:InetLayer",
-    "src/system:SystemLayer",
-    "src/lib/core:WeaveCore",
-    "src/lib/support:WeaveSupport",
-    "src/lib/profiles:WeaveProfiles",
+group("openweave-core-deps") {
+  public_deps = [
+    ":openweave-core-headers",
+    "//sdk/fidl/fuchsia.net.stack",
+    "//sdk/fidl/fuchsia.net.tun",
+    "//sdk/fidl/fuchsia.netstack",
+    "//sdk/lib/sys/cpp",
+    "//third_party/boringssl",
+    "//third_party/micro-ecc",
+    "//third_party/nlassert",
+    "//third_party/nlio",
+    "//third_party/openssl-ecjpake",
+    "//zircon/public/lib/zx",
   ]
-  if (weave_build_warm) {
-    deps += [ "src/warm:Warm" ]
-  }
-  configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
-  public_configs = [ "//third_party/openweave-core/src/include:public" ]
-  public_deps = [ "//third_party/openweave-core/src/include:common" ]
 }
 
-# Provides OpenWeave plus the minimal dependencies to build.
-source_set("openweave-core-minimal") {
-  public_deps = [ ":openweave-core" ]
+openweave_headers("openweave-core-headers") {
+  files = openweave_core_sources
+}
+
+openweave_headers("device-layer-headers") {
+  files = device_layer_sources
+}
+
+config("openweave-config") {
+  cflags = [ "-includeBuildConfig.h" ]
+  # Once the file generation in mainline is fixed, we can remove this exception.
+  # Until then, certain generated files have lower-case instead of upper-case paths.
+  if (host_os == "mac") {
+    cflags += [ "-Wno-nonportable-include-path" ]
+  }
+  cflags += [
+    "-Wno-unused-const-variable",
+    "-Wno-unused-function",
+  ]
+}
+
+openweave_core_library("openweave-core") {}
+openweave_core_library("openweave-core-minimal") {
   sources = [
     "src/adaptations/device-layer/Fuchsia/minimal/CriticalSection-Stub.cpp",
     "src/adaptations/device-layer/Fuchsia/minimal/Logging.cpp",

@@ -1,0 +1,962 @@
+# Copyright 2021 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+openweave_core_sources = [
+  {
+    stem = "src/ble"
+    dest = "BleLayer"
+    sources = [
+      "BLEEndPoint.cpp",
+      "BleError.cpp",
+      "BleLayer.cpp",
+      "BleUUID.cpp",
+      "WoBle.cpp",
+    ]
+    headers = [
+      "BLEEndPoint.h",
+      "Ble.h",
+      "BleApplicationDelegate.h",
+      "BleConfig.h",
+      "BleError.h",
+      "BleLayer.h",
+      "BlePlatformDelegate.h",
+      "BleUUID.h",
+      "WeaveBleServiceData.h",
+      "WoBle.h",
+    ]
+  },
+  {
+    stem = "src/inet"
+    dest = "InetLayer"
+    sources = [
+      "AsyncDNSResolverSockets.cpp",
+      "DNSResolver.cpp",
+      "EndPointBasis.cpp",
+      "IPAddress-StringFuncts.cpp",
+      "IPAddress.cpp",
+      "IPEndPointBasis.cpp",
+      "IPPrefix.cpp",
+      "InetError.cpp",
+      "InetFaultInjection.cpp",
+      "InetInterface.cpp",
+      "InetLayer.cpp",
+      "InetLayerBasis.cpp",
+      "InetTimer.cpp",
+      "InetUtils.cpp",
+      "RawEndPoint.cpp",
+      "TCPEndPoint.cpp",
+      "TunEndPoint.cpp",
+      "UDPEndPoint.cpp",
+    ]
+    headers = [
+      "AsyncDNSResolverSockets.h",
+      "DNSResolver.h",
+      "EndPointBasis.h",
+      "IANAConstants.h",
+      "IPAddress.h",
+      "IPEndPointBasis.h",
+      "IPPrefix.h",
+      "Inet.h",
+      "InetBuffer.h",
+      "InetConfig.h",
+      "InetError.h",
+      "InetFaultInjection.h",
+      "InetInterface.h",
+      "InetLayer.h",
+      "InetLayerBasis.h",
+      "InetLayerEvents.h",
+      "InetTimer.h",
+      "RawEndPoint.h",
+      "TCPEndPoint.h",
+      "TunEndPoint.h",
+      "UDPEndPoint.h",
+      "arpa-inet-compatibility.h",
+    ]
+  },
+  {
+    stem = "src/system"
+    dest = "SystemLayer"
+    sources = [
+      "SystemClock.cpp",
+      "SystemError.cpp",
+      "SystemFaultInjection.cpp",
+      "SystemLayer.cpp",
+      "SystemMutex.cpp",
+      "SystemObject.cpp",
+      "SystemPacketBuffer.cpp",
+      "SystemStats.cpp",
+      "SystemTimer.cpp",
+    ]
+    headers = [
+      "SystemAlignSize.h",
+      "SystemClock.h",
+      "SystemConfig.h",
+      "SystemError.h",
+      "SystemEvent.h",
+      "SystemFaultInjection.h",
+      "SystemLayer.h",
+      "SystemLayerPrivate.h",
+      "SystemMutex.h",
+      "SystemObject.h",
+      "SystemPacketBuffer.h",
+      "SystemStats.h",
+      "SystemTimer.h",
+    ]
+  },
+  {
+    stem = "src/warm"
+    dest = "Warm"
+    sources = [
+      "WarmCore.cpp",
+    ]
+    headers = [
+      "Warm.h",
+      "WarmConfig.h",
+    ]
+  },
+  {
+    stem = "src/lib/core"
+    dest = "Weave/Core"
+    sources = [
+      "ExchangeContext.cpp",
+      "HostPortList.cpp",
+      "WeaveBinding.cpp",
+      "WeaveCircularTLVBuffer.cpp",
+      "WeaveConnection.cpp",
+      "WeaveConnectionTunnel.cpp",
+      "WeaveError.cpp",
+      "WeaveExchangeMgr.cpp",
+      "WeaveFabricState.cpp",
+      "WeaveGlobals.cpp",
+      "WeaveKeyIds.cpp",
+      "WeaveMessageLayer.cpp",
+      "WeaveSecurityMgr-Malloc.cpp",
+      "WeaveSecurityMgr-SimpleAlloc.cpp",
+      "WeaveSecurityMgr.cpp",
+      "WeaveServerBase.cpp",
+      "WeaveStats.cpp",
+      "WeaveTLVDebug.cpp",
+      "WeaveTLVReader.cpp",
+      "WeaveTLVUpdater.cpp",
+      "WeaveTLVUtilities.cpp",
+      "WeaveTLVWriter.cpp",
+    ]
+    headers = [
+      "HostPortList.h",
+      "WeaveBDXConfig.h",
+      "WeaveBinding.h",
+      "WeaveCircularTLVBuffer.h",
+      "WeaveConfig.h",
+      "WeaveCore.h",
+      "WeaveDMConfig.h",
+      "WeaveEncoding.h",
+      "WeaveError.h",
+      "WeaveEventLoggingConfig.h",
+      "WeaveExchangeMgr.h",
+      "WeaveFabricState.h",
+      "WeaveGlobals.h",
+      "WeaveKeyIds.h",
+      "WeaveMessageLayer.h",
+      "WeaveSecurityMgr.h",
+      "WeaveServerBase.h",
+      "WeaveStats.h",
+      "WeaveTLV.h",
+      "WeaveTLVData.hpp",
+      "WeaveTLVDebug.hpp",
+      "WeaveTLVTags.h",
+      "WeaveTLVTypes.h",
+      "WeaveTLVUtilities.hpp",
+      "WeaveTimeConfig.h",
+      "WeaveTunnelConfig.h",
+      "WeaveVendorIdentifiers.hpp",
+      "WeaveWRMPConfig.h",
+    ]
+  },
+  {
+    stem = "src/lib/support"
+    dest = "Weave/Support"
+    sources = [
+      "ASN1Error.cpp",
+      "ASN1OID.cpp",
+      "ASN1Reader.cpp",
+      "ASN1Writer.cpp",
+      "Base64.cpp",
+      "ErrorStr.cpp",
+      "FibonacciUtils.cpp",
+      "MathUtils.cpp",
+      "NestCerts.cpp",
+      "NonProductionMarker.cpp",
+      "PersistedCounter.cpp",
+      "ProfileStringSupport.cpp",
+      "RandUtils.cpp",
+      "SerialNumberUtils.cpp",
+      "SerializationUtils.cpp",
+      "StatusReportStr.cpp",
+      "TimeUtils.cpp",
+      "WeaveCounter.cpp",
+      "WeaveFaultInjection.cpp",
+      "WeaveNames.cpp",
+      "nlargparser.cpp",
+    ]
+    headers = [
+      "ASN1.h",
+      "ASN1Config.h",
+      "ASN1Error.h",
+      "ASN1Macros.h",
+      "Base64.h",
+      "CodeUtils.h",
+      "ErrorStr.h",
+      "FibonacciUtils.h",
+      "FlagUtils.hpp",
+      "ManagedNamespace.hpp",
+      "MathUtils.h",
+      "NLDLLUtil.h",
+      "NestCerts.h",
+      "PersistedCounter.h",
+      "ProfileStringSupport.hpp",
+      "RandUtils.h",
+      "SerialNumberUtils.h",
+      "SerializationUtils.h",
+      "TimeUtils.h",
+      "TraitEventUtils.h",
+      "WeaveCounter.h",
+      "WeaveFaultInjection.h",
+      "WeaveNames.h",
+      "nlargparser.hpp",
+    ]
+  },
+  {
+    stem = "build/config/fuchsia"
+    dest = "Weave/Support"
+    sources = [
+    ]
+    headers = [
+      "ASN1OID.h",
+    ]
+  },
+  {
+    stem = "src/lib/support/crypto"
+    dest = "Weave/Support/crypto"
+    sources = [
+      "AESBlockCipher-AESNI.cpp",
+      "AESBlockCipher-OpenSSL.cpp",
+      "AESBlockCipher-mbedTLS.cpp",
+      "CTRMode.cpp",
+      "DRBG.cpp",
+      "EllipticCurve-OpenSSL.cpp",
+      "EllipticCurve-uECC.cpp",
+      "EllipticCurve.cpp",
+      "HKDF.cpp",
+      "HMAC.cpp",
+      "HashAlgos-MinCrypt.cpp",
+      "HashAlgos-OpenSSL.cpp",
+      "HashAlgos-mbedTLS.cpp",
+      "RSA.cpp",
+      "WeaveCrypto-OpenSSL.cpp",
+      "WeaveCrypto.cpp",
+      "WeaveRNG-NestDRBG.cpp",
+      "WeaveRNG-OpenSSL.cpp",
+    ]
+    headers = [
+      "AESBlockCipher.h",
+      "CTRMode.h",
+      "DRBG.h",
+      "EllipticCurve.h",
+      "HKDF.h",
+      "HMAC.h",
+      "HashAlgos.h",
+      "RSA.h",
+      "WeaveCrypto.h",
+      "WeaveRNG.h",
+    ]
+  },
+  {
+    stem = "src/lib/support/logging"
+    dest = "Weave/Support/logging"
+    sources = [
+      "DecodedIPPacket.cpp",
+      "WeaveLogging.cpp",
+    ]
+    headers = [
+      "DecodedIPPacket.h",
+      "WeaveLogging.h",
+    ]
+  },
+  {
+    stem = "src/lib/support/verhoeff"
+    dest = "Weave/Support/verhoeff"
+    sources = [
+      "Verhoeff.cpp",
+      "Verhoeff10.cpp",
+      "Verhoeff16.cpp",
+      "Verhoeff32.cpp",
+      "Verhoeff36.cpp",
+      "VerhoeffTest.cpp",
+    ]
+    headers = [
+      "Verhoeff.h",
+    ]
+  },
+  {
+    stem = "src/lib/support/pairing-code"
+    dest = "Weave/Support/pairing-code"
+    sources = [
+      "KryptonitePairingCodeUtils.cpp",
+      "NevisPairingCodeUtils.cpp",
+      "PairingCodeUtils.cpp",
+    ]
+    headers = [
+      "PairingCodeUtils.h",
+    ]
+  },
+  {
+    stem = "src/lib/support/platform"
+    dest = "Weave/Support/platform"
+    sources = [
+    ]
+    headers = [
+      "PersistedStorage.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles"
+    dest = "Weave/Profiles"
+    sources = [
+    ]
+    headers = [
+      "ProfileCommon.h",
+      "WeaveProfiles.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/bulk-data-transfer/Development"
+    dest = "Weave/Profiles/bulk-data-transfer/Development"
+    sources = [
+      "BDXMessages.cpp",
+      "BDXNode.cpp",
+      "BDXProtocol.cpp",
+      "BDXTransferState.cpp",
+    ]
+    headers = [
+      "BDXConstants.h",
+      "BDXDelegate.h",
+      "BDXManagedNamespace.hpp",
+      "BDXMessages.h",
+      "BDXNode.h",
+      "BDXProtocol.h",
+      "BDXTransferState.h",
+      "BulkDataTransfer.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/bulk-data-transfer"
+    dest = "Weave/Profiles/bulk-data-transfer"
+    sources = [
+      "BulkDataTransfer.cpp",
+    ]
+    headers = [
+      "BDXManagedNamespace.hpp",
+      "BulkDataTransfer.h",
+      "WeaveBdxDelegate.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/common"
+    dest = "Weave/Profiles/common"
+    sources = [
+      "RetainedPacketBuffer.cpp",
+      "WeaveMessage.cpp",
+    ]
+    headers = [
+      "CommonProfile.h",
+      "WeaveMessage.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/data-management"
+    dest = "Weave/Profiles/data-management"
+    sources = [
+    ]
+    headers = [
+      "Binding.h",
+      "ClientDataManager.h",
+      "ClientNotifier.h",
+      "Command.h",
+      "DMClient.h",
+      "DMConstants.h",
+      "DMPublisher.h",
+      "DataManagement.h",
+      "EventLogging.h",
+      "EventLoggingTags.h",
+      "EventLoggingTypes.h",
+      "EventProcessor.h",
+      "LogBDXUpload.h",
+      "LoggingConfiguration.h",
+      "LoggingManagement.h",
+      "MessageDef.h",
+      "NotificationEngine.h",
+      "ProfileDatabase.h",
+      "ProtocolEngine.h",
+      "PublisherDataManager.h",
+      "SubscriptionClient.h",
+      "SubscriptionEngine.h",
+      "SubscriptionHandler.h",
+      "TopicIdentifier.h",
+      "TraitCatalog.h",
+      "TraitData.h",
+      "TraitPathStore.h",
+      "UpdateClient.h",
+      "UpdateEncoder.h",
+      "ViewClient.h",
+      "WdmManagedNamespace.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/data-management/Legacy"
+    dest = "Weave/Profiles/data-management/Legacy"
+    sources = [
+      "Binding.cpp",
+      "ClientNotifier.cpp",
+      "DMClient.cpp",
+      "DMPublisher.cpp",
+      "ProfileDatabase.cpp",
+      "ProtocolEngine.cpp",
+    ]
+    headers = [
+      "Binding.h",
+      "ClientDataManager.h",
+      "ClientNotifier.h",
+      "DMClient.h",
+      "DMConstants.h",
+      "DMPublisher.h",
+      "DataManagement.h",
+      "ProfileDatabase.h",
+      "ProtocolEngine.h",
+      "PublisherDataManager.h",
+      "TopicIdentifier.h",
+      "WdmManagedNamespace.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/data-management/Current"
+    dest = "Weave/Profiles/data-management/Current"
+    sources = [
+      "Command.cpp",
+      "EventLogging.cpp",
+      "EventLoggingTypes.cpp",
+      "EventProcessor.cpp",
+      "GenericTraitCatalogImpl.cpp",
+      "LogBDXUpload.cpp",
+      "LoggingConfiguration.cpp",
+      "LoggingManagement.cpp",
+      "MessageDef.cpp",
+      "NotificationEngine.cpp",
+      "ResourceIdentifier.cpp",
+      "SingleResourceTraitCatalog.cpp",
+      "SubscriptionClient.cpp",
+      "SubscriptionEngine.cpp",
+      "SubscriptionHandler.cpp",
+      "TraitData.cpp",
+      "TraitPathStore.cpp",
+      "UpdateClient.cpp",
+      "UpdateEncoder.cpp",
+      "ViewClient.cpp",
+    ]
+    headers = [
+      "Command.h",
+      "DataManagement.h",
+      "EventLogging.h",
+      "EventLoggingTags.h",
+      "EventLoggingTypes.h",
+      "EventProcessor.h",
+      "GenericTraitCatalogImpl.h",
+      "GenericTraitCatalogImpl.ipp",
+      "LogBDXUpload.h",
+      "LoggingConfiguration.h",
+      "LoggingManagement.h",
+      "MessageDef.h",
+      "NotificationEngine.h",
+      "ResourceIdentifier.h",
+      "SingleResourceTraitCatalog.h",
+      "SingleResourceTraitCatalog.ipp",
+      "SubscriptionClient.h",
+      "SubscriptionEngine.h",
+      "SubscriptionHandler.h",
+      "TraitCatalog.h",
+      "TraitData.h",
+      "TraitPathStore.h",
+      "UpdateClient.h",
+      "UpdateEncoder.h",
+      "ViewClient.h",
+      "WdmManagedNamespace.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/device-control"
+    dest = "Weave/Profiles/device-control"
+    sources = [
+      "DeviceControl.cpp",
+    ]
+    headers = [
+      "DeviceControl.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/device-description"
+    dest = "Weave/Profiles/device-description"
+    sources = [
+      "DeviceDescription.cpp",
+      "DeviceDescriptionClient.cpp",
+      "DeviceDescriptionServer.cpp",
+    ]
+    headers = [
+      "DeviceDescription.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/echo"
+    dest = "Weave/Profiles/echo"
+    sources = [
+    ]
+    headers = [
+      "WeaveEcho.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/echo/Current"
+    dest = "Weave/Profiles/echo/Current"
+    sources = [
+      "WeaveEchoClient.cpp",
+      "WeaveEchoServer.cpp",
+    ]
+    headers = [
+      "WeaveEcho.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/echo/Next"
+    dest = "Weave/Profiles/echo/Next"
+    sources = [
+      "WeaveEchoClient.cpp",
+      "WeaveEchoServer.cpp",
+    ]
+    headers = [
+      "WeaveEcho.h",
+      "WeaveEchoClient.h",
+      "WeaveEchoServer.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/fabric-provisioning"
+    dest = "Weave/Profiles/fabric-provisioning"
+    sources = [
+      "FabricProvisioning.cpp",
+    ]
+    headers = [
+      "FabricProvisioning.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/heartbeat"
+    dest = "Weave/Profiles/heartbeat"
+    sources = [
+      "WeaveHeartbeatReceiver.cpp",
+      "WeaveHeartbeatSender.cpp",
+    ]
+    headers = [
+      "WeaveHeartbeat.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/locale"
+    dest = "Weave/Profiles/locale"
+    sources = [
+    ]
+    headers = [
+      "LocaleProfile.hpp",
+      "LocaleStatus.hpp",
+      "LocaleTags.hpp",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/network-provisioning"
+    dest = "Weave/Profiles/network-provisioning"
+    sources = [
+      "NetworkInfo.cpp",
+      "NetworkProvisioning.cpp",
+    ]
+    headers = [
+      "NetworkInfo.h",
+      "NetworkProvisioning.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/security"
+    dest = "Weave/Profiles/security"
+    sources = [
+      "ApplicationKeysTrait.cpp",
+      "ApplicationKeysTraitDataSink.cpp",
+      "WeaveAccessToken.cpp",
+      "WeaveApplicationKeys.cpp",
+      "WeaveCASEEngine.cpp",
+      "WeaveCASEMessages.cpp",
+      "WeaveCert.cpp",
+      "WeaveCertProvisioning.cpp",
+      "WeaveDummyGroupKeyStore.cpp",
+      "WeaveKeyExport.cpp",
+      "WeaveKeyExportClient.cpp",
+      "WeaveKeyExportTest.cpp",
+      "WeavePASEEngine.cpp",
+      "WeavePasscodes.cpp",
+      "WeavePrivateKey.cpp",
+      "WeaveProvBundle.cpp",
+      "WeaveProvHash.cpp",
+      "WeaveSecurity.cpp",
+      "WeaveSecurityDebug.cpp",
+      "WeaveSig.cpp",
+      "WeaveTAKEEngine.cpp",
+      "WeaveToX509.cpp",
+      "X509ToWeave.cpp",
+    ]
+    headers = [
+      "ApplicationKeysStructSchema.h",
+      "ApplicationKeysTrait.h",
+      "ApplicationKeysTraitDataSink.h",
+      "WeaveAccessToken.h",
+      "WeaveAppGroupGlobalIds.h",
+      "WeaveApplicationKeys.h",
+      "WeaveCASE.h",
+      "WeaveCert.h",
+      "WeaveCertProvisioning.h",
+      "WeaveDummyGroupKeyStore.h",
+      "WeaveKeyExport.h",
+      "WeaveKeyExportClient.h",
+      "WeavePASE.h",
+      "WeavePasscodes.h",
+      "WeavePrivateKey.h",
+      "WeaveProvBundle.h",
+      "WeaveProvHash.h",
+      "WeaveSecurity.h",
+      "WeaveSecurityDebug.h",
+      "WeaveSig.h",
+      "WeaveTAKE.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/service-directory"
+    dest = "Weave/Profiles/service-directory"
+    sources = [
+      "ServiceDirectory.cpp",
+    ]
+    headers = [
+      "ServiceDirectory.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/service-provisioning"
+    dest = "Weave/Profiles/service-provisioning"
+    sources = [
+      "ServiceProvisioning.cpp",
+      "ServiceProvisioningServer.cpp",
+    ]
+    headers = [
+      "ServiceProvisioning.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/software-update"
+    dest = "Weave/Profiles/software-update"
+    sources = [
+      "SoftwareUpdateProfile.cpp",
+      "WeaveImageAnnounceServer.cpp",
+    ]
+    headers = [
+      "SoftwareUpdateProfile.h",
+      "WeaveImageAnnounceServer.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/time"
+    dest = "Weave/Profiles/time"
+    sources = [
+      "WeaveTime.cpp",
+      "WeaveTimeClient.cpp",
+      "WeaveTimeCoordinator.cpp",
+      "WeaveTimeServer.cpp",
+      "WeaveTimeZone.cpp",
+    ]
+    headers = [
+      "WeaveTime.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/token-pairing"
+    dest = "Weave/Profiles/token-pairing"
+    sources = [
+      "TokenPairing.cpp",
+    ]
+    headers = [
+      "TokenPairing.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/status-report"
+    dest = "Weave/Profiles/status-report"
+    sources = [
+      "StatusReportProfile.cpp",
+    ]
+    headers = [
+      "StatusReportProfile.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/weave-tunneling"
+    dest = "Weave/Profiles/weave-tunneling"
+    sources = [
+      "WeaveTunnelAgent.cpp",
+      "WeaveTunnelCommon.cpp",
+      "WeaveTunnelConnectionMgr.cpp",
+      "WeaveTunnelControl.cpp",
+    ]
+    headers = [
+      "WeaveTunnelAgent.h",
+      "WeaveTunnelCommon.h",
+      "WeaveTunnelConnectionMgr.h",
+      "WeaveTunnelControl.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/vendor/nestlabs/device-description"
+    dest = "Weave/Profiles/vendor/nestlabs/device-description"
+    sources = [
+    ]
+    headers = [
+      "NestProductIdentifiers.hpp",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/vendor/nestlabs/thermostat"
+    dest = "Weave/Profiles/vendor/nestlabs/thermostat"
+    sources = [
+      "IfjStatusStr.cpp",
+    ]
+    headers = [
+      "NestThermostatWeaveConstants.h",
+    ]
+  },
+  {
+    stem = "src/lib/profiles/vendor/nestlabs/dropcam-legacy-pairing"
+    dest = "Weave/Profiles/vendor/nestlabs/dropcam-legacy-pairing"
+    sources = [
+      "DropcamLegacyPairing.cpp",
+    ]
+    headers = [
+      "DropcamLegacyPairing.h",
+    ]
+  },
+]
+
+device_layer_sources = [
+  {
+    stem = "src/adaptations/device-layer"
+    dest = "Weave/DeviceLayer"
+    sources = [
+      "DeviceControlServer.cpp",
+      "DeviceDescriptionServer.cpp",
+      "DeviceIdentityTraitDataSource.cpp",
+      "DeviceNetworkInfo.cpp",
+      "EchoServer.cpp",
+      "EventLogging.cpp",
+      "FabricProvisioningServer.cpp",
+      "GeneralUtils.cpp",
+      "Globals.cpp",
+      "LocaleSettingsTraitDataSink.cpp",
+      "NetworkTelemetryManager.cpp",
+      "PersistedStorage.cpp",
+      "ServiceDirectoryManager.cpp",
+      "ServiceProvisioningServer.cpp",
+      "ServiceTunnelAgent.cpp",
+      "SystemEventSupport.cpp",
+      "SystemTimerSupport.cpp",
+      "TestDeviceIds.cpp",
+      "TimeSyncManager.cpp",
+      "TraitManager.cpp",
+    ]
+    headers = [
+    ]
+  },
+  {
+    stem = "src/adaptations/device-layer/include/Weave/DeviceLayer"
+    dest = "Weave/DeviceLayer"
+    sources = [
+    ]
+    headers = [
+      "ConfigurationManager.h",
+      "ConnectivityManager.h",
+      "GeneralUtils.h",
+      "NetworkTelemetryManager.h",
+      "PlatformManager.h",
+      "SoftwareUpdateManager.h",
+      "ThreadStackManager.h",
+      "TimeSyncManager.h",
+      "TraitManager.h",
+      "WeaveDeviceConfig.h",
+      "WeaveDeviceError.h",
+      "WeaveDeviceEvent.h",
+      "WeaveDeviceLayer.h",
+    ]
+  },
+  {
+    stem = "src/adaptations/device-layer/include/Weave/DeviceLayer/internal"
+    dest = "Weave/DeviceLayer/internal"
+    sources = [
+    ]
+    headers = [
+      "BLEManager.h",
+      "DeviceControlServer.h",
+      "DeviceDescriptionServer.h",
+      "DeviceIdentityTraitDataSource.h",
+      "DeviceNetworkInfo.h",
+      "EchoServer.h",
+      "EventLogging.h",
+      "FabricProvisioningServer.h",
+      "FactoryProvisioning.h",
+      "FactoryProvisioning.ipp",
+      "GenericConfigurationManagerImpl.h",
+      "GenericConfigurationManagerImpl.ipp",
+      "GenericConnectivityManagerImpl.h",
+      "GenericConnectivityManagerImpl_BLE.h",
+      "GenericConnectivityManagerImpl_BLE.ipp",
+      "GenericConnectivityManagerImpl_NoBLE.h",
+      "GenericConnectivityManagerImpl_NoThread.h",
+      "GenericConnectivityManagerImpl_NoTunnel.h",
+      "GenericConnectivityManagerImpl_NoWiFi.h",
+      "GenericConnectivityManagerImpl_Thread.h",
+      "GenericConnectivityManagerImpl_Thread.ipp",
+      "GenericNetworkProvisioningServerImpl.h",
+      "GenericNetworkProvisioningServerImpl.ipp",
+      "GenericPlatformManagerImpl.h",
+      "GenericPlatformManagerImpl.ipp",
+      "GenericSoftwareUpdateManagerImpl.h",
+      "GenericSoftwareUpdateManagerImpl.ipp",
+      "GenericSoftwareUpdateManagerImpl_BDX.h",
+      "GenericSoftwareUpdateManagerImpl_BDX.ipp",
+      "LocaleSettingsTraitDataSink.h",
+      "NetworkProvisioningServer.h",
+      "ServiceDirectoryManager.h",
+      "ServiceProvisioningServer.h",
+      "ServiceTunnelAgent.h",
+      "WeaveDeviceLayerInternal.h",
+    ]
+  },
+  {
+    stem = "src/adaptations/device-layer/Fuchsia"
+    dest = "Weave/DeviceLayer/Fuchsia"
+    sources = [
+      "Logging.cpp",
+    ]
+    headers = [
+    ]
+  },
+  {
+    stem = "src/adaptations/device-layer/trait-support/nest/trait/firmware"
+    dest = "nest/trait/firmware"
+    sources = [
+      "SoftwareUpdateTrait.cpp",
+    ]
+    headers = [
+      "SoftwareUpdateTrait.h",
+    ]
+  },
+  {
+    stem = "src/adaptations/device-layer/trait-support/nest/trait/network"
+    dest = "nest/trait/network"
+    sources = [
+      "TelemetryNetworkTrait.cpp",
+      "TelemetryNetworkWifiTrait.cpp",
+      "TelemetryNetworkWpanTrait.cpp",
+    ]
+    headers = [
+      "TelemetryNetworkTrait.h",
+      "TelemetryNetworkWifiTrait.h",
+      "TelemetryNetworkWpanTrait.h",
+    ]
+  },
+  {
+    stem = "src/adaptations/device-layer/trait-support/weave/common"
+    dest = "weave/common"
+    sources = [
+      "EventIdStructSchema.cpp",
+      "InterfaceNameStructSchema.cpp",
+      "ProfileSpecificStatusCodeStructSchema.cpp",
+      "TimeOfDayStructSchema.cpp",
+      "TimerStructSchema.cpp",
+      "TraitTypeInstanceStructSchema.cpp",
+    ]
+    headers = [
+      "DayOfWeekEnum.h",
+      "EventIdStructSchema.h",
+      "InterfaceNameStructSchema.h",
+      "ProfileSpecificStatusCodeStructSchema.h",
+      "ResourceTypeEnum.h",
+      "TimeOfDayStructSchema.h",
+      "TimerStructSchema.h",
+      "TraitTypeInstanceStructSchema.h",
+    ]
+  },
+  {
+    stem = "src/adaptations/device-layer/trait-support/weave/trait/description"
+    dest = "weave/trait/description"
+    sources = [
+      "DeviceIdentityTrait.cpp",
+      "LabelSettingsTrait.cpp",
+      "SoftwareComponentTrait.cpp",
+    ]
+    headers = [
+      "DeviceIdentityTrait-c.h",
+      "DeviceIdentityTrait.h",
+      "LabelSettingsTrait-c.h",
+      "LabelSettingsTrait.h",
+      "SoftwareComponentTrait-c.h",
+      "SoftwareComponentTrait.h",
+    ]
+  },
+  {
+    stem = "src/adaptations/device-layer/trait-support/weave/trait/locale"
+    dest = "weave/trait/description"
+    sources = [
+      "LocaleAvailabilitySettingsTrait.cpp",
+      "LocaleCapabilitiesTrait.cpp",
+      "LocaleSettingsTrait.cpp",
+      "LocaleStateTrait.cpp",
+      "LocaleTrait.cpp",
+    ]
+    headers = [
+      "LocaleAvailabilitySettingsTrait-c.h",
+      "LocaleAvailabilitySettingsTrait.h",
+      "LocaleCapabilitiesTrait-c.h",
+      "LocaleCapabilitiesTrait.h",
+      "LocaleSettingsTrait-c.h",
+      "LocaleSettingsTrait.h",
+      "LocaleStateTrait-c.h",
+      "LocaleStateTrait.h",
+      "LocaleTrait-c.h",
+      "LocaleTrait.h",
+    ]
+  },
+  {
+    stem = "src/adaptations/device-layer/trait-support/weave/trait/telemetry/tunnel"
+    dest = "weave/trait/telemetry/tunnel"
+    sources = [
+      "TelemetryTunnelFailoverTrait.cpp",
+      "TelemetryTunnelTrait.cpp",
+    ]
+    headers = [
+      "TelemetryTunnelFailoverTrait-c.h",
+      "TelemetryTunnelFailoverTrait.h",
+      "TelemetryTunnelTrait-c.h",
+      "TelemetryTunnelTrait.h",
+    ]
+  },
+]

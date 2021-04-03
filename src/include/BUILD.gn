@@ -83,6 +83,12 @@ openweave_headers("ProjectConfig") {
   ]
 }
 
+openweave_headers("WeaveVersion") {
+  source_dirstem = "build/config/fuchsia"
+  dest_dirstem = "Weave"
+  sources = [ "WeaveVersion.h" ]
+}
+
 # BleLayer
 openweave_headers("BleLayer") {
   source_dirstem = "src/ble"
@@ -745,12 +751,6 @@ group("DeviceLayer_headers") {
     ":DeviceLayer_trait_support_network_headers",
     ":DeviceLayer_trait_support_telemetry_headers",
   ]
-}
-
-openweave_headers("WeaveVersion") {
-  source_dirstem = "build/config/fuchsia"
-  dest_dirstem = "Weave"
-  sources = [ "WeaveVersion.h" ]
 }
 
 # Set of public headers for libraries within OpenWeave.

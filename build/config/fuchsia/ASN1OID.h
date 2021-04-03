@@ -64,6 +64,7 @@ enum
     kOID_SigAlgo_ECDSAWithSHA1 = 0x0204,
     kOID_SigAlgo_ECDSAWithSHA256 = 0x0205,
     kOID_SigAlgo_HMACWithSHA256 = 0x0206,
+    kOID_SigAlgo_SHA256WithRSAEncryption = 0x0207,
 
     kOID_AttributeType_CommonName = 0x0301,
     kOID_AttributeType_Surname = 0x0302,
@@ -192,6 +193,7 @@ static const uint8_t sOID_SigAlgo_SHA1WithRSAEncryption[] = { 0x2A, 0x86, 0x48, 
 static const uint8_t sOID_SigAlgo_ECDSAWithSHA1[] = { 0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x04, 0x01 };
 static const uint8_t sOID_SigAlgo_ECDSAWithSHA256[] = { 0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x04, 0x03, 0x02 };
 static const uint8_t sOID_SigAlgo_HMACWithSHA256[] = { 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x02, 0x09 };
+static const uint8_t sOID_SigAlgo_SHA256WithRSAEncryption[] = { 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x0B };
 static const uint8_t sOID_AttributeType_CommonName[] = { 0x55, 0x04, 0x03 };
 static const uint8_t sOID_AttributeType_Surname[] = { 0x55, 0x04, 0x04 };
 static const uint8_t sOID_AttributeType_SerialNumber[] = { 0x55, 0x04, 0x05 };
@@ -294,6 +296,7 @@ const OIDTableEntry sOIDTable[] =
     { kOID_SigAlgo_ECDSAWithSHA1, sOID_SigAlgo_ECDSAWithSHA1, sizeof(sOID_SigAlgo_ECDSAWithSHA1) },
     { kOID_SigAlgo_ECDSAWithSHA256, sOID_SigAlgo_ECDSAWithSHA256, sizeof(sOID_SigAlgo_ECDSAWithSHA256) },
     { kOID_SigAlgo_HMACWithSHA256, sOID_SigAlgo_HMACWithSHA256, sizeof(sOID_SigAlgo_HMACWithSHA256) },
+    { kOID_SigAlgo_SHA256WithRSAEncryption, sOID_SigAlgo_SHA256WithRSAEncryption, sizeof(sOID_SigAlgo_SHA256WithRSAEncryption) },
     { kOID_AttributeType_CommonName, sOID_AttributeType_CommonName, sizeof(sOID_AttributeType_CommonName) },
     { kOID_AttributeType_Surname, sOID_AttributeType_Surname, sizeof(sOID_AttributeType_Surname) },
     { kOID_AttributeType_SerialNumber, sOID_AttributeType_SerialNumber, sizeof(sOID_AttributeType_SerialNumber) },
@@ -386,7 +389,7 @@ const OIDTableEntry sOIDTable[] =
     { kOID_NotSpecified, NULL, 0 }
 };
 
-const size_t sOIDTableSize = 99;
+const size_t sOIDTableSize = 100;
 
 #endif // ASN1_DEFINE_OID_TABLE
 
@@ -404,6 +407,7 @@ const OIDNameTableEntry sOIDNameTable[] =
     { kOID_SigAlgo_ECDSAWithSHA1, "ECDSAWithSHA1" },
     { kOID_SigAlgo_ECDSAWithSHA256, "ECDSAWithSHA256" },
     { kOID_SigAlgo_HMACWithSHA256, "HMACWithSHA256" },
+    { kOID_SigAlgo_SHA256WithRSAEncryption, "SHA256WithRSAEncryption" },
     { kOID_AttributeType_CommonName, "CommonName" },
     { kOID_AttributeType_Surname, "Surname" },
     { kOID_AttributeType_SerialNumber, "SerialNumber" },
