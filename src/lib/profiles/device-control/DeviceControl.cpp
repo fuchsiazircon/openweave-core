@@ -570,6 +570,7 @@ void DeviceControlServer::HandleRemotePassiveRendezvousConnectionClosed(Exchange
 
 WEAVE_ERROR DeviceControlServer::CompleteRemotePassiveRendezvous(WeaveConnection *con)
 {
+    WeaveLogError(DeviceControl, "CompleteRemotePassiveRendezvous");
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     PacketBuffer *msgBuf = NULL;
 
@@ -974,6 +975,7 @@ WEAVE_ERROR DeviceControlServer::HandleStopSystemTest()
 
 WEAVE_ERROR DeviceControlServer::HandleLookingToRendezvousMessage(const WeaveMessageInfo *msgInfo, ExchangeContext *ec)
 {
+    WeaveLogProgress(DeviceControl, "HandleLookingToRendezvousMessage");
     WEAVE_ERROR err = WEAVE_ERROR_INCORRECT_STATE;
     System::Layer* lSystemLayer = ExchangeMgr->MessageLayer->SystemLayer;
 
@@ -1029,6 +1031,7 @@ exit:
 
 void DeviceControlServer::HandleConnectionReceived(WeaveMessageLayer *msgLayer, WeaveConnection *con)
 {
+    WeaveLogProgress(DeviceControl, "HandleConnectionReceived");
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     DeviceControlServer *server = sRemotePassiveRendezvousServer;
 

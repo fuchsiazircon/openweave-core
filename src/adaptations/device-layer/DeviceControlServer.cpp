@@ -174,13 +174,17 @@ void DeviceControlServer::OnRemotePassiveRendezvousDone(void)
 
 WEAVE_ERROR DeviceControlServer::WillStartRemotePassiveRendezvous(void)
 {
-    // Not used.
-    return WEAVE_ERROR_NOT_IMPLEMENTED;
+   WeaveLogProgress(DeviceLayer, "WillStartRemotePassiveRendezvous");
+   if (!ConfigurationMgr().IsMemberOfFabric()) {
+     return WEAVE_ERROR_INCORRECT_STATE;
+   }
+
+   return ThreadStackMgrImpl().SetThreadJoinable(true);
 }
 
 void DeviceControlServer::WillCloseRemotePassiveRendezvous(void)
 {
-    // Not used.
+   ThreadStackMgrImpl().SetThreadJoinable(false);
 }
 
 bool DeviceControlServer::IsResetAllowed(uint16_t resetFlags)
