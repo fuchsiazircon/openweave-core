@@ -64,6 +64,9 @@
 
 #define WEAVE_CONFIG_SUPPORT_PASE_CONFIG1 0
 
+// Allow joining over unsecured port when performing Thread legacy pairing.
+#define WEAVE_CONFIG_ENABLE_UNSECURED_TCP_LISTEN 1
+
 #define INET_CONFIG_OVERRIDE_SYSTEM_TCP_USER_TIMEOUT 0
 
 #endif /* WEAVEPROJECTCONFIG_H */
