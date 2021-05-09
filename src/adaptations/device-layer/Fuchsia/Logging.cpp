@@ -55,6 +55,7 @@ void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, con
         case kLogCategory_Progress:
         case kLogCategory_Retain:
             severity = syslog::LOG_INFO;
+            break;
         case kLogCategory_Detail:
 #if NDEBUG
             // Use negative values when not in debug mode to make detail logs

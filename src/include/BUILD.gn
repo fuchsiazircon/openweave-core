@@ -25,6 +25,9 @@ config("fuchsia") {
     # Should be removable when WARM thread routing is enabled.
     "-Wno-unused-const-variable",
     "-Wno-unused-function",
+
+    "-Wno-conversion",
+    "-Wno-implicit-fallthrough",
   ]
 }
 

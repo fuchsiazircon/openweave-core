@@ -63,7 +63,4 @@ source_set("WeaveSupport") {
   }
   configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
   public_deps = [ "//third_party/openweave-core/src/include:common" ]
-
-  # TODO(fxb/58162): delete the below and fix compiler warnings
-  configs += [ "//build/config:Wno-conversion" ]
 }
