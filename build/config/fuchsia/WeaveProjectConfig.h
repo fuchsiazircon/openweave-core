@@ -69,4 +69,7 @@
 
 #define INET_CONFIG_OVERRIDE_SYSTEM_TCP_USER_TIMEOUT 0
 
+// Enable support for handling key export requests.
+#define WEAVE_CONFIG_ENABLE_KEY_EXPORT_RESPONDER 1
+
 #endif /* WEAVEPROJECTCONFIG_H */
