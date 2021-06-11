@@ -39,8 +39,7 @@
 #include <SystemLayer/SystemStats.h>
 
 #ifndef WEAVE_WDM_ALIGNED_TYPE
-#define WEAVE_WDM_ALIGNED_TYPE(address, type) \
-  reinterpret_cast<type *> WEAVE_SYSTEM_ALIGN_SIZE((size_t)(address), 4)
+#define WEAVE_WDM_ALIGNED_TYPE(address, type) reinterpret_cast<type *> WEAVE_SYSTEM_ALIGN_SIZE((size_t)(address), 4)
 #endif
 
 namespace nl {
@@ -283,6 +282,104 @@ WEAVE_ERROR SubscriptionEngine::NewClient(SubscriptionClient ** const appClient,
 {
     return NewClient(appClient, apBinding, apAppState, aEventCallback, apCatalog, aInactivityTimeoutDuringSubscribingMsec, NULL);
 }
+
+#if WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
+WEAVE_ERROR SubscriptionEngine::NewClientFromPersistedState(SubscriptionClient ** const appClient, Binding * const apBinding, void * const apAppState,
+                                                            SubscriptionClient::EventCallback const aEventCallback,
+                                                            const TraitCatalogBase<TraitDataSink> * const apCatalog,
+                                                            const uint32_t aInactivityTimeoutDuringSubscribingMsec, TLVReader & reader)
+{
+    WEAVE_ERROR err = WEAVE_ERROR_NO_MEMORY;
+
+#if WEAVE_CONFIG_ENABLE_WDM_UPDATE
+    uint32_t maxSize = WDM_MAX_UPDATE_SIZE;
+#endif // WEAVE_CONFIG_ENABLE_WDM_UPDATE
+
+    WEAVE_FAULT_INJECT(FaultInjection::kFault_WDM_SubscriptionClientNew, ExitNow());
+
+    *appClient = NULL;
+
+    for (size_t i = 0; i < kMaxNumSubscriptionClients; ++i)
+    {
+        if (SubscriptionClient::kState_Free == mClients[i].mCurrentState)
+        {
+            *appClient = &mClients[i];
+            err =
+                (*appClient)
+                    ->LoadFromPersistedState(apBinding, apAppState, aEventCallback, apCatalog, aInactivityTimeoutDuringSubscribingMsec, NULL, reader);
+
+            if (WEAVE_NO_ERROR != err)
+            {
+                *appClient = NULL;
+                ExitNow();
+            }
+#if WEAVE_CONFIG_ENABLE_WDM_UPDATE
+            mClients[i].SetMaxUpdateSize(maxSize);
+#endif // WEAVE_CONFIG_ENABLE_WDM_UPDATE
+            SYSTEM_STATS_INCREMENT(nl::Weave::System::Stats::kWDM_NumSubscriptionClients);
+            break;
+        }
+    }
+
+exit:
+    if (WEAVE_NO_ERROR != err)
+    {
+        WeaveLogError(DataManagement, "Load persistent subscription client failed with error: %d", err);
+    }
+    return err;
+}
+
+WEAVE_ERROR SubscriptionEngine::NewSubscriptionHandlerFromPersistedState(Binding * const apBinding, void * const apAppState,
+                                                                         SubscriptionHandler::EventCallback const aEventCallback, TLVReader & reader)
+{
+    WEAVE_ERROR err                    = WEAVE_NO_ERROR;
+    SubscriptionHandler * handler      = NULL;
+
+    err = NewSubscriptionHandler(&handler);
+    SuccessOrExit(err);
+
+    handler->SetMaxNotificationSize(WDM_MAX_NOTIFICATION_SIZE);
+    err = handler->LoadFromPersistedState(apBinding, apAppState, aEventCallback, reader);
+    SuccessOrExit(err);
+
+exit:
+    WeaveLogFunctError(err);
+
+    return err;
+}
+
+WEAVE_ERROR SubscriptionEngine::SaveClient(uint64_t aPeerNodeID, TLVWriter &aWriter)
+{
+    WEAVE_ERROR err                      = WEAVE_NO_ERROR;
+    SubscriptionClient * client          = NULL;
+
+    client = FindEstablishedIdleClient(aPeerNodeID);
+    VerifyOrExit(client != NULL, err = WEAVE_ERROR_INCORRECT_STATE);
+
+    err = client->SerializeSubscriptionState(aWriter);
+    SuccessOrExit(err);
+
+exit:
+
+    return err;
+}
+
+WEAVE_ERROR SubscriptionEngine::SaveSubscriptionHandler(uint64_t aPeerNodeID, TLVWriter &aWriter)
+{
+    WEAVE_ERROR err                      = WEAVE_NO_ERROR;
+    SubscriptionHandler * handler        = NULL;
+
+    handler = FindEstablishedIdleHandler(aPeerNodeID);
+    VerifyOrExit(handler != NULL, err = WEAVE_ERROR_INCORRECT_STATE);
+
+    err = handler->SerializeSubscriptionState(aWriter);
+    SuccessOrExit(err);
+
+exit:
+
+    return err;
+}
+#endif // WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
 
 /**
  * Reply to a request with a StatuReport message.
@@ -801,6 +898,27 @@ SubscriptionClient * SubscriptionEngine::FindClient(const uint64_t aPeerNodeId, 
     return result;
 }
 
+#if WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
+SubscriptionClient * SubscriptionEngine::FindEstablishedIdleClient(const uint64_t aPeerNodeId)
+{
+    SubscriptionClient * result = NULL;
+
+    for (size_t i = 0; i < kMaxNumSubscriptionClients; ++i)
+    {
+        if (mClients[i].mCurrentState == SubscriptionClient::kState_SubscriptionEstablished_Idle)
+        {
+            if (aPeerNodeId == mClients[i].mBinding->GetPeerNodeId())
+            {
+                result = &mClients[i];
+                break;
+            }
+        }
+    }
+
+    return result;
+}
+#endif // WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
+
 bool SubscriptionEngine::UpdateClientLiveness(const uint64_t aPeerNodeId, const uint64_t aSubscriptionId, const bool aKill)
 {
     WEAVE_ERROR err              = WEAVE_NO_ERROR;
@@ -919,6 +1037,27 @@ SubscriptionHandler * SubscriptionEngine::FindHandler(const uint64_t aPeerNodeId
 
     return result;
 }
+
+#if WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
+SubscriptionHandler * SubscriptionEngine::FindEstablishedIdleHandler(const uint64_t aPeerNodeId)
+{
+    SubscriptionHandler * result = NULL;
+
+    for (size_t i = 0; i < kMaxNumSubscriptionHandlers; ++i)
+    {
+        if (mHandlers[i].mCurrentState == SubscriptionHandler::kState_SubscriptionEstablished_Idle)
+        {
+            if (aPeerNodeId == mHandlers[i].GetPeerNodeId())
+            {
+                result = &mHandlers[i];
+                break;
+            }
+        }
+    }
+
+    return result;
+}
+#endif // WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
 
 WEAVE_ERROR SubscriptionEngine::GetMinEventLogPosition(size_t & outLogPosition) const
 {
@@ -1305,7 +1444,7 @@ exit:
     aEC->Close();
 }
 
-#if WDM_PUBLISHER_ENABLE_CUSTOM_COMMANDS
+#if WDM_PUBLISHER_ENABLE_CUSTOM_COMMAND_HANDLER
 void SubscriptionEngine::OnCustomCommand(nl::Weave::ExchangeContext * aEC, const nl::Inet::IPPacketInfo * aPktInfo,
                                          const nl::Weave::WeaveMessageInfo * aMsgInfo, uint32_t aProfileId, uint8_t aMsgType,
                                          PacketBuffer * aPayload)
@@ -1523,7 +1662,7 @@ exit:
         aEC = NULL;
     }
 }
-#endif // WDM_PUBLISHER_ENABLE_CUSTOM_COMMANDS
+#endif // WDM_PUBLISHER_ENABLE_CUSTOM_COMMAND_HANDLER
 
 #if WDM_ENABLE_PUBLISHER_UPDATE_SERVER_SUPPORT
 WEAVE_ERROR SubscriptionEngine::AllocateRightSizedBuffer(PacketBuffer *& buf, const uint32_t desiredSize, const uint32_t minSize,
@@ -1555,6 +1694,36 @@ WEAVE_ERROR SubscriptionEngine::AllocateRightSizedBuffer(PacketBuffer *& buf, co
 
         PacketBuffer::Free(buf);
         buf = NULL;
+    }
+
+exit:
+    return err;
+}
+
+/**
+ * Initialize StatusDataHandleList
+ */
+WEAVE_ERROR SubscriptionEngine::InitializeStatusDataHandleList(Weave::TLV::TLVReader & aReader,
+                                                               StatusDataHandleElement * apStatusDataHandleList,
+                                                               uint32_t & aNumDataElements, uint8_t * apBufEndAddr)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    Weave::TLV::TLVReader dataReader;
+    dataReader.Init(aReader);
+
+    for (aNumDataElements = 0; WEAVE_NO_ERROR == (err = dataReader.Next()); aNumDataElements++)
+    {
+        // Check if apStatusDataHandleList[aNumDataElements] overflow the end of the buffer.
+        VerifyOrExit((uint8_t *) (apStatusDataHandleList + aNumDataElements + 1) <= apBufEndAddr, err = WEAVE_ERROR_NO_MEMORY);
+        apStatusDataHandleList[aNumDataElements].mProfileId       = Weave::Profiles::kWeaveProfile_Common;
+        apStatusDataHandleList[aNumDataElements].mStatusCode      = Weave::Profiles::Common::kStatus_InternalError;
+        apStatusDataHandleList[aNumDataElements].mTraitDataHandle = 0;
+    }
+
+    // if we have exhausted this container
+    if (WEAVE_END_OF_TLV == err)
+    {
+        err = WEAVE_NO_ERROR;
     }
 
 exit:
@@ -1620,7 +1789,8 @@ void SubscriptionEngine::ConstructStatusListVersionList(nl::Weave::TLV::TLVWrite
     updateResponseBuilder.EndOfResponse();
     SuccessOrExit(updateResponseBuilder.GetError());
 
-    aWriter.Finalize();
+    err = aWriter.Finalize();
+    SuccessOrExit(err);
 
     WeaveLogDetail(DataManagement, "ConstructStatusListVersionList success with number of elements %d", context->mNumDataElements);
 
@@ -1631,8 +1801,8 @@ exit:
     }
 }
 
-void SubscriptionEngine::BuildStatusDataHandleElement(PacketBuffer * pBuf, TraitDataHandle aTraitDataHandle, WEAVE_ERROR & err,
-                                                      uint32_t aCurrentIndex)
+void SubscriptionEngine::UpdateStatusDataHandleElement(StatusDataHandleElement * apStatusDataHandleList,
+                                                       TraitDataHandle aTraitDataHandle, WEAVE_ERROR & err, uint32_t aCurrentIndex)
 {
     uint32_t profileId  = 0;
     uint16_t statusCode = 0;
@@ -1655,6 +1825,12 @@ void SubscriptionEngine::BuildStatusDataHandleElement(PacketBuffer * pBuf, Trait
         statusCode = kStatus_VersionMismatch;
         err        = WEAVE_NO_ERROR;
     }
+    else if (WEAVE_ERROR_WRONG_TLV_TYPE == err || WEAVE_ERROR_TLV_TAG_NOT_FOUND == err)
+    {
+        profileId  = Weave::Profiles::kWeaveProfile_WDM;
+        statusCode = kStatus_InvalidTLVInUpdate;
+        err        = WEAVE_NO_ERROR;
+    }
     else if (WEAVE_NO_ERROR == err)
     {
         profileId  = Weave::Profiles::kWeaveProfile_Common;
@@ -1664,13 +1840,11 @@ void SubscriptionEngine::BuildStatusDataHandleElement(PacketBuffer * pBuf, Trait
     {
         profileId  = Weave::Profiles::kWeaveProfile_Common;
         statusCode = Weave::Profiles::Common::kStatus_InternalError;
-        WeaveLogError(DataManagement, "fail to process UpdateRequest with error %s at %s:%d", nl::ErrorStr(err), __FILE__, __LINE__);
     }
 
-    StatusDataHandleElement * statusDataHandleList = WEAVE_WDM_ALIGNED_TYPE(pBuf->Start(), StatusDataHandleElement);
-    statusDataHandleList[aCurrentIndex].mProfileId       = profileId;
-    statusDataHandleList[aCurrentIndex].mStatusCode      = statusCode;
-    statusDataHandleList[aCurrentIndex].mTraitDataHandle = aTraitDataHandle;
+    apStatusDataHandleList[aCurrentIndex].mProfileId       = profileId;
+    apStatusDataHandleList[aCurrentIndex].mStatusCode      = statusCode;
+    apStatusDataHandleList[aCurrentIndex].mTraitDataHandle = aTraitDataHandle;
 }
 
 /**
@@ -1697,30 +1871,31 @@ bool SubscriptionEngine::IsStartingPath(StatusDataHandleElement * apStatusDataHa
  * Update version for all traits according to temporary statusDataHandleList, and bump version once at starting path
  * for each trait
  */
-WEAVE_ERROR SubscriptionEngine::UpdateTraitVersions(PacketBuffer * apBuf, const TraitCatalogBase<TraitDataSource> * apCatalog,
-                                                    uint32_t aNumDataElements)
+WEAVE_ERROR SubscriptionEngine::UpdateTraitVersions(StatusDataHandleElement * apStatusDataHandleList,
+                                                    const TraitCatalogBase<TraitDataSource> * apCatalog, uint32_t aNumDataElements)
 {
     WEAVE_ERROR err                            = WEAVE_NO_ERROR;
     TraitDataSource * dataSource               = NULL;
     TraitUpdatableDataSource * updatableSource = NULL;
-    StatusDataHandleElement * statusDataHandleList = WEAVE_WDM_ALIGNED_TYPE(apBuf->Start(), StatusDataHandleElement);
 
     for (uint32_t index = 0; index < aNumDataElements; index++)
     {
-        if ((nl::Weave::Profiles::kWeaveProfile_Common == statusDataHandleList[index].mProfileId) &&
-            (nl::Weave::Profiles::Common::kStatus_Success == statusDataHandleList[index].mStatusCode))
+        if ((nl::Weave::Profiles::kWeaveProfile_Common == apStatusDataHandleList[index].mProfileId) &&
+            (nl::Weave::Profiles::Common::kStatus_Success == apStatusDataHandleList[index].mStatusCode))
         {
 
-            err = apCatalog->Locate(statusDataHandleList[index].mTraitDataHandle, &dataSource);
+            err = apCatalog->Locate(apStatusDataHandleList[index].mTraitDataHandle, &dataSource);
             SuccessOrExit(err);
 
             updatableSource = static_cast<TraitUpdatableDataSource *>(dataSource);
 
-            if (IsStartingPath(statusDataHandleList, statusDataHandleList[index].mTraitDataHandle, index))
+            if (IsStartingPath(apStatusDataHandleList, apStatusDataHandleList[index].mTraitDataHandle, index))
             {
                 updatableSource->IncrementVersion();
                 WeaveLogDetail(DataManagement, "<UpdateTraitVersions> [Trait %08x] bumped version: 0x%" PRIx64 " ",
                                updatableSource->GetSchemaEngine()->GetProfileId(), updatableSource->GetVersion());
+
+                updatableSource->OnEvent(TraitUpdatableDataSource::kEventUpdateProcessingComplete, NULL);
             }
             else
             {
@@ -1747,7 +1922,7 @@ WEAVE_ERROR SubscriptionEngine::SendFaultyUpdateResponse(Weave::ExchangeContext 
 
     p = msgBuf->Start();
     nl::Weave::Encoding::LittleEndian::Write32(p, Weave::Profiles::kWeaveProfile_Common);
-    nl::Weave::Encoding::LittleEndian::Write16(p, Weave::Profiles::Common::kStatus_InternalError);
+    nl::Weave::Encoding::LittleEndian::Write16(p, Weave::Profiles::Common::kStatus_BadRequest);
     msgBuf->SetDataLength(statusReportLen);
 
     err    = apEC->SendMessage(Profiles::kWeaveProfile_Common, Profiles::Common::kMsgType_StatusReport, msgBuf);
@@ -1840,7 +2015,7 @@ WEAVE_ERROR SubscriptionEngine::ProcessUpdateRequestDataElement(Weave::TLV::TLVR
                                                                 const TraitCatalogBase<TraitDataSource> * apCatalog,
                                                                 IUpdateRequestDataElementAccessControlDelegate & acDelegate,
                                                                 bool aConditionalLoop, uint32_t aCurrentIndex, bool & aExistFailure,
-                                                                PacketBuffer * apBuf)
+                                                                StatusDataHandleElement * apStatusDataHandleList)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     Weave::TLV::TLVReader pathReader;
@@ -1879,9 +2054,10 @@ WEAVE_ERROR SubscriptionEngine::ProcessUpdateRequestDataElement(Weave::TLV::TLVR
     if (err == WEAVE_ERROR_TLV_TAG_NOT_FOUND)
     {
         WeaveLogDetail(DataManagement, "Ignoring un-mappable path!");
-        // no need to reset the value of err, it is set unconditionally below
+        err = WEAVE_NO_ERROR;
     }
 #endif
+    SuccessOrExit(err);
 
     traitPath.mTraitDataHandle    = aHandle;
     traitPath.mPropertyPathHandle = aPathHandle;
@@ -1936,7 +2112,7 @@ exit:
 
     if (!needSkip)
     {
-        BuildStatusDataHandleElement(apBuf, aHandle, err, aCurrentIndex);
+        UpdateStatusDataHandleElement(apStatusDataHandleList, aHandle, err, aCurrentIndex);
     }
 
     return err;
@@ -1946,25 +2122,26 @@ exit:
  * Loop through all data elements in list and process either conditional data elements or unconditional data elements in
  * one loop, and build temporary statusDataHandleList. Later it would use this list to construct update response.
  */
-WEAVE_ERROR SubscriptionEngine::ProcessUpdateRequestDataList(Weave::TLV::TLVReader & aReader, PacketBuffer * apBuf,
-                                                             const TraitCatalogBase<TraitDataSource> * apCatalog,
-                                                             IUpdateRequestDataElementAccessControlDelegate & acDelegate,
-                                                             bool & aExistFailure, uint32_t & aNumDataElements,
-                                                             bool aConditionalLoop)
+WEAVE_ERROR SubscriptionEngine::ProcessUpdateRequestDataListWithConditionality(
+    Weave::TLV::TLVReader & aReader, StatusDataHandleElement * apStatusDataHandleList,
+    const TraitCatalogBase<TraitDataSource> * apCatalog, IUpdateRequestDataElementAccessControlDelegate & acDelegate,
+    bool & aExistFailure, bool aConditionalLoop)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     Weave::TLV::TLVReader dataReader;
     dataReader.Init(aReader);
 
-    for (aNumDataElements = 0; WEAVE_NO_ERROR == (err = dataReader.Next()); aNumDataElements++)
+    for (uint32_t index = 0; WEAVE_NO_ERROR == (err = dataReader.Next()); index++)
     {
         TraitDataHandle handle;
         PropertyPathHandle pathHandle;
-
-        // if it is running conditional loop, needs to skip unconditional elements, vice versa.
-        err = ProcessUpdateRequestDataElement(dataReader, handle, pathHandle, apCatalog, acDelegate, aConditionalLoop,
-                                              aNumDataElements, aExistFailure, apBuf);
-        SuccessOrExit(err);
+        if (!(apStatusDataHandleList[index].mProfileId == nl::Weave::Profiles::kWeaveProfile_Common && apStatusDataHandleList[index].mStatusCode == nl::Weave::Profiles::Common::kStatus_Success))
+        {
+            // if it is running conditional loop, needs to skip unconditional elements, vice versa.
+            err = ProcessUpdateRequestDataElement(dataReader, handle, pathHandle, apCatalog, acDelegate, aConditionalLoop, index,
+                                                  aExistFailure, apStatusDataHandleList);
+            SuccessOrExit(err);
+        }
     }
 
     // if we have exhausted this container
@@ -1978,6 +2155,33 @@ exit:
 }
 
 /**
+ * Process Data list in Update requests and update trait version for processed data elements
+ */
+WEAVE_ERROR SubscriptionEngine::ProcessUpdateRequestDataList(Weave::TLV::TLVReader & aReader,
+                                                             StatusDataHandleElement * apStatusDataHandleList,
+                                                             const TraitCatalogBase<TraitDataSource> * apCatalog,
+                                                             IUpdateRequestDataElementAccessControlDelegate & acDelegate,
+                                                             bool & aExistFailure, uint32_t aNumDataElements)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+
+    // process conditional DEs
+    err =
+        ProcessUpdateRequestDataListWithConditionality(aReader, apStatusDataHandleList, apCatalog, acDelegate, aExistFailure, true);
+    SuccessOrExit(err);
+
+
+    // process unconditional DEs
+    err = ProcessUpdateRequestDataListWithConditionality(aReader, apStatusDataHandleList, apCatalog, acDelegate, aExistFailure,
+                                                         false);
+    SuccessOrExit(err);
+
+exit:
+    UpdateTraitVersions(apStatusDataHandleList, apCatalog, aNumDataElements);
+    return err;
+}
+
+/**
  * Apply all conditional DEs first, then apply all unconditional DEs second, during loop, add status and dataHandle to
  * temporary result list. Then update starting version for traits and generate update response.
  */
@@ -1985,34 +2189,30 @@ WEAVE_ERROR SubscriptionEngine::ProcessUpdateRequest(Weave::ExchangeContext * ap
                                                      const TraitCatalogBase<TraitDataSource> * apCatalog,
                                                      IUpdateRequestDataElementAccessControlDelegate & acDelegate)
 {
-    WEAVE_ERROR err          = WEAVE_NO_ERROR;
-    PacketBuffer * pBuf      = NULL;
-    bool existFailure        = false;
-    uint32_t numDataElements = 0;
-    uint32_t maxPayloadSize  = 0;
-
+    WEAVE_ERROR err                                = WEAVE_NO_ERROR;
+    PacketBuffer * pBuf                            = NULL;
+    bool existFailure                              = false;
+    uint32_t numDataElements                       = 0;
+    uint32_t maxPayloadSize                        = 0;
+    StatusDataHandleElement * statusDataHandleList = NULL;
+    uint8_t * pBufEndAddr                          = NULL;
     VerifyOrExit(apCatalog != NULL, err = WEAVE_ERROR_INVALID_ARGUMENT);
 
     err = AllocateRightSizedBuffer(pBuf, WDM_MAX_UPDATE_RESPONSE_SIZE, WDM_MIN_UPDATE_RESPONSE_SIZE, maxPayloadSize);
     SuccessOrExit(err);
 
-    // process conditional DEs
-    err = ProcessUpdateRequestDataList(aReader, pBuf, apCatalog, acDelegate, existFailure, numDataElements, true);
+    statusDataHandleList = WEAVE_WDM_ALIGNED_TYPE(pBuf->Start(), StatusDataHandleElement);
+    pBufEndAddr          = pBuf->Start() + maxPayloadSize;
+    err                  = InitializeStatusDataHandleList(aReader, statusDataHandleList, numDataElements, pBufEndAddr);
     SuccessOrExit(err);
 
-    // process unconditional DEs
-    err = ProcessUpdateRequestDataList(aReader, pBuf, apCatalog, acDelegate, existFailure, numDataElements, false);
-    SuccessOrExit(err);
-
-    // update trait versions
-    err = UpdateTraitVersions(pBuf, apCatalog, numDataElements);
+    err = ProcessUpdateRequestDataList(aReader, statusDataHandleList, apCatalog, acDelegate, existFailure, numDataElements);
     SuccessOrExit(err);
 
     err  = SendUpdateResponse(apEC, numDataElements, apCatalog, pBuf, existFailure, maxPayloadSize);
     pBuf = NULL;
 
 exit:
-
     if (pBuf != NULL)
     {
         PacketBuffer::Free(pBuf);

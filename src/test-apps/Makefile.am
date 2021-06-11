@@ -364,6 +364,7 @@ check_PROGRAMS +=                                \
     TestPathStore                                \
     TestWdmUpdateEncoder                         \
     TestWdmUpdateResponse                        \
+    TestWdmUpdateServer                          \
     $(NULL)
 
 if WEAVE_BUILD_WARM
@@ -479,6 +480,7 @@ local_test_programs                           += \
     TestPathStore                                \
     TestWdmUpdateEncoder                         \
     TestWdmUpdateResponse                        \
+    TestWdmUpdateServer                          \
     $(NULL)
 endif
 
@@ -499,6 +501,8 @@ network_test_programs                          = \
     TestWRMP                                     \
     TestWeaveMessageLayer                        \
     TestWeaveTunnelBR                            \
+    TestWeaveTunnelCASEPersistClient             \
+    TestWeaveTunnelCASEPersistServer             \
     TestWeaveTunnelServer                        \
     TestWdmNext                                  \
     TestWdmOneWayCommandSender                   \
@@ -1261,6 +1265,22 @@ TestWdmUpdateResponse_CPPFLAGS                 = $(AM_CPPFLAGS) -I$(top_srcdir)/
 TestWdmUpdateResponse_LDFLAGS                  = $(AM_CPPFLAGS)
 TestWdmUpdateResponse_LDADD                    = libWeaveTestCommon.a $(COMMON_LDADD)
 
+TestWdmUpdateServer_SOURCES                    = TestWdmUpdateServer.cpp \
+                                                 MockSinkTraits.cpp						\
+                                                 MockSourceTraits.cpp						\
+                                                 schema/nest/test/trait/TestATrait.cpp			\
+                                                 schema/nest/test/trait/TestBTrait.cpp			\
+                                                 schema/nest/test/trait/TestETrait.cpp			\
+                                                 schema/nest/test/trait/TestCommon.cpp \
+                                                 schema/weave/trait/security/BoltLockSettingsTrait.cpp	\
+                                                 schema/weave/trait/telemetry/NetworkWiFiTelemetryTrait.cpp	\
+                                                 MockWdmNodeOptions.cpp                   \
+                                                 TestPersistedStorageImplementation.cpp
+
+TestWdmUpdateServer_CPPFLAGS                         = $(AM_CPPFLAGS) -I$(top_srcdir)/src/test-apps/schema
+TestWdmUpdateServer_LDFLAGS                          = $(AM_CPPFLAGS)
+TestWdmUpdateServer_LDADD                            = libWeaveTestCommon.a $(COMMON_LDADD)
+
 TestFabricStateDelegate_SOURCES          = TestFabricStateDelegate.cpp TestPersistedStorageImplementation.cpp
 TestFabricStateDelegate_LDFLAGS          = $(AM_CPPFLAGS)
 TestFabricStateDelegate_LDADD            = libWeaveTestCommon.a $(COMMON_LDADD)
@@ -1399,6 +1419,14 @@ TestWeaveSignature_LDADD                 = $(COMMON_LDADD)
 TestWeaveTunnelBR_SOURCES                = TestWeaveTunnelBR.cpp
 TestWeaveTunnelBR_LDFLAGS                = $(AM_CPPFLAGS)
 TestWeaveTunnelBR_LDADD                  = libWeaveTestCommon.a $(COMMON_LDADD)
+
+TestWeaveTunnelCASEPersistClient_SOURCES = TestWeaveTunnelCASEPersistClient.cpp
+TestWeaveTunnelCASEPersistClient_LDFLAGS = $(AM_CPPFLAGS)
+TestWeaveTunnelCASEPersistClient_LDADD   = libWeaveTestCommon.a $(COMMON_LDADD)
+
+TestWeaveTunnelCASEPersistServer_SOURCES = TestWeaveTunnelCASEPersistServer.cpp
+TestWeaveTunnelCASEPersistServer_LDFLAGS = $(AM_CPPFLAGS)
+TestWeaveTunnelCASEPersistServer_LDADD   = libWeaveTestCommon.a $(COMMON_LDADD)
 
 TestWeaveTunnelServer_SOURCES            = TestWeaveTunnelServer.cpp
 TestWeaveTunnelServer_LDFLAGS            = $(AM_CPPFLAGS)
@@ -1644,6 +1672,7 @@ $(WEAVE_LIBS_COVERAGE_INFO): $(WEAVE_COVERAGE_INFO) | $(WEAVE_LIBS_COVERAGE_BUND
 	    -e 's,include/Weave/Core/,lib/core/,g' \
 	    -e 's,include/Weave/Profiles/,lib/profiles/,g' \
 	    -e 's,include/Weave/Support/,lib/support/,g' \
+	    -e 's,include/Weave/DeviceManager/,device-manager/,g' \
 	    -e '/\/nlio/,/end_of_record/'d \
 	    < $(@) \
 	    > $(@).clean

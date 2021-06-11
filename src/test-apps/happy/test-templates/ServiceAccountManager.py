@@ -1,5 +1,6 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
+#    Copyright (c) 2020 Google LLC.
 #    Copyright (c) 2015-2017 Nest Labs, Inc.
 #    All rights reserved.
 #
@@ -25,6 +26,7 @@
 
 from __future__ import print_function
 
+from __future__ import absolute_import
 import future
 
 import json
@@ -97,7 +99,7 @@ class ServiceClient(object):
         for response in stub.Observe(request, 999999, self._auth_metadata):
             for resource_meta in response.resource_metas:
                 if 'USER' in resource_meta.resource_id:
-                    return resource_meta.resource_id.encode('utf-8')
+                    return resource_meta.resource_id
             if not response.initial_resource_metas_continue:
                 break
 
@@ -165,17 +167,12 @@ class ServiceAccountManager(object):
             self.host = self.host.replace('home.', '')
 
         if not self.username:
-            self.username = "test-it+pairing1@nestlabs.com"
-            emsg = "ServiceAccountManager: using default weave_service_username %s." % (
-                self.username)
-            self.logger.debug(emsg)
+            emsg = "ServiceAccountManager: please provide username"
+            raise ValueError(emsg)
 
         if not self.password:
-            # Check if service password is set
-            self.password = "nest-egg"
-            emsg = "ServiceAccountManager: using default weave_service_password %s." % (
-                self.password)
-            self.logger.debug(emsg)
+            emsg = "ServiceAccountManager: please provide password"
+            raise ValueError(emsg)
 
         self.params = json.dumps(
             {'email': self.username, 'username': self.username, 'password': self.password})
@@ -261,7 +258,7 @@ class ServiceAccountManager(object):
         self.__pre_check()
 
         self.cmd = ' --account-id %s --pairing-token %s --service-config %s --init-data \'%s\'' % (self.accountid, self.sessionJSON[
-                                                                                                   'weave']['pairing_token'], self.sessionJSON['weave']['service_config'], json.dumps(self.initial_data).encode("UTF-8"))
+                                                                                                   'weave']['pairing_token'], self.sessionJSON['weave']['service_config'], json.dumps(self.initial_data))
 
         print("Weave Access Token:")
 

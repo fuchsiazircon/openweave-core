@@ -101,8 +101,11 @@ static jclass sNetworkInfoCls = NULL;
 static jclass sWeaveDeviceExceptionCls = NULL;
 static jclass sWeaveDeviceManagerExceptionCls = NULL;
 static jclass sWeaveDeviceDescriptorCls = NULL;
+static jclass sWirelessRegulatoryConfigCls = NULL;
 static jclass sWeaveDeviceManagerCls = NULL;
 static jclass sWeaveStackCls = NULL;
+static jclass sWdmClientFlushUpdateDeviceExceptionCls = NULL;
+static jclass sWdmClientFlushUpdateExceptionCls = NULL;
 
 extern "C" {
     NL_DLL_EXPORT jint JNI_OnLoad(JavaVM *jvm, void *reserved);
@@ -156,6 +159,8 @@ extern "C" {
     NL_DLL_EXPORT void Java_nl_Weave_DeviceManager_WeaveDeviceManager_beginDisableConnectionMonitor(JNIEnv *env, jobject self, jlong deviceMgrPtr);
     NL_DLL_EXPORT void Java_nl_Weave_DeviceManager_WeaveDeviceManager_beginPairToken(JNIEnv *env, jobject self, jlong deviceMgrPtr, jbyteArray pairingToken);
     NL_DLL_EXPORT void Java_nl_Weave_DeviceManager_WeaveDeviceManager_beginUnpairToken(JNIEnv *env, jobject self, jlong deviceMgrPtr);
+    NL_DLL_EXPORT void Java_nl_Weave_DeviceManager_WeaveDeviceManager_beginGetWirelessRegulatoryConfig(JNIEnv *env, jobject self, jlong deviceMgrPtr);
+    NL_DLL_EXPORT void Java_nl_Weave_DeviceManager_WeaveDeviceManager_beginSetWirelessRegulatoryConfig(JNIEnv *env, jobject self, jlong deviceMgrPtr, jobject regConfigObj);
     NL_DLL_EXPORT void Java_nl_Weave_DeviceManager_WeaveDeviceManager_close(JNIEnv *env, jobject self, jlong deviceMgrPtr);
     NL_DLL_EXPORT jboolean Java_nl_Weave_DeviceManager_WeaveDeviceManager_isConnected(JNIEnv *env, jobject self, jlong deviceMgrPtr);
     NL_DLL_EXPORT jlong Java_nl_Weave_DeviceManager_WeaveDeviceManager_deviceId(JNIEnv *env, jobject self, jlong deviceMgrPtr);
@@ -179,6 +184,8 @@ extern "C" {
     NL_DLL_EXPORT jlong Java_nl_Weave_DataManagement_WdmClientImpl_newDataSink(JNIEnv *env, jobject self, jlong wdmClientPtr, jobject resourceIdentifierObj, jlong profileId, jlong instanceId, jstring path);
     NL_DLL_EXPORT void Java_nl_Weave_DataManagement_WdmClientImpl_beginFlushUpdate(JNIEnv *env, jobject self, jlong wdmClientPtr);
     NL_DLL_EXPORT void Java_nl_Weave_DataManagement_WdmClientImpl_beginRefreshData(JNIEnv *env, jobject self, jlong wdmClientPtr);
+    NL_DLL_EXPORT void Java_nl_Weave_DataManagement_WdmClientImpl_beginFetchEvents(JNIEnv *env, jobject self, jlong wdmClientPtr, jint timeoutSec);
+    NL_DLL_EXPORT jstring Java_nl_Weave_DataManagement_WdmClientImpl_getEvents(JNIEnv *env, jobject self, jlong wdmClientPtr);
     NL_DLL_EXPORT void Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkImpl_init(JNIEnv *env, jobject self, jlong genericTraitUpdatableDataSinkPtr);
     NL_DLL_EXPORT void Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkImpl_shutdown(JNIEnv *env, jobject self, jlong genericTraitUpdatableDataSinkPtr);
     NL_DLL_EXPORT void Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkImpl_clear(JNIEnv *env, jobject self, jlong genericTraitUpdatableDataSinkPtr);
@@ -198,6 +205,7 @@ extern "C" {
     NL_DLL_EXPORT jbyteArray Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkImpl_getBytes(JNIEnv *env, jobject self, jlong genericTraitUpdatableDataSinkPtr, jstring path);
     NL_DLL_EXPORT jobjectArray Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkImpl_getStringArray(JNIEnv *env, jobject self, jlong genericTraitUpdatableDataSinkPtr, jstring path);
     NL_DLL_EXPORT jlong Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkImpl_getVersion(JNIEnv *env, jobject self, jlong genericTraitUpdatableDataSinkPtr);
+    NL_DLL_EXPORT void Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkImpl_deleteData(JNIEnv *env, jobject self, jlong genericTraitUpdatableDataSinkPtr, jstring path);
 #endif // WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
 };
 
@@ -211,22 +219,17 @@ static void HandleGetFabricConfigComplete(WeaveDeviceManager *deviceMgr, void *r
 static void HandleDeviceEnumerationResponse(WeaveDeviceManager *deviceMgr, void *reqState, const DeviceDescription::WeaveDeviceDescriptor *devdesc, IPAddress deviceAddr, InterfaceId deviceIntf);
 static void HandleGenericOperationComplete(jobject obj, void *reqState);
 static void HandleSimpleOperationComplete(WeaveDeviceManager *deviceMgr, void *reqState);
-static void HandleWdmClientComplete(void *context, void *reqState);
-static void HandleGenericTraitUpdatableDataSinkComplete(void *context, void *reqState);
 static void HandleNotifyWeaveConnectionClosed(BLE_CONNECTION_OBJECT connObj);
 static bool HandleSendCharacteristic(BLE_CONNECTION_OBJECT connObj, const uint8_t *svcId, const uint8_t *charId, const uint8_t *characteristicData, uint32_t characteristicDataLen);
 static bool HandleSubscribeCharacteristic(BLE_CONNECTION_OBJECT connObj, const uint8_t *svcId, const uint8_t *charId);
 static bool HandleUnsubscribeCharacteristic(BLE_CONNECTION_OBJECT connObj, const uint8_t *svcId, const uint8_t *charId);
 static void HandlePairTokenComplete(WeaveDeviceManager *deviceMgr, void *reqState, const uint8_t *pairingTokenBundle, uint32_t pairingTokenBundleLen);
 static void HandleUnpairTokenComplete(WeaveDeviceManager *deviceMgr, void *reqState);
+static void HandleGetWirelessRegulatoryConfigComplete(WeaveDeviceManager *deviceMgr, void *reqState, const WirelessRegConfig * regConfig);
 static bool HandleCloseConnection(BLE_CONNECTION_OBJECT connObj);
 static uint16_t HandleGetMTU(BLE_CONNECTION_OBJECT connObj);
-static void HandleGenericError(jobject obj, void *reqState, WEAVE_ERROR deviceErr, DeviceStatus *devStatus);
-static void HandleError(WeaveDeviceManager *deviceMgr, void *reqState, WEAVE_ERROR err, DeviceStatus *devStatus);
-#if WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
-static void HandleWdmClientError(void *appState, void *reqState, WEAVE_ERROR deviceErr, DeviceStatus *devStatus);
-static void HandleGenericTraitUpdatableDataSinkError(void *context, void *reqState, WEAVE_ERROR deviceErr, DeviceStatus *devStatus);
-#endif // WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
+static void HandleGenericError(jobject obj, void *reqState, WEAVE_ERROR deviceMgrErr, DeviceStatus *devStatus);
+static void HandleError(WeaveDeviceManager *deviceMgr, void *reqState, WEAVE_ERROR deviceMgrErr, DeviceStatus *devStatus);
 static void ThrowError(JNIEnv *env, WEAVE_ERROR errToThrow);
 static void ReportError(JNIEnv *env, WEAVE_ERROR cbErr, const char *cbName);
 static void *IOThreadMain(void *arg);
@@ -234,6 +237,7 @@ static WEAVE_ERROR J2N_ByteArray(JNIEnv *env, jbyteArray inArray, uint8_t *& out
 static WEAVE_ERROR J2N_ByteArrayInPlace(JNIEnv *env, jbyteArray inArray, uint8_t * outArray, uint32_t maxArrayLen);
 static WEAVE_ERROR N2J_ByteArray(JNIEnv *env, const uint8_t *inArray, uint32_t inArrayLen, jbyteArray& outArray);
 static WEAVE_ERROR N2J_NewStringUTF(JNIEnv *env, const char *inStr, jstring& outString);
+static WEAVE_ERROR N2J_NewStringUTF(JNIEnv *env, const char *inStr, size_t inStrLen, jstring& outString);
 static WEAVE_ERROR J2N_EnumFieldVal(JNIEnv *env, jobject obj, const char *fieldName, const char *fieldType, int& outVal);
 static WEAVE_ERROR J2N_ShortFieldVal(JNIEnv *env, jobject obj, const char *fieldName, jshort& outVal);
 static WEAVE_ERROR J2N_IntFieldVal(JNIEnv *env, jobject obj, const char *fieldName, jint& outVal);
@@ -245,17 +249,31 @@ static WEAVE_ERROR J2N_NetworkInfo(JNIEnv *env, jobject inNetworkInfo, NetworkIn
 static WEAVE_ERROR N2J_NetworkInfo(JNIEnv *env, const NetworkInfo& inNetworkInfo, jobject& outNetworkInfo);
 static WEAVE_ERROR N2J_NetworkInfoArray(JNIEnv *env, const NetworkInfo *inArray, uint32_t inArrayLen, jobjectArray& outArray);
 static WEAVE_ERROR N2J_DeviceDescriptor(JNIEnv *env, const WeaveDeviceDescriptor& inDeviceDesc, jobject& outDeviceDesc);
+static WEAVE_ERROR J2N_WirelessRegulatoryConfig(JNIEnv *env, jobject inRegConfig, WirelessRegConfig & outRegConfig);
+static WEAVE_ERROR N2J_WirelessRegulatoryConfig(JNIEnv *env, const WirelessRegConfig& inRegConfig, jobject& outRegConfig);
 static WEAVE_ERROR N2J_Error(JNIEnv *env, WEAVE_ERROR inErr, jthrowable& outEx);
-static WEAVE_ERROR N2J_DeviceStatus(JNIEnv *env, DeviceStatus& devStatus, jthrowable& outEx);
 static WEAVE_ERROR J2N_ResourceIdentifier(JNIEnv *env, jobject inResourceIdentifier, ResourceIdentifier& outResourceIdentifier);
 static WEAVE_ERROR GetClassRef(JNIEnv *env, const char *clsType, jclass& outCls);
 static WEAVE_ERROR J2N_StdString(JNIEnv *env, jstring inString,  std::string& outString);
+template<typename GetElementFunct>
+WEAVE_ERROR N2J_GenericArray(JNIEnv *env, uint32_t arrayLen, jclass arrayElemCls, jobjectArray& outArray, GetElementFunct getElem);
 
+#if WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
+static void HandleWdmClientComplete(void *context, void *reqState);
+static void HandleGenericTraitUpdatableDataSinkComplete(void *context, void *reqState, DeviceStatus *deviceStatus);
+static void HandleWdmClientError(void *appState, void *reqState, WEAVE_ERROR deviceMgrErr, DeviceStatus *devStatus);
+static void HandleGenericTraitUpdatableDataSinkError(void *context, void *reqState, WEAVE_ERROR deviceMgrErr, DeviceStatus *devStatus);
+static void HandleWdmClientFlushUpdateComplete(void *context, void *reqState, uint16_t pathCount, WdmClientFlushUpdateStatus *statusResults);
+static WEAVE_ERROR N2J_DeviceStatus(JNIEnv *env, DeviceStatus& devStatus, jthrowable& outEx);
+static WEAVE_ERROR N2J_WdmClientFlushUpdateError(JNIEnv *env, WEAVE_ERROR inErr, jobject& outEx, const char * path, TraitDataSink * dataSink);
+static WEAVE_ERROR N2J_WdmClientFlushUpdateDeviceStatus(JNIEnv *env, DeviceStatus& devStatus, jobject& outEx, const char * path, TraitDataSink * dataSink);
 static void EngineEventCallback(void * const aAppState,
                                 SubscriptionEngine::EventID aEvent,
                                 const SubscriptionEngine::InEventParam & aInParam, SubscriptionEngine::OutEventParam & aOutParam);
 static void BindingEventCallback (void * const apAppState, const nl::Weave::Binding::EventType aEvent,
                                   const nl::Weave::Binding::InEventParam & aInParam, nl::Weave::Binding::OutEventParam & aOutParam);
+#endif // WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
+
 #if CURRENTLY_UNUSED
 static WEAVE_ERROR J2N_EnumVal(JNIEnv *env, jobject enumObj, int& outVal);
 static WEAVE_ERROR J2N_IntFieldVal(JNIEnv *env, jobject obj, const char *fieldName, jint& outVal);
@@ -288,9 +306,15 @@ jint JNI_OnLoad(JavaVM *jvm, void *reserved)
     SuccessOrExit(err);
     err = GetClassRef(env, "nl/Weave/DeviceManager/WeaveDeviceDescriptor", sWeaveDeviceDescriptorCls);
     SuccessOrExit(err);
+    err = GetClassRef(env, "nl/Weave/DeviceManager/WirelessRegulatoryConfig", sWirelessRegulatoryConfigCls);
+    SuccessOrExit(err);
     err = GetClassRef(env, "nl/Weave/DeviceManager/WeaveDeviceManager", sWeaveDeviceManagerCls);
     SuccessOrExit(err);
     err = GetClassRef(env, "nl/Weave/DeviceManager/WeaveStack", sWeaveStackCls);
+    SuccessOrExit(err);
+    err = GetClassRef(env, "nl/Weave/DataManagement/WdmClientFlushUpdateDeviceException", sWdmClientFlushUpdateDeviceExceptionCls);
+    SuccessOrExit(err);
+    err = GetClassRef(env, "nl/Weave/DataManagement/WdmClientFlushUpdateException", sWdmClientFlushUpdateExceptionCls);
     SuccessOrExit(err);
     WeaveLogProgress(DeviceManager, "Java class references loaded.");
 
@@ -329,21 +353,29 @@ jint JNI_OnLoad(JavaVM *jvm, void *reserved)
     err = sFabricState.Init();
     SuccessOrExit(err);
 
-    // TODO: TEMPORARY HACK -- use a different default node id to avoid conflict with the mock device.
-    sFabricState.LocalNodeId = 2;
-
-    // Set the fabric ID to unset
+    // Not a member of a fabric.
     sFabricState.FabricId = 0;
+
+    // Generate a unique node id for local Weave stack.
+    err = GenerateWeaveNodeId(sFabricState.LocalNodeId);
+    SuccessOrExit(err);
 
     // Initialize the WeaveMessageLayer object.
     initContext.systemLayer = &sSystemLayer;
     initContext.inet = &sInet;
     initContext.fabricState = &sFabricState;
     initContext.listenTCP = false;
+#if WEAVE_CONFIG_DEVICE_MGR_DEMAND_ENABLE_UDP
+    initContext.listenUDP = false;
+#else
     initContext.listenUDP = true;
+#endif
 #if CONFIG_NETWORK_LAYER_BLE
     initContext.ble = &sBle;
     initContext.listenBLE = true;
+#endif
+#if WEAVE_CONFIG_ENABLE_EPHEMERAL_UDP_PORT
+    initContext.enableEphemeralUDPPort = true;
 #endif
     err = sMessageLayer.Init(&initContext);
     SuccessOrExit(err);
@@ -886,6 +918,7 @@ void Java_nl_Weave_DeviceManager_WeaveDeviceManager_beginAddNetwork(JNIEnv *env,
     WeaveLogProgress(DeviceManager, "beginAddNetwork() called");
 
     err = J2N_NetworkInfo(env, networkInfoObj, networkInfo);
+    WeaveLogProgress(DeviceManager, "beginAddNetwork() J2N_NetworkInfo returned %s", nl::ErrorStr(err));
     SuccessOrExit(err);
 
     pthread_mutex_lock(&sStackLock);
@@ -1500,6 +1533,47 @@ void Java_nl_Weave_DeviceManager_WeaveDeviceManager_beginUnpairToken(JNIEnv *env
 
     pthread_mutex_unlock(&sStackLock);
 
+    if (err != WEAVE_NO_ERROR && err != WDM_JNI_ERROR_EXCEPTION_THROWN)
+        ThrowError(env, err);
+}
+
+void Java_nl_Weave_DeviceManager_WeaveDeviceManager_beginGetWirelessRegulatoryConfig(JNIEnv *env, jobject self, jlong deviceMgrPtr)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    WeaveDeviceManager *deviceMgr = (WeaveDeviceManager *)deviceMgrPtr;
+
+    WeaveLogProgress(DeviceManager, "beginGetWirelessRegulatoryConfig() called");
+
+    pthread_mutex_lock(&sStackLock);
+
+    err = deviceMgr->GetWirelessRegulatoryConfig((void *)"GetWirelessRegulatoryConfig", HandleGetWirelessRegulatoryConfigComplete, HandleError);
+
+    pthread_mutex_unlock(&sStackLock);
+
+    if (err != WEAVE_NO_ERROR && err != WDM_JNI_ERROR_EXCEPTION_THROWN)
+        ThrowError(env, err);
+}
+
+void Java_nl_Weave_DeviceManager_WeaveDeviceManager_beginSetWirelessRegulatoryConfig(JNIEnv *env, jobject self, jlong deviceMgrPtr, jobject regConfigObj)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    WeaveDeviceManager *deviceMgr = (WeaveDeviceManager *)deviceMgrPtr;
+    WirelessRegConfig regConfig;
+
+    WeaveLogProgress(DeviceManager, "beginSetWirelessRegulatoryConfig() called");
+
+    regConfig.Init();
+
+    err = J2N_WirelessRegulatoryConfig(env, regConfigObj, regConfig);
+    SuccessOrExit(err);
+
+    pthread_mutex_lock(&sStackLock);
+
+    err = deviceMgr->SetWirelessRegulatoryConfig(&regConfig, (void *)"SetWirelessRegulatoryConfig", HandleSimpleOperationComplete, HandleError);
+
+    pthread_mutex_unlock(&sStackLock);
+
+exit:
     if (err != WEAVE_NO_ERROR && err != WDM_JNI_ERROR_EXCEPTION_THROWN)
         ThrowError(env, err);
 }
@@ -2315,6 +2389,82 @@ void HandleGenericTraitUpdatableDataSinkComplete(void *context, void *reqState)
     jobject self = (jobject)sink->mpAppState;
     HandleGenericOperationComplete(self, reqState);
 }
+
+void HandleWdmClientError(void *context, void *reqState, WEAVE_ERROR deviceMgrErr, DeviceStatus *devStatus)
+{
+    WdmClient * wdmClient = reinterpret_cast<WdmClient *>(context);
+    jobject self = (jobject)wdmClient->mpAppState;
+    HandleGenericError(self, reqState, deviceMgrErr, devStatus);
+}
+
+void HandleGenericTraitUpdatableDataSinkError(void *context, void *reqState, WEAVE_ERROR deviceMgrErr, DeviceStatus *devStatus)
+{
+    GenericTraitUpdatableDataSink * sink = reinterpret_cast<GenericTraitUpdatableDataSink *>(context);
+    jobject self = (jobject)sink->mpAppState;
+    HandleGenericError(self, reqState, deviceMgrErr, devStatus);
+}
+
+void HandleWdmClientFlushUpdateComplete(void *context, void *reqState, uint16_t pathCount, WdmClientFlushUpdateStatus *statusResults)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    JNIEnv *env;
+    WdmClient * wdmClient = reinterpret_cast<WdmClient *>(context);
+    jobject self = (jobject)wdmClient->mpAppState;
+    jclass wdmClientCls;
+    jclass java_lang_Throwable = NULL;
+    jmethodID method;
+    jobjectArray exceptionArrayObj = NULL;
+    bool localFramePushed = false;
+
+    sJVM->GetEnv((void **)&env, JNI_VERSION_1_2);
+    WeaveLogProgress(DeviceManager, "Received response to FlushUpdate request, number of failed updated path is %d", pathCount);
+
+    if (env->PushLocalFrame(WDM_JNI_CALLBACK_LOCAL_REF_COUNT) == 0)
+    {
+        localFramePushed = true;
+    }
+
+    VerifyOrExit(localFramePushed, err = WEAVE_ERROR_NO_MEMORY);
+
+    java_lang_Throwable = env->FindClass("java/lang/Throwable");
+    VerifyOrExit(java_lang_Throwable != NULL, err = WDM_JNI_ERROR_TYPE_NOT_FOUND);
+
+    err = N2J_GenericArray(env, pathCount, java_lang_Throwable, exceptionArrayObj,
+    [&statusResults](JNIEnv *_env, uint32_t index, jobject& ex) -> WEAVE_ERROR
+    {
+        WEAVE_ERROR _err = WEAVE_NO_ERROR;
+        if (statusResults[index].mErrorCode == WEAVE_ERROR_STATUS_REPORT_RECEIVED)
+        {
+            _err = N2J_WdmClientFlushUpdateDeviceStatus(_env, statusResults[index].mDevStatus, ex, statusResults->mpPath, statusResults->mpDataSink);
+        }
+        else
+        {
+            _err = N2J_WdmClientFlushUpdateError(_env, statusResults[index].mErrorCode, ex, statusResults->mpPath, statusResults->mpDataSink);
+        }
+        return _err;
+    });
+    SuccessOrExit(err);
+
+    wdmClientCls = env->GetObjectClass(self);
+    VerifyOrExit(wdmClientCls != NULL, err = WDM_JNI_ERROR_TYPE_NOT_FOUND);
+
+    method = env->GetMethodID(wdmClientCls, "onFlushUpdateComplete", "([Ljava/lang/Throwable;)V");
+    VerifyOrExit(method != NULL, err = WDM_JNI_ERROR_METHOD_NOT_FOUND);
+
+    WeaveLogProgress(DeviceManager, "Calling Java onFlushUpdateComplete method");
+
+    env->ExceptionClear();
+    env->CallVoidMethod(self, method, exceptionArrayObj);
+    VerifyOrExit(!env->ExceptionCheck(), err = WDM_JNI_ERROR_EXCEPTION_THROWN);
+
+exit:
+    if (err != WEAVE_NO_ERROR)
+        ReportError(env, err, __FUNCTION__);
+    env->ExceptionClear();
+    if (localFramePushed)
+        env->PopLocalFrame(NULL);
+}
+
 #endif // WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
 void HandleNotifyWeaveConnectionClosed(BLE_CONNECTION_OBJECT connObj)
 {
@@ -2576,6 +2726,47 @@ exit:
         env->PopLocalFrame(NULL);
 }
 
+void HandleGetWirelessRegulatoryConfigComplete(WeaveDeviceManager *deviceMgr, void *reqState, const WirelessRegConfig * regConfig)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    JNIEnv *env;
+    jobject self = (jobject)deviceMgr->AppState;
+    jclass deviceMgrCls;
+    jobject regConfigObj = NULL;
+    jmethodID method;
+    bool localFramePushed = false;
+
+    WeaveLogProgress(DeviceManager, "Received response to GetWirelessRegulatoryConfig request");
+
+    sJVM->GetEnv((void **)&env, JNI_VERSION_1_2);
+
+    if (env->PushLocalFrame(WDM_JNI_CALLBACK_LOCAL_REF_COUNT) == 0)
+        localFramePushed = true;
+    VerifyOrExit(localFramePushed, err = WEAVE_ERROR_NO_MEMORY);
+
+    err = N2J_WirelessRegulatoryConfig(env, *regConfig, regConfigObj);
+    SuccessOrExit(err);
+
+    deviceMgrCls = env->GetObjectClass(self);
+    VerifyOrExit(deviceMgrCls != NULL, err = WDM_JNI_ERROR_TYPE_NOT_FOUND);
+
+    method = env->GetMethodID(deviceMgrCls, "onGetWirelessRegulatoryConfigComplete", "(Lnl/Weave/DeviceManager/WirelessRegulatoryConfig;)V");
+    VerifyOrExit(method != NULL, err = WDM_JNI_ERROR_METHOD_NOT_FOUND);
+
+    WeaveLogProgress(DeviceManager, "Calling Java onGetWirelessRegulatoryConfigComplete method");
+
+    env->ExceptionClear();
+    env->CallVoidMethod(self, method, regConfigObj);
+    VerifyOrExit(!env->ExceptionCheck(), err = WDM_JNI_ERROR_EXCEPTION_THROWN);
+
+exit:
+    if (err != WEAVE_NO_ERROR)
+        ReportError(env, err, __FUNCTION__);
+    env->ExceptionClear();
+    if (localFramePushed)
+        env->PopLocalFrame(NULL);
+}
+
 bool HandleCloseConnection(BLE_CONNECTION_OBJECT connObj)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
@@ -2654,7 +2845,7 @@ exit:
     return mtu;
 }
 
-void HandleGenericError(jobject obj, void *reqState, WEAVE_ERROR deviceErr, DeviceStatus *devStatus)
+void HandleGenericError(jobject obj, void *reqState, WEAVE_ERROR deviceMgrErr, DeviceStatus *devStatus)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     JNIEnv *env;
@@ -2672,14 +2863,14 @@ void HandleGenericError(jobject obj, void *reqState, WEAVE_ERROR deviceErr, Devi
         localFramePushed = true;
     VerifyOrExit(localFramePushed, err = WEAVE_ERROR_NO_MEMORY);
 
-    if (deviceErr == WEAVE_ERROR_STATUS_REPORT_RECEIVED && devStatus != NULL)
+    if (deviceMgrErr == WEAVE_ERROR_STATUS_REPORT_RECEIVED && devStatus != NULL)
     {
         err = N2J_DeviceStatus(env, *devStatus, ex);
         SuccessOrExit(err);
     }
     else
     {
-        err = N2J_Error(env, deviceErr, ex);
+        err = N2J_Error(env, deviceMgrErr, ex);
         SuccessOrExit(err);
     }
 
@@ -2703,27 +2894,11 @@ exit:
         env->PopLocalFrame(NULL);
 }
 
-void HandleError(WeaveDeviceManager *deviceMgr, void *reqState, WEAVE_ERROR deviceErr, DeviceStatus *devStatus)
+void HandleError(WeaveDeviceManager *deviceMgr, void *reqState, WEAVE_ERROR deviceMgrErr, DeviceStatus *devStatus)
 {
     jobject self = (jobject)deviceMgr->AppState;
-    HandleGenericError(self, reqState, deviceErr, devStatus);
+    HandleGenericError(self, reqState, deviceMgrErr, devStatus);
 }
-
-#if WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
-void HandleWdmClientError(void *context, void *reqState, WEAVE_ERROR deviceErr, DeviceStatus *devStatus)
-{
-    WdmClient * wdmClient = reinterpret_cast<WdmClient *>(context);
-    jobject self = (jobject)wdmClient->mpAppState;
-    HandleGenericError(self, reqState, deviceErr, devStatus);
-}
-
-void HandleGenericTraitUpdatableDataSinkError(void *context, void *reqState, WEAVE_ERROR deviceErr, DeviceStatus *devStatus)
-{
-    GenericTraitUpdatableDataSink * sink = reinterpret_cast<GenericTraitUpdatableDataSink *>(context);
-    jobject self = (jobject)sink->mpAppState;
-    HandleGenericError(self, reqState, deviceErr, devStatus);
-}
-#endif // WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
 
 void ThrowError(JNIEnv *env, WEAVE_ERROR errToThrow)
 {
@@ -2754,6 +2929,33 @@ void ReportError(JNIEnv *env, WEAVE_ERROR cbErr, const char *functName)
         }
         WeaveLogError(DeviceManager, "Error in %s : %s", functName, errStr);
     }
+}
+
+template<typename GetElementFunct>
+WEAVE_ERROR N2J_GenericArray(JNIEnv *env, uint32_t arrayLen, jclass arrayElemCls, jobjectArray& outArray, GetElementFunct getElem)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    jobject elem = NULL;
+
+    outArray = env->NewObjectArray(arrayLen, arrayElemCls, NULL);
+    VerifyOrExit(outArray != NULL, err = WEAVE_ERROR_NO_MEMORY);
+
+    for (uint32_t i = 0; i < arrayLen; i++)
+    {
+        err = getElem(env, i, elem);
+        SuccessOrExit(err);
+
+        env->ExceptionClear();
+        env->SetObjectArrayElement(outArray, i, elem);
+        VerifyOrExit(!env->ExceptionCheck(), err = WDM_JNI_ERROR_EXCEPTION_THROWN);
+
+        env->DeleteLocalRef(elem);
+        elem = NULL;
+    }
+
+exit:
+    env->DeleteLocalRef(elem);
+    return err;
 }
 
 WEAVE_ERROR J2N_ByteArray(JNIEnv *env, jbyteArray inArray, uint8_t *& outArray, uint32_t& outArrayLen)
@@ -2866,13 +3068,18 @@ exit:
 
 WEAVE_ERROR N2J_NewStringUTF(JNIEnv *env, const char *inStr, jstring& outString)
 {
+    return N2J_NewStringUTF(env, inStr, strlen(inStr), outString);
+}
+
+WEAVE_ERROR N2J_NewStringUTF(JNIEnv *env, const char *inStr, size_t inStrLen, jstring& outString)
+{
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     jbyteArray charArray = NULL;
     jstring utf8Encoding = NULL;
     jclass java_lang_String = NULL;
     jmethodID ctor = NULL;
 
-    err = N2J_ByteArray(env, reinterpret_cast<const uint8_t *>(inStr), strlen(inStr), charArray);
+    err = N2J_ByteArray(env, reinterpret_cast<const uint8_t *>(inStr), inStrLen, charArray);
     SuccessOrExit(err);
 
     utf8Encoding = env->NewStringUTF("UTF-8");
@@ -3294,28 +3501,11 @@ exit:
 
 WEAVE_ERROR N2J_NetworkInfoArray(JNIEnv *env, const NetworkInfo *inArray, uint32_t inArrayLen, jobjectArray& outArray)
 {
-    WEAVE_ERROR err = WEAVE_NO_ERROR;
-    jobject elem = NULL;
-
-    outArray = env->NewObjectArray(inArrayLen, sNetworkInfoCls, NULL);
-    VerifyOrExit(outArray != NULL, err = WEAVE_ERROR_NO_MEMORY);
-
-    for (uint32_t i = 0; i < inArrayLen; i++)
-    {
-        err = N2J_NetworkInfo(env, inArray[i], elem);
-        SuccessOrExit(err);
-
-        env->ExceptionClear();
-        env->SetObjectArrayElement(outArray, i, elem);
-        VerifyOrExit(!env->ExceptionCheck(), err = WDM_JNI_ERROR_EXCEPTION_THROWN);
-
-        env->DeleteLocalRef(elem);
-        elem = NULL;
-    }
-
-exit:
-    env->DeleteLocalRef(elem);
-    return err;
+    return N2J_GenericArray(env, inArrayLen, sNetworkInfoCls, outArray,
+            [&](JNIEnv * _env, uint32_t index, jobject& _outElem) -> WEAVE_ERROR
+            {
+                return N2J_NetworkInfo(_env, inArray[index], _outElem);
+            });
 }
 
 WEAVE_ERROR N2J_DeviceDescriptor(JNIEnv *env, const WeaveDeviceDescriptor& inDeviceDesc, jobject& outDeviceDesc)
@@ -3390,6 +3580,80 @@ exit:
     return err;
 }
 
+WEAVE_ERROR J2N_WirelessRegulatoryConfig(JNIEnv *env, jobject inRegConfig, WirelessRegConfig & outRegConfig)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    int enumVal;
+    char * strVal = NULL;
+
+    outRegConfig.Init();
+
+    err = J2N_StringFieldVal(env, inRegConfig, "RegDomain", strVal);
+    SuccessOrExit(err);
+
+    // If present, RegDomain must be exactly 2 characters long.
+    if (strVal != NULL)
+    {
+        VerifyOrExit(strlen(strVal) == sizeof(outRegConfig.RegDomain.Code), err = WEAVE_ERROR_INVALID_ARGUMENT);
+
+        memcpy(outRegConfig.RegDomain.Code, strVal, sizeof(outRegConfig.RegDomain.Code));
+    }
+
+    err = J2N_EnumFieldVal(env, inRegConfig, "OpLocation", "Lnl/Weave/DeviceManager/WirelessOperatingLocation;", enumVal);
+    SuccessOrExit(err);
+    outRegConfig.OpLocation = (uint8_t)enumVal;
+
+    // NOTE: The SupportRegulatoryDomains field is never sent *to* a device.  Thus we ignore the field value here.
+
+exit:
+    if (strVal != NULL)
+    {
+        free(strVal);
+    }
+    return err;
+}
+
+WEAVE_ERROR N2J_WirelessRegulatoryConfig(JNIEnv *env, const WirelessRegConfig& inRegConfig, jobject& outRegConfig)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    jmethodID constructor;
+    jstring regDomain = NULL;
+    jobjectArray supportedRegDomains = NULL;
+    jclass java_lang_String = NULL;
+
+    if (inRegConfig.IsRegDomainPresent())
+    {
+        err = N2J_NewStringUTF(env, inRegConfig.RegDomain.Code, sizeof(inRegConfig.RegDomain.Code), regDomain);
+        SuccessOrExit(err);
+    }
+
+    java_lang_String = env->FindClass("java/lang/String");
+    VerifyOrExit(java_lang_String != NULL, err = WDM_JNI_ERROR_TYPE_NOT_FOUND);
+
+    err = N2J_GenericArray(env, inRegConfig.NumSupportedRegDomains, java_lang_String, supportedRegDomains,
+        [&inRegConfig](JNIEnv *_env, uint32_t index, jobject& outElem) -> WEAVE_ERROR
+        {
+            jstring strElem = NULL;
+            WEAVE_ERROR _err = N2J_NewStringUTF(_env, inRegConfig.SupportedRegDomains[index].Code, sizeof(WirelessRegDomain::Code), strElem);
+            outElem = strElem;
+            return _err;
+        });
+    SuccessOrExit(err);
+
+    constructor = env->GetMethodID(sWirelessRegulatoryConfigCls, "<init>", "(Ljava/lang/String;I[Ljava/lang/String;)V");
+    VerifyOrExit(constructor != NULL, err = WDM_JNI_ERROR_METHOD_NOT_FOUND);
+
+    env->ExceptionClear();
+    outRegConfig = (jthrowable)env->NewObject(sWirelessRegulatoryConfigCls, constructor,
+            regDomain, (jint)inRegConfig.OpLocation, supportedRegDomains);
+    VerifyOrExit(!env->ExceptionCheck(), err = WDM_JNI_ERROR_EXCEPTION_THROWN);
+
+exit:
+    env->DeleteLocalRef(regDomain);
+    env->DeleteLocalRef(supportedRegDomains);
+    return err;
+}
+
 WEAVE_ERROR N2J_Error(JNIEnv *env, WEAVE_ERROR inErr, jthrowable& outEx)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
@@ -3437,6 +3701,63 @@ WEAVE_ERROR N2J_DeviceStatus(JNIEnv *env, DeviceStatus& devStatus, jthrowable& o
 
 exit:
     env->DeleteLocalRef(errStrObj);
+    return err;
+}
+
+WEAVE_ERROR N2J_WdmClientFlushUpdateError(JNIEnv *env, WEAVE_ERROR inErr, jobject& outEx, const char * path, TraitDataSink * dataSink)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    jmethodID constructor;
+    const char *errStr = NULL;
+    jstring errStrObj = NULL;
+    jstring pathStrObj = NULL;
+
+    constructor = env->GetMethodID(sWdmClientFlushUpdateExceptionCls, "<init>", "(ILjava/lang/String;Ljava/lang/String;J)V");
+    VerifyOrExit(constructor != NULL, err = WDM_JNI_ERROR_METHOD_NOT_FOUND);
+
+    switch (inErr)
+    {
+        case WDM_JNI_ERROR_TYPE_NOT_FOUND            : errStr = "WdmClient Error: JNI type not found"; break;
+        case WDM_JNI_ERROR_METHOD_NOT_FOUND          : errStr = "WdmClient Error: JNI method not found"; break;
+        case WDM_JNI_ERROR_FIELD_NOT_FOUND           : errStr = "WdmClient Error: JNI field not found"; break;
+        default:                                     ; errStr = nl::ErrorStr(inErr); break;
+    }
+
+    errStrObj = (errStr != NULL) ? env->NewStringUTF(errStr) : NULL;
+    pathStrObj = (path != NULL) ? env->NewStringUTF(path) : NULL;
+
+    env->ExceptionClear();
+    outEx = env->NewObject(sWdmClientFlushUpdateExceptionCls, constructor, (jint)inErr, errStrObj, pathStrObj, (jlong)dataSink);
+    VerifyOrExit(!env->ExceptionCheck(), err = WDM_JNI_ERROR_EXCEPTION_THROWN);
+
+exit:
+    env->DeleteLocalRef(errStrObj);
+    env->DeleteLocalRef(pathStrObj);
+    return err;
+}
+
+WEAVE_ERROR N2J_WdmClientFlushUpdateDeviceStatus(JNIEnv *env, DeviceStatus& devStatus, jobject& outEx, const char * path, TraitDataSink * dataSink)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    jmethodID constructor;
+    const char *errStr = NULL;
+    jstring errStrObj = NULL;
+    jstring pathStrObj = NULL;
+
+    constructor = env->GetMethodID(sWdmClientFlushUpdateDeviceExceptionCls, "<init>", "(IIILjava/lang/String;Ljava/lang/String;J)V");
+    VerifyOrExit(constructor != NULL, err = WDM_JNI_ERROR_METHOD_NOT_FOUND);
+    errStr = nl::StatusReportStr(devStatus.StatusProfileId, devStatus.StatusCode);
+    errStrObj = (errStr != NULL) ? env->NewStringUTF(errStr) : NULL;
+    pathStrObj = (path != NULL) ? env->NewStringUTF(path) : NULL;
+
+    env->ExceptionClear();
+    outEx = (jthrowable)env->NewObject(sWdmClientFlushUpdateDeviceExceptionCls, constructor, (jint)devStatus.StatusCode,
+            (jint)devStatus.StatusProfileId, (jint)devStatus.SystemErrorCode, errStrObj, pathStrObj, (jlong)dataSink);
+    VerifyOrExit(!env->ExceptionCheck(), err = WDM_JNI_ERROR_EXCEPTION_THROWN);
+
+exit:
+    env->DeleteLocalRef(errStrObj);
+    env->DeleteLocalRef(pathStrObj);
     return err;
 }
 
@@ -3650,7 +3971,7 @@ void Java_nl_Weave_DataManagement_WdmClientImpl_beginFlushUpdate(JNIEnv *env, jo
     WeaveLogProgress(DeviceManager, "beginFlushUpdate() called");
 
     pthread_mutex_lock(&sStackLock);
-    err = wdmClient->FlushUpdate((void *)"FlushUpdate", HandleWdmClientComplete, HandleWdmClientError);
+    err = wdmClient->FlushUpdate((void *)"FlushUpdate", HandleWdmClientFlushUpdateComplete, HandleWdmClientError);
     pthread_mutex_unlock(&sStackLock);
 
     if (err != WEAVE_NO_ERROR && err != WDM_JNI_ERROR_EXCEPTION_THROWN)
@@ -3674,6 +3995,47 @@ void Java_nl_Weave_DataManagement_WdmClientImpl_beginRefreshData(JNIEnv *env, jo
     {
         ThrowError(env, err);
     }
+}
+
+void Java_nl_Weave_DataManagement_WdmClientImpl_beginFetchEvents(JNIEnv *env, jobject self, jlong wdmClientPtr, jint timeoutSec)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    WdmClient *wdmClient = (WdmClient *)wdmClientPtr;
+
+    WeaveLogProgress(DeviceManager, "beginFetchEvents() called");
+
+    pthread_mutex_lock(&sStackLock);
+    wdmClient->SetEventFetchingTimeout((uint32_t)timeoutSec);
+    err = wdmClient->RefreshData((void *)"FetchEvents", HandleWdmClientComplete, HandleWdmClientError, NULL, true);
+    pthread_mutex_unlock(&sStackLock);
+
+    if (err != WEAVE_NO_ERROR && err != WDM_JNI_ERROR_EXCEPTION_THROWN)
+    {
+        ThrowError(env, err);
+    }
+}
+
+
+jstring Java_nl_Weave_DataManagement_WdmClientImpl_getEvents(JNIEnv *env, jobject self, jlong wdmClientPtr)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    WdmClient *wdmClient = (WdmClient *)wdmClientPtr;
+    BytesData bytesData;
+
+    WeaveLogProgress(DeviceManager, "getEvents() called");
+
+    err = wdmClient->GetEvents(&bytesData);
+    SuccessOrExit(err);
+
+exit:
+
+    if (err != WEAVE_NO_ERROR && err != WDM_JNI_ERROR_EXCEPTION_THROWN)
+    {
+        ThrowError(env, err);
+    }
+
+    // bytesData.mpDataBuf should be a pointer get by mEventBuffer.c_str()
+    return env->NewStringUTF(reinterpret_cast<const char *>(bytesData.mpDataBuf));
 }
 
 void Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkImpl_init(JNIEnv *env, jobject self, jlong genericTraitUpdatableDataSinkPtr)
@@ -4114,7 +4476,7 @@ jobjectArray Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkImpl_getS
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     const char *pPathStr = NULL;
-    jobjectArray array;
+    jobjectArray array = NULL;
     jclass java_lang_String = NULL;
     std::vector<std::string> stringVector;
 
@@ -4193,6 +4555,31 @@ NL_DLL_EXPORT jlong Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkIm
     version = pDataSink->GetVersion();
 
     return (jlong)version;
+}
+
+NL_DLL_EXPORT void Java_nl_Weave_DataManagement_GenericTraitUpdatableDataSinkImpl_deleteData(JNIEnv *env, jobject self, jlong genericTraitUpdatableDataSinkPtr, jstring path)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    const char *pPathStr = NULL;
+    GenericTraitUpdatableDataSink *pDataSink = (GenericTraitUpdatableDataSink *)genericTraitUpdatableDataSinkPtr;
+
+    WeaveLogProgress(DeviceManager, "deleteData() called");
+
+    pPathStr = env->GetStringUTFChars(path, 0);
+    VerifyOrExit(pPathStr != NULL, err = WEAVE_ERROR_NO_MEMORY);
+
+    err = pDataSink->DeleteData(pPathStr);
+
+exit:
+    if (pPathStr != NULL)
+    {
+        env->ReleaseStringUTFChars(path, pPathStr);
+    }
+
+    if (err != WEAVE_NO_ERROR && err != WDM_JNI_ERROR_EXCEPTION_THROWN)
+    {
+        ThrowError(env, err);
+    }
 }
 
 namespace nl {

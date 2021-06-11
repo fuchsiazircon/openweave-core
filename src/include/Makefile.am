@@ -610,6 +610,7 @@ $(nl_public_WeaveProfiles_source_dirstem)/data-management/SubscriptionClient.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/SubscriptionHandler.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/NotificationEngine.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/Command.h \
+$(nl_public_WeaveProfiles_source_dirstem)/data-management/CommandSender.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/UpdateClient.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/UpdateEncoder.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/EventLogging.h		\
@@ -653,6 +654,7 @@ $(nl_public_WeaveProfiles_source_dirstem)/data-management/Current/SubscriptionCl
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/Current/SubscriptionHandler.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/Current/NotificationEngine.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/Current/Command.h \
+$(nl_public_WeaveProfiles_source_dirstem)/data-management/Current/CommandSender.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/Current/UpdateClient.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/Current/UpdateEncoder.h \
 $(nl_public_WeaveProfiles_source_dirstem)/data-management/Current/WdmManagedNamespace.h \
@@ -704,6 +706,7 @@ $(NULL)
 nl_public_WeaveProfiles_network_provisioning_header_sources = \
 $(nl_public_WeaveProfiles_source_dirstem)/network-provisioning/NetworkInfo.h         \
 $(nl_public_WeaveProfiles_source_dirstem)/network-provisioning/NetworkProvisioning.h \
+$(nl_public_WeaveProfiles_source_dirstem)/network-provisioning/WirelessRegConfig.h \
 $(NULL)
 
 nl_public_WeaveProfiles_security_header_sources = \
@@ -1008,6 +1011,7 @@ $(nl_public_WeaveDeviceLayer_source_dirstem)/ESP32/NetworkProvisioningServerImpl
 $(nl_public_WeaveDeviceLayer_source_dirstem)/ESP32/PlatformManagerImpl.h                            \
 $(nl_public_WeaveDeviceLayer_source_dirstem)/ESP32/SoftwareUpdateManagerImpl.h                      \
 $(nl_public_WeaveDeviceLayer_source_dirstem)/ESP32/SystemPlatformConfig.h                           \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/ESP32/ThreadStackManagerImpl.h                          \
 $(nl_public_WeaveDeviceLayer_source_dirstem)/ESP32/WarmPlatformConfig.h                             \
 $(nl_public_WeaveDeviceLayer_source_dirstem)/ESP32/WeaveDevicePlatformConfig.h                      \
 $(nl_public_WeaveDeviceLayer_source_dirstem)/ESP32/WeaveDevicePlatformEvent.h                       \
@@ -1039,6 +1043,32 @@ $(nl_public_WeaveDeviceLayer_source_dirstem)/nRF5/WeavePlatformConfig.h         
 $(NULL)
 
 endif # WEAVE_DEVICE_LAYER_TARGET_NRF5
+
+if WEAVE_DEVICE_LAYER_TARGET_EFR32
+
+nl_public_WeaveDeviceLayer_target_header_sources =                                                   \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/BLEManagerImpl.h                                  \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/gatt_db.h                                         \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/freertos_bluetooth.h                              \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/BlePlatformConfig.h                               \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/ConfigurationManagerImpl.h                        \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/ConnectivityManagerImpl.h                         \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/efr32-weave-mbedtls-config.h                      \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/EFR32Config.h                                     \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/GroupKeyStoreImpl.h                               \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/InetPlatformConfig.h                              \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/NetworkProvisioningServerImpl.h                   \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/PlatformManagerImpl.h                             \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/SoftwareUpdateManagerImpl.h                       \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/SystemPlatformConfig.h                            \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/ThreadStackManagerImpl.h                          \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/WarmPlatformConfig.h                              \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/WeaveDevicePlatformConfig.h                       \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/WeaveDevicePlatformEvent.h                        \
+$(nl_public_WeaveDeviceLayer_source_dirstem)/EFR32/WeavePlatformConfig.h                             \
+$(NULL)
+
+endif # WEAVE_DEVICE_LAYER_TARGET_EFR32
 
 if CONFIG_DEVICE_LAYER
 

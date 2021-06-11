@@ -64,7 +64,10 @@ WiFiSecurityType_WPA2MixedPersonal          = 5
 WiFiSecurityType_WPAEnterprise              = 6
 WiFiSecurityType_WPA2Enterprise             = 7
 WiFiSecurityType_WPA2MixedEnterprise        = 8
-
+WiFiSecurityType_WPA3Personal               = 9
+WiFiSecurityType_WPA3MixedPersonal          = 10
+WiFiSecurityType_WPA3Enterprise             = 11
+WiFiSecurityType_WPA3MixedEnterprise        = 12
 ThreadPANId_NotSpecified                    = 0xFFFFFFFF
 
 ThreadChannel_NotSpecified                  = 0xFF
@@ -247,6 +250,20 @@ class DeviceDescriptor:
     def IsRendezvousWiFiESSIDSuffix(self):
         return (self.Flags & DeviceDescriptorFlag_IsRendezvousWiFiESSIDSuffix) != 0
 
+class WirelessRegConfig:
+    def __init__(self, regDomain=None, opLocation=None, supportedRegDomains=None):
+        self.RegDomain = regDomain
+        self.OpLocation = opLocation
+        self.SupportedRegDomains = supportedRegDomains
+
+    def Print(self, prefix=""):
+        if self.RegDomain != None:
+            print("%sRegulatory Domain: %s%s" % (prefix, self.RegDomain, ' (world wide)' if self.RegDomain == '00' else ''))
+        if self.OpLocation != None:
+            print("%sOperating Location: %s" % (prefix, OperatingLocationToString(self.OpLocation)))
+        if self.SupportedRegDomains != None:
+            print("%sSupported Regulatory Domains: %s" % (prefix, ','.join(self.SupportedRegDomains)))
+
 class _IdentifyDeviceCriteriaStruct(Structure):
     _fields_ = [
         ("TargetFabricId",  c_uint64),
@@ -328,7 +345,7 @@ class _DeviceDescriptorStruct(Structure):
         ('Primary802154MACAddress', c_ubyte * 8),   # MAC address for primary 802.15.4 interface (big-endian, all zeros = not present)
         ('PrimaryWiFiMACAddress', c_ubyte * 6),     # MAC address for primary WiFi interface (big-endian, all zeros = not present)
         ('SerialNumber', c_char * 33),              # Serial number of device (nul terminated, 0 length = not present)
-        ('SoftwareVersion', c_char * 33),           # Version of software running on the device (nul terminated, 0 length = not present)
+        ('SoftwareVersion', c_char * 129),           # Version of software running on the device (nul terminated, 0 length = not present)
         ('RendezvousWiFiESSID', c_char * 33),       # ESSID for pairing WiFi network (nul terminated, 0 length = not present)
         ('PairingCode', c_char * 17),               # Device pairing code (nul terminated, 0 length = not present)
         ('PairingCompatibilityVersionMajor', c_uint16), # Pairing software compatibility major version
@@ -357,6 +374,49 @@ class _DeviceDescriptorStruct(Structure):
             deviceFeatures = self.DeviceFeatures,
             flags = self.Flags)
 
+class _WirelessRegDomain(Structure):
+    _fields_ = [
+        ('Code', c_char * 2),                        # Wireless regulatory domain code (exactly 2 characters, non-null terminated)
+    ]
+    
+    def __str__(self, *args, **kwargs):
+        return ''.join(WeaveUtility.CStringToString(self.Code))
+    
+    @classmethod
+    def fromStr(cls, val):
+        regDomainStruct = cls()
+        if val != None:
+            if len(val) != 2:
+                raise ValueError('Invalid wireless regulatory domain code: ' + val)
+            regDomainStruct.Code = WeaveUtility.StringToCString(val)
+        else:
+            regDomainStruct.Code = b'\0\0'
+        return regDomainStruct
+
+class _WirelessRegConfigStruct(Structure):
+    _fields_ = [
+        ('SupportedRegDomains', POINTER(_WirelessRegDomain)),   # Array of _WirelessRegDomain structures
+        ('NumSupportedRegDomains', c_uint16),                   # Length of SupportedRegDomains array
+        ('RegDomain', _WirelessRegDomain),                      # Selected wireless regulatory domain
+        ('OpLocation', c_ubyte),                                # Selected operating location
+    ]
+
+    def toWirelessRegConfig(self):
+        return WirelessRegConfig(
+            regDomain = str(self.RegDomain) if self.RegDomain.Code[0] != 0 else None,
+            opLocation = self.OpLocation if self.OpLocation != 0xFF else None,
+            supportedRegDomains = [ str(self.SupportedRegDomains[i]) for i in range(0, self.NumSupportedRegDomains) ]
+        )
+
+    @classmethod
+    def fromWirelessRegConfig(cls, regConfig):
+        regConfigStruct = cls()
+        regConfigStruct.SupportedRegDomains = POINTER(_WirelessRegDomain)()
+        regConfigStruct.NumSupportedRegDomains = 0
+        regConfigStruct.RegDomain = _WirelessRegDomain.fromStr(regConfig.RegDomain)
+        regConfigStruct.OpLocation = regConfig.OpLocation if regConfig.OpLocation != None else 0
+        return regConfigStruct
+
 _CompleteFunct                              = CFUNCTYPE(None, c_void_p, c_void_p)
 _IdentifyDeviceCompleteFunct                = CFUNCTYPE(None, c_void_p, c_void_p, POINTER(_DeviceDescriptorStruct))
 _PairTokenCompleteFunct                     = CFUNCTYPE(None, c_void_p, c_void_p, c_void_p, c_uint32)
@@ -373,6 +433,7 @@ _WriteBleCharacteristicFunct                = CFUNCTYPE(c_bool, c_void_p, c_void
 _SubscribeBleCharacteristicFunct            = CFUNCTYPE(c_bool, c_void_p, c_void_p, c_void_p, c_bool)
 _CloseBleFunct                              = CFUNCTYPE(c_bool, c_void_p)
 _DeviceEnumerationResponseFunct             = CFUNCTYPE(None, c_void_p, POINTER(_DeviceDescriptorStruct), c_char_p)
+_GetWirelessRegulatoryConfigCompleteFunct   = CFUNCTYPE(None, c_void_p, c_void_p, POINTER(_WirelessRegConfigStruct))
 
 # This is a fix for WEAV-429. Jay Logue recommends revisiting this at a later
 # date to allow for truely multiple instances so this is temporary.
@@ -866,6 +927,23 @@ class WeaveDeviceManager(object):
             lambda: self._dmLib.nl_Weave_DeviceManager_SetRendezvousMode(self.devMgr, modeFlags, self._weaveStack.cbHandleComplete, self._weaveStack.cbHandleError)
         )
 
+    def GetWirelessRegulatoryConfig(self):
+        def HandleComplete(devMgr, reqState, regConfigPtr):
+            self._weaveStack.callbackRes = regConfigPtr[0].toWirelessRegConfig()
+            self._weaveStack.completeEvent.set()
+
+        cbHandleComplete = _GetWirelessRegulatoryConfigCompleteFunct(HandleComplete)
+
+        return self._weaveStack.CallAsync(
+            lambda: self._dmLib.nl_Weave_DeviceManager_GetWirelessRegulatoryConfig(self.devMgr, cbHandleComplete, self._weaveStack.cbHandleError)
+        )
+
+    def SetWirelessRegulatoryConfig(self, regConfig):
+        regConfigStruct = _WirelessRegConfigStruct.fromWirelessRegConfig(regConfig)
+        self._weaveStack.CallAsync(
+            lambda: self._dmLib.nl_Weave_DeviceManager_SetWirelessRegulatoryConfig(self.devMgr, regConfigStruct, self._weaveStack.cbHandleComplete, self._weaveStack.cbHandleError)
+        )
+
     def GetLastNetworkProvisioningResult(self):
         self._weaveStack.CallAsync(
             lambda: self._dmLib.nl_Weave_DeviceManager_GetLastNetworkProvisioningResult(self.devMgr, self._weaveStack.cbHandleComplete, self._weaveStack.cbHandleError)
@@ -1149,8 +1227,14 @@ class WeaveDeviceManager(object):
             self._dmLib.nl_Weave_DeviceManager_GetLastNetworkProvisioningResult.argtypes = [ c_void_p, _CompleteFunct, _ErrorFunct ]
             self._dmLib.nl_Weave_DeviceManager_GetLastNetworkProvisioningResult.restype = c_uint32
 
-            self._dmLib.nl_Weave_DeviceManager_CreateFabric.argtypes = [ c_void_p, _CompleteFunct, _ErrorFunct ]
-            self._dmLib.nl_Weave_DeviceManager_CreateFabric.restype = c_uint32
+            self._dmLib.nl_Weave_DeviceManager_GetWirelessRegulatoryConfig.argtypes = [ c_void_p, _GetWirelessRegulatoryConfigCompleteFunct, _ErrorFunct ]
+            self._dmLib.nl_Weave_DeviceManager_AddNetwork.restype = c_uint32
+
+            self._dmLib.nl_Weave_DeviceManager_SetWirelessRegulatoryConfig.argtypes = [ c_void_p, POINTER(_WirelessRegConfigStruct), _CompleteFunct, _ErrorFunct ]
+            self._dmLib.nl_Weave_DeviceManager_AddNetwork.restype = c_uint32
+
+            self._dmLib.nl_Weave_DeviceManager_GetLastNetworkProvisioningResult.argtypes = [ c_void_p, _CompleteFunct, _ErrorFunct ]
+            self._dmLib.nl_Weave_DeviceManager_GetLastNetworkProvisioningResult.restype = c_uint32
 
             self._dmLib.nl_Weave_DeviceManager_LeaveFabric.argtypes = [ c_void_p, _CompleteFunct, _ErrorFunct ]
             self._dmLib.nl_Weave_DeviceManager_LeaveFabric.restype = c_uint32
@@ -1286,6 +1370,14 @@ def WiFiSecurityTypeToString(val):
         return "WPA2Enterprise"
     if (val == WiFiSecurityType_WPA2MixedEnterprise):
         return "WPA2MixedEnterprise"
+    if (val == WiFiSecurityType_WPA3Personal):
+        return "WPA3"
+    if (val == WiFiSecurityType_WPA3MixedPersonal):
+        return "WPA3Mixed"
+    if (val == WiFiSecurityType_WPA3Enterprise):
+        return "WPA3Enterprise"
+    if (val == WiFiSecurityType_WPA3MixedEnterprise):
+        return "WPA3MixedEnterprise"
     if (val != None):
         return "Unknown (" + str(val)+ ")"
     return None
@@ -1300,14 +1392,22 @@ def ParseSecurityType(val):
         return WiFiSecurityType_WPAPersonal
     if (val == 'wpa2' or val == 'wpa2personal' or val == 'wpa2-personal'):
         return WiFiSecurityType_WPA2Personal
+    if (val == 'wpa3' or val == 'wpa3personal' or val == 'wpa3-personal'):
+        return WiFiSecurityType_WPA3Personal
     if (val == 'wpa2mixed' or val == 'wpa2-mixed' or val == 'wpa2mixedpersonal' or val == 'wpa2-mixed-personal'):
         return WiFiSecurityType_WPA2MixedPersonal
+    if (val == 'wpa3mixed' or val == 'wpa3-mixed' or val == 'wpa3mixedpersonal' or val == 'wpa3-mixed-personal'):
+        return WiFiSecurityType_WPA3MixedPersonal
     if (val == 'wpaenterprise' or val == 'wpa-enterprise'):
         return WiFiSecurityType_WPAEnterprise
     if (val == 'wpa2enterprise' or val == 'wpa2-enterprise'):
         return WiFiSecurityType_WPA2Enterprise
+    if (val == 'wpa3enterprise' or val == 'wpa3-enterprise'):
+        return WiFiSecurityType_WPA3Enterprise
     if (val == 'wpa2mixedenterprise' or val == 'wpa2-mixed-enterprise'):
         return WiFiSecurityType_WPA2MixedEnterprise
+    if (val == 'wpa3mixedenterprise' or val == 'wpa3-mixed-enterprise'):
+        return WiFiSecurityType_WPA3MixedEnterprise
     raise Exception("Invalid Wifi security type: " + str(val))
 
 def DeviceFeatureToString(val):
@@ -1316,3 +1416,23 @@ def DeviceFeatureToString(val):
     if (val == DeviceFeature_LinePowered):
         return "LinePowered"
     return "0x%08X" % (val)
+
+def OperatingLocationToString(val):
+    if val == 1:
+        return 'unknown'
+    if val == 2:
+        return 'indoors'
+    if val == 3:
+        return 'outdoors'
+    raise Exception("Invalid operating location: " + str(val))
+
+def ParseOperatingLocation(val):
+    val = val.lower()
+    if val == 'unknown':
+        return 1
+    if val == 'indoors':
+        return 2
+    if val == 'outdoors':
+        return 3
+    raise Exception("Invalid operating location: " + str(val))
+
