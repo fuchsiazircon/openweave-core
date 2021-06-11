@@ -30,6 +30,7 @@
 
 #include "esp_event.h"
 #include "esp_wifi.h"
+#include "esp_system.h"
 
 #include <lwip/ip_addr.h>
 #include <lwip/netif.h>
@@ -56,6 +57,10 @@
 #include <nest/trait/network/TelemetryNetworkWifiTrait.h>
 #endif
 
+#if WEAVE_DEVICE_CONFIG_ENABLE_THREAD
+#include <Weave/DeviceLayer/internal/GenericConnectivityManagerImpl_Thread.ipp>
+#endif
+
 using namespace ::nl;
 using namespace ::nl::Weave;
 using namespace ::nl::Weave::TLV;
@@ -78,7 +83,11 @@ ConnectivityManager::WiFiStationMode ConnectivityManagerImpl::_GetWiFiStationMod
     if (mWiFiStationMode != kWiFiStationMode_ApplicationControlled)
     {
         bool autoConnect;
-        mWiFiStationMode = (esp_wifi_get_auto_connect(&autoConnect) == ESP_OK && autoConnect)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+        WEAVE_ERROR err = esp_wifi_get_auto_connect(&autoConnect);
+#pragma GCC diagnostic pop
+        mWiFiStationMode = (err == ESP_OK && autoConnect)
                 ? kWiFiStationMode_Enabled
                 : kWiFiStationMode_Disabled;
     }
@@ -99,7 +108,10 @@ WEAVE_ERROR ConnectivityManagerImpl::_SetWiFiStationMode(WiFiStationMode val)
     if (val != kWiFiStationMode_ApplicationControlled)
     {
         bool autoConnect = (val == kWiFiStationMode_Enabled);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
         err = esp_wifi_set_auto_connect(autoConnect);
+#pragma GCC diagnostic pop
         SuccessOrExit(err);
 
         SystemLayer.ScheduleWork(DriveStationState, NULL);
@@ -390,6 +402,10 @@ WEAVE_ERROR ConnectivityManagerImpl::_Init()
     mWiFiAPIdleTimeoutMS = WEAVE_DEVICE_CONFIG_WIFI_AP_IDLE_TIMEOUT;
     mFlags = 0;
 
+#if WEAVE_DEVICE_CONFIG_ENABLE_THREAD
+    GenericConnectivityManagerImpl_Thread<ConnectivityManagerImpl>::_Init();
+#endif 
+
     // Initialize the Weave Addressing and Routing Module.
     err = Warm::Init(FabricState);
     SuccessOrExit(err);
@@ -547,6 +563,10 @@ void ConnectivityManagerImpl::_OnPlatformEvent(const WeaveDeviceEvent * event)
     }
 
 #endif // !WEAVE_DEVICE_CONFIG_DISABLE_ACCOUNT_PAIRING
+
+#if WEAVE_DEVICE_CONFIG_ENABLE_THREAD
+    GenericConnectivityManagerImpl_Thread<ConnectivityManagerImpl>::_OnPlatformEvent(event);
+#endif // WEAVE_DEVICE_CONFIG_ENABLE_THREAD
 }
 
 void ConnectivityManagerImpl::_OnWiFiScanDone()
@@ -934,8 +954,13 @@ void ConnectivityManagerImpl::UpdateInternetConnectivityState(void)
         if (netif != NULL && netif_is_up(netif) && netif_is_link_up(netif))
         {
             // Check if a DNS server is currently configured.  If so...
+#if ESP_IDF_VERSION_MAJOR > 3 || (ESP_IDF_VERSION_MAJOR == 3 && ESP_IDF_VERSION_MINOR >= 3)
+            const ip_addr_t* dnsServerAddr = dns_getserver(0);
+            if (!ip_addr_isany_val(*dnsServerAddr))
+#else
             ip_addr_t dnsServerAddr = dns_getserver(0);
             if (!ip_addr_isany_val(dnsServerAddr))
+#endif
             {
                 // If the station interface has been assigned an IPv4 address, and has
                 // an IPv4 gateway, then presume that the device has IPv4 Internet

@@ -30,9 +30,9 @@ config("fuchsia") {
     # Should be removable when WARM thread routing is enabled.
     "-Wno-unused-const-variable",
     "-Wno-unused-function",
-
     "-Wno-conversion",
     "-Wno-implicit-fallthrough",
+    "-Wno-sign-compare",
   ]
 }
 
@@ -371,6 +371,7 @@ openweave_headers("WeaveProfiles_data_management") {
     "ClientDataManager.h",
     "ClientNotifier.h",
     "Command.h",
+    "CommandSender.h",
     "DMClient.h",
     "DMConstants.h",
     "DMPublisher.h",
@@ -425,6 +426,7 @@ openweave_headers("WeaveProfiles_data_management_current") {
   dest_dirstem = "Weave/Profiles/data-management/Current"
   sources = [
     "Command.h",
+    "CommandSender.h",
     "DataManagement.h",
     "EventLogging.h",
     "EventLoggingTags.h",

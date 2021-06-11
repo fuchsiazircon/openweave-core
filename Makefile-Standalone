@@ -1,4 +1,5 @@
 #
+#    Copyright (c) Project openweave-core Authors
 #    Copyright (c) 2014-2017 Nest Labs, Inc.
 #    All rights reserved.
 #
@@ -38,6 +39,7 @@ USE_LWIP                       ?= 0
 NO_OPENSSL                     ?= 0
 BLUEZ                          ?= 0
 USE_FUZZING                    ?= 0
+TESTS                          ?= 1
 
 HOSTOS                          = $(shell uname -s |tr [:upper:] [:lower:])
 ARCH                            = $(shell uname -m |tr [:upper:] [:lower:])
@@ -239,6 +241,13 @@ else
 configure_OPTIONS              +=
 endif
 
+# Disable tests generation
+ifeq ($(TESTS),0)
+configure_OPTIONS              += --disable-tests
+else
+configure_OPTIONS              +=
+endif
+
 # If the user has asserted USE_LWIP, alter the configuration and
 # target tuple to use LwIP rather than the expected BSD sockets.
 
@@ -311,7 +320,7 @@ AMFILES = src/system/SystemLayer.am			\
 #
 define configure-target
 $(ECHO) "  CONFIG   $(1)..."
-(cd $(BuildPath)/$(1) && $(AbsTopSourceDir)/configure \
+(cd $(BuildPath)/$(1) && $(AbsTopSourceDir)/configure -C \
 INSTALL="$(INSTALL) $(INSTALLFLAGS)" \
 --prefix=/ \
 --exec-prefix=/$(1) \
@@ -559,5 +568,7 @@ command line or in the environment:
                           default location to the Happy tool.  When set to any
                           other value, the value is treated as the location of
                           the Happy tool.
+
+  TESTS=[1|0]             Enable/disable tests (default: '$(TESTS)').
 
 endef
