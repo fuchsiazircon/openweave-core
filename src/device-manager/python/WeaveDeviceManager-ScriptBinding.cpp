@@ -29,6 +29,7 @@
 #include <errno.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <sys/time.h>
 
 #include <SystemLayer/SystemLayer.h>
 #include <SystemLayer/SystemError.h>
@@ -69,6 +70,7 @@ using DeviceDescription::IdentifyDeviceCriteria;
 extern "C" {
 typedef void * (*GetBleEventCBFunct)(void);
 typedef void (*ConstructBytesArrayFunct)(const uint8_t *dataBuf, uint32_t dataLen);
+typedef void (*LogMessageFunct)(uint64_t time, uint64_t timeUS, const char *moduleName, uint8_t category, const char *msg);
 }
 
 enum BleEventType
@@ -219,6 +221,8 @@ extern "C" {
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_DeviceManager_TestNetworkConnectivity(WeaveDeviceManager *devMgr, uint32_t networkId, CompleteFunct onComplete, ErrorFunct onError);
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_DeviceManager_GetRendezvousMode(WeaveDeviceManager *devMgr, GetRendezvousModeCompleteFunct onComplete, ErrorFunct onError);
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_DeviceManager_SetRendezvousMode(WeaveDeviceManager *devMgr, uint16_t modeFlags, CompleteFunct onComplete, ErrorFunct onError);
+    NL_DLL_EXPORT WEAVE_ERROR nl_Weave_DeviceManager_GetWirelessRegulatoryConfig(WeaveDeviceManager *devMgr, GetWirelessRegulatoryConfigCompleteFunct onComplete, ErrorFunct onError);
+    NL_DLL_EXPORT WEAVE_ERROR nl_Weave_DeviceManager_SetWirelessRegulatoryConfig(WeaveDeviceManager *devMgr, const WirelessRegConfig *regConfig, CompleteFunct onComplete, ErrorFunct onError);
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_DeviceManager_GetLastNetworkProvisioningResult(WeaveDeviceManager *devMgr, CompleteFunct onComplete, ErrorFunct onError);
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_DeviceManager_CreateFabric(WeaveDeviceManager *devMgr, CompleteFunct onComplete, ErrorFunct onError);
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_DeviceManager_LeaveFabric(WeaveDeviceManager *devMgr, CompleteFunct onComplete, ErrorFunct onError);
@@ -255,6 +259,7 @@ extern "C" {
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_Stack_Shutdown();
     NL_DLL_EXPORT const char *nl_Weave_Stack_ErrorToString(WEAVE_ERROR err);
     NL_DLL_EXPORT const char *nl_Weave_Stack_StatusReportToString(uint32_t profileId, uint16_t statusCode);
+    NL_DLL_EXPORT void nl_Weave_Stack_SetLogFunct(LogMessageFunct logFunct);
 #if WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_WdmClient_Init();
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_WdmClient_Shutdown();
@@ -262,14 +267,17 @@ extern "C" {
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_WdmClient_DeleteWdmClient(WdmClient *wdmClient);
     NL_DLL_EXPORT void nl_Weave_WdmClient_SetNodeId(WdmClient *wdmClient, uint64_t aNodeId);
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_WdmClient_NewDataSink(WdmClient *wdmClient, const ResourceIdentifier *resourceIdentifier, uint32_t aProfileId, uint64_t aInstanceId, const char * apPath, GenericTraitUpdatableDataSink ** outGenericTraitUpdatableDataSink);
-    NL_DLL_EXPORT WEAVE_ERROR nl_Weave_WdmClient_FlushUpdate(WdmClient *wdmClient, DMCompleteFunct onComplete, DMErrorFunct onError);
+    NL_DLL_EXPORT WEAVE_ERROR nl_Weave_WdmClient_FlushUpdate(WdmClient *wdmClient, DMFlushUpdateCompleteFunct onComplete, DMErrorFunct onError);
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_WdmClient_RefreshData(WdmClient *wdmClient, DMCompleteFunct onComplete, DMErrorFunct onError);
+    NL_DLL_EXPORT WEAVE_ERROR nl_Weave_WdmClient_FetchEvents(WdmClient *wdmClient, DMCompleteFunct onComplete, DMErrorFunct onError, uint32_t aTimeoutSec);
+    NL_DLL_EXPORT WEAVE_ERROR nl_Weave_WdmClient_GetEvents(WdmClient *wdmClient, ConstructBytesArrayFunct aCallback);
 
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_GenericTraitUpdatableDataSink_Clear(GenericTraitUpdatableDataSink * apGenericTraitUpdatableDataSink);
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_GenericTraitUpdatableDataSink_RefreshData(GenericTraitUpdatableDataSink * apGenericTraitUpdatableDataSink, DMCompleteFunct onComplete, DMErrorFunct onError);
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_GenericTraitUpdatableDataSink_SetTLVBytes(GenericTraitUpdatableDataSink * apGenericTraitUpdatableDataSink, const char * apPath, const uint8_t * dataBuf, size_t dataLen, bool aIsConditional);
     NL_DLL_EXPORT WEAVE_ERROR nl_Weave_GenericTraitUpdatableDataSink_GetTLVBytes(GenericTraitUpdatableDataSink * apGenericTraitUpdatableDataSink, const char * apPath, ConstructBytesArrayFunct aCallback);
     NL_DLL_EXPORT uint64_t nl_Weave_GenericTraitUpdatableDataSink_GetVersion(GenericTraitUpdatableDataSink * apGenericTraitUpdatableDataSink);
+    NL_DLL_EXPORT WEAVE_ERROR nl_Weave_GenericTraitUpdatableDataSink_DeleteData(GenericTraitUpdatableDataSink * apGenericTraitUpdatableDataSink, const char * apPath);
 #endif // WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
 }
 
@@ -900,6 +908,16 @@ WEAVE_ERROR nl_Weave_DeviceManager_SetRendezvousMode(WeaveDeviceManager *devMgr,
     return devMgr->SetRendezvousMode(modeFlags, NULL, onComplete, onError);
 }
 
+WEAVE_ERROR nl_Weave_DeviceManager_GetWirelessRegulatoryConfig(WeaveDeviceManager *devMgr, GetWirelessRegulatoryConfigCompleteFunct onComplete, ErrorFunct onError)
+{
+    return devMgr->GetWirelessRegulatoryConfig(NULL, onComplete, onError);
+}
+
+WEAVE_ERROR nl_Weave_DeviceManager_SetWirelessRegulatoryConfig(WeaveDeviceManager *devMgr, const WirelessRegConfig *regConfig, CompleteFunct onComplete, ErrorFunct onError)
+{
+    return devMgr->SetWirelessRegulatoryConfig(regConfig, NULL, onComplete, onError);
+}
+
 WEAVE_ERROR nl_Weave_DeviceManager_GetLastNetworkProvisioningResult(WeaveDeviceManager *devMgr, CompleteFunct onComplete, ErrorFunct onError)
 {
     return devMgr->GetLastNetworkProvisioningResult(NULL, onComplete, onError);
@@ -1060,12 +1078,18 @@ const char *nl_Weave_DeviceManager_StatusReportToString(uint32_t profileId, uint
 
 uint8_t nl_Weave_DeviceManager_GetLogFilter()
 {
+#if _WEAVE_USE_LOGGING
     return nl::Weave::Logging::GetLogFilter();
+#else
+    return nl::Weave::Logging::kLogCategory_None;
+#endif
 }
 
 void nl_Weave_DeviceManager_SetLogFilter(uint8_t category)
 {
+#if _WEAVE_USE_LOGGING
     nl::Weave::Logging::SetLogFilter(category);
+#endif
 }
 
 WEAVE_ERROR nl_Weave_Stack_Init()
@@ -1150,14 +1174,24 @@ WEAVE_ERROR nl_Weave_Stack_Init()
     SuccessOrExit(err);
 
     FabricState.FabricId = 0; // Not a member of any fabric
-    FabricState.LocalNodeId = 1; // TODO: TEMPORARY HACK -- use a different default node id to avoid conflict with the mock device.
+
+    // Generate a unique node id for local Weave stack.
+    err = GenerateWeaveNodeId(FabricState.LocalNodeId);
+    SuccessOrExit(err);
 
     // Initialize the WeaveMessageLayer object.
     initContext.systemLayer = &sSystemLayer;
     initContext.inet = &Inet;
     initContext.fabricState = &FabricState;
     initContext.listenTCP = false;
+#if WEAVE_CONFIG_DEVICE_MGR_DEMAND_ENABLE_UDP
+    initContext.listenUDP = false;
+#else
     initContext.listenUDP = true;
+#endif
+#if WEAVE_CONFIG_ENABLE_EPHEMERAL_UDP_PORT
+    initContext.enableEphemeralUDPPort = true;
+#endif
 
     err = MessageLayer.Init(&initContext);
     SuccessOrExit(err);
@@ -1195,13 +1229,92 @@ WEAVE_ERROR nl_Weave_Stack_Shutdown()
 
 const char *nl_Weave_Stack_ErrorToString(WEAVE_ERROR err)
 {
-        return nl::ErrorStr(err);
+    return nl::ErrorStr(err);
 }
 
 const char *nl_Weave_Stack_StatusReportToString(uint32_t profileId, uint16_t statusCode)
 {
     return nl::StatusReportStr(profileId, statusCode);
 }
+
+#if _WEAVE_USE_LOGGING && WEAVE_LOG_ENABLE_DYNAMIC_LOGING_FUNCTION
+
+// A pointer to the python logging function.
+static LogMessageFunct sLogMessageFunct = NULL;
+
+// This function is called by the Weave logging code whenever a developer message
+// is logged.  It serves as glue to adapt the logging arguments to what is expected
+// by the python code.
+// NOTE that this function MUST be thread-safe.
+static void LogMessageToPython(uint8_t module, uint8_t category, const char *msg, va_list ap)
+{
+    if (IsCategoryEnabled(category))
+    {
+        // Capture the timestamp of the log message.
+        struct timeval tv;
+        gettimeofday(&tv, NULL);
+
+        // Get the module name
+        char moduleName[nlWeaveLoggingModuleNameLen + 1];
+        ::nl::Weave::Logging::GetModuleName(moduleName, module);
+
+        // Format the log message into a dynamic memory buffer, growing the
+        // buffer as needed to fit the message.
+        char * msgBuf = NULL;
+        size_t msgBufSize = 0;
+        size_t msgSize = 0;
+        constexpr size_t kInitialBufSize = 120;
+        do
+        {
+            va_list apCopy;
+            va_copy(apCopy, ap);
+
+            msgBufSize = max(msgSize+1, kInitialBufSize);
+            msgBuf = (char *)realloc(msgBuf, msgBufSize);
+            if (msgBuf == NULL)
+            {
+                return;
+            }
+
+            int res = vsnprintf(msgBuf, msgBufSize, msg, apCopy);
+            if (res < 0)
+            {
+                return;
+            }
+            msgSize = (size_t)res;
+
+            va_end(apCopy);
+        } while (msgSize >= msgBufSize);
+
+        // Call the configured python logging function.
+        sLogMessageFunct((int64_t)tv.tv_sec, (int64_t)tv.tv_usec, moduleName, category, msgBuf);
+
+        // Release the message buffer.
+        free(msgBuf);
+    }
+}
+
+void nl_Weave_Stack_SetLogFunct(LogMessageFunct logFunct)
+{
+    if (logFunct != NULL)
+    {
+        sLogMessageFunct = logFunct;
+        ::nl::Weave::Logging::SetLogFunct(LogMessageToPython);
+    }
+    else
+    {
+        sLogMessageFunct = NULL;
+        ::nl::Weave::Logging::SetLogFunct(NULL);
+    }
+}
+
+#else // WEAVE_LOG_ENABLE_DYNAMIC_LOGING_FUNCTION
+
+void nl_Weave_Stack_SetLogFunct(LogMessageFunct logFunct)
+{
+}
+
+#endif // WEAVE_LOG_ENABLE_DYNAMIC_LOGING_FUNCTION
 
 #if WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
 static void EngineEventCallback(void * const aAppState,
@@ -1260,7 +1373,7 @@ static void BindingEventCallback (void * const apAppState, const nl::Weave::Bind
 
         case nl::Weave::Binding::kEvent_DefaultCheck:
             WeaveLogDetail(DeviceManager, "kEvent_DefaultCheck");
-            // fall through
+            [[fallthrough]];
         default:
             nl::Weave::Binding::DefaultEventHandler(apAppState, aEvent, aInParam, aOutParam);
     }
@@ -1320,7 +1433,7 @@ WEAVE_ERROR nl_Weave_WdmClient_NewDataSink(WdmClient *wdmClient, const ResourceI
     return err;
 }
 
-WEAVE_ERROR nl_Weave_WdmClient_FlushUpdate(WdmClient *wdmClient, DMCompleteFunct onComplete, DMErrorFunct onError)
+WEAVE_ERROR nl_Weave_WdmClient_FlushUpdate(WdmClient *wdmClient, DMFlushUpdateCompleteFunct onComplete, DMErrorFunct onError)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     err = wdmClient->FlushUpdate(NULL, onComplete, onError);
@@ -1331,6 +1444,27 @@ WEAVE_ERROR nl_Weave_WdmClient_RefreshData(WdmClient *wdmClient, DMCompleteFunct
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     err = wdmClient->RefreshData(NULL, onComplete, onError, NULL);
+    return err;
+}
+
+WEAVE_ERROR nl_Weave_WdmClient_FetchEvents(WdmClient *wdmClient, DMCompleteFunct onComplete, DMErrorFunct onError, uint32_t aTimeoutSec)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    wdmClient->SetEventFetchingTimeout(aTimeoutSec);
+    err = wdmClient->RefreshData(NULL, onComplete, onError, NULL, true);
+    return err;
+}
+
+WEAVE_ERROR nl_Weave_WdmClient_GetEvents(WdmClient *wdmClient, ConstructBytesArrayFunct aCallback)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    BytesData bytesData;
+    err = wdmClient->GetEvents(&bytesData);
+    SuccessOrExit(err);
+    aCallback(bytesData.mpDataBuf, bytesData.mDataLen);
+    bytesData.Clear();
+
+exit:
     return err;
 }
 
@@ -1378,6 +1512,11 @@ uint64_t nl_Weave_GenericTraitUpdatableDataSink_GetVersion(GenericTraitUpdatable
 {
     uint64_t version = apGenericTraitUpdatableDataSink->GetVersion();
     return version;
+}
+
+WEAVE_ERROR nl_Weave_GenericTraitUpdatableDataSink_DeleteData(GenericTraitUpdatableDataSink * apGenericTraitUpdatableDataSink, const char * apPath)
+{
+    return apGenericTraitUpdatableDataSink->DeleteData(apPath);
 }
 
 namespace nl {

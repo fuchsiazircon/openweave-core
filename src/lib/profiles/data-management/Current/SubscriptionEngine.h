@@ -300,7 +300,33 @@ public:
                           const TraitCatalogBase<TraitDataSink> * const apCatalog,
                           const uint32_t aInactivityTimeoutDuringSubscribingMsec, IWeaveWDMMutex * aUpdateMutex);
 
+#if WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
+    /**
+     * @brief This is the default event handler to be called by application layer for any ignored or unrecognized event
+     *
+     * @param[in]  appClient        A pointer to pointer for the new subscription client object
+     * @param[in]  apBinding        A pointer to Binding to be used for this subscription client
+     * @param[in]  apAppState       A pointer to application layer supplied state object
+     * @param[in]  aEventCallback   A function pointer for event call back
+     * @param[in]  apCatalog        A pointer to data sink catalog object
+     * @param[in]  aTimeoutMsecBeforeSubscribeResponse    Max number of milliseconds before subscribe
+     *                                                    response must be received after subscribe request is sent
+     * @param[in]  reader           A reference to TLVReader to load subscription client
+     */
+    WEAVE_ERROR NewClientFromPersistedState(SubscriptionClient ** const appClient, Binding * const apBinding, void * const apAppState,
+                                            SubscriptionClient::EventCallback const aEventCallback,
+                                            const TraitCatalogBase<TraitDataSink> * const apCatalog,
+                                            const uint32_t aInactivityTimeoutDuringSubscribingMsec, TLVReader & reader);
+    WEAVE_ERROR SaveClient(uint64_t aPeerNodeID, TLVWriter &aWriter);
+#endif // WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
+
     WEAVE_ERROR NewSubscriptionHandler(SubscriptionHandler ** const subHandler);
+
+#if WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
+    WEAVE_ERROR NewSubscriptionHandlerFromPersistedState(Binding * const apBinding, void * const apAppState,
+                                                         SubscriptionHandler::EventCallback const aEventCallback, TLVReader & reader);
+    WEAVE_ERROR SaveSubscriptionHandler(uint64_t aPeerNodeID, TLVWriter &aWriter);
+#endif // WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
 
     uint16_t GetClientId(const SubscriptionClient * const apClient) const;
 
@@ -356,6 +382,7 @@ private:
     friend class NotificationEngine;
     friend class TestTdm;
     friend class TestWdm;
+    friend class WdmUpdateServerTest;
 
     nl::Weave::WeaveExchangeManager * mExchangeMgr;
     void * mAppState;
@@ -447,13 +474,16 @@ private:
 
     static WEAVE_ERROR AllocateRightSizedBuffer(PacketBuffer *& buf, const uint32_t desiredSize, const uint32_t minSize,
                                                 uint32_t & outMaxPayloadSize);
+    static WEAVE_ERROR InitializeStatusDataHandleList(Weave::TLV::TLVReader & aReader,
+                                                      StatusDataHandleElement * apStatusDataHandleList, uint32_t & aNumDataElements,
+                                                      uint8_t * apBufEndAddr);
     static void ConstructStatusListVersionList(Weave::TLV::TLVWriter & aWriter, void * apContext);
-    static void BuildStatusDataHandleElement(PacketBuffer * pBuf, TraitDataHandle aTraitDataHandle, WEAVE_ERROR & err,
-                                             uint32_t aCurrentIndex);
+    static void UpdateStatusDataHandleElement(StatusDataHandleElement * apStatusDataHandleList, TraitDataHandle aTraitDataHandle,
+                                              WEAVE_ERROR & err, uint32_t aCurrentIndex);
     static bool IsStartingPath(StatusDataHandleElement * apStatusDataHandleList, TraitDataHandle aTraitDataHandle,
                                uint32_t aCurrentIndex);
-    static WEAVE_ERROR UpdateTraitVersions(PacketBuffer * apBuf, const TraitCatalogBase<TraitDataSource> * apCatalog,
-                                           uint32_t aNumDataElements);
+    static WEAVE_ERROR UpdateTraitVersions(StatusDataHandleElement * apStatusDataHandleList,
+                                           const TraitCatalogBase<TraitDataSource> * apCatalog, uint32_t aNumDataElements);
     static WEAVE_ERROR SendFaultyUpdateResponse(Weave::ExchangeContext * apEC);
     static WEAVE_ERROR SendUpdateResponse(Weave::ExchangeContext * apEC, uint32_t aNumDataElements,
                                           const TraitCatalogBase<TraitDataSource> * apCatalog, PacketBuffer * apBuf,
@@ -463,12 +493,17 @@ private:
                                                        const TraitCatalogBase<TraitDataSource> * apCatalog,
                                                        IUpdateRequestDataElementAccessControlDelegate & acDelegate,
                                                        bool aConditionalLoop, uint32_t aCurrentIndex, bool & aExistFailure,
-                                                       PacketBuffer * apBuf);
-    static WEAVE_ERROR ProcessUpdateRequestDataList(Weave::TLV::TLVReader & aReader, PacketBuffer * apBuf,
+                                                       StatusDataHandleElement * apStatusDataHandleList);
+    static WEAVE_ERROR ProcessUpdateRequestDataListWithConditionality(Weave::TLV::TLVReader & aReader,
+                                                                      StatusDataHandleElement * apStatusDataHandleList,
+                                                                      const TraitCatalogBase<TraitDataSource> * apCatalog,
+                                                                      IUpdateRequestDataElementAccessControlDelegate & acDelegate,
+                                                                      bool & aExistFailure, bool aConditionalLoop);
+    static WEAVE_ERROR ProcessUpdateRequestDataList(Weave::TLV::TLVReader & aReader,
+                                                    StatusDataHandleElement * apStatusDataHandleList,
                                                     const TraitCatalogBase<TraitDataSource> * apCatalog,
                                                     IUpdateRequestDataElementAccessControlDelegate & acDelegate,
-                                                    bool & aExistFailure, uint32_t & aNumDataElements, bool aConditionalLoop);
-
+                                                    bool & aExistFailure, uint32_t aNumDataElements);
     static WEAVE_ERROR ProcessUpdateRequest(Weave::ExchangeContext * apEC, Weave::TLV::TLVReader & aReader,
                                             const TraitCatalogBase<TraitDataSource> * apCatalog,
                                             IUpdateRequestDataElementAccessControlDelegate & acDelegate);
@@ -486,7 +521,7 @@ private:
         kMaxNumSubscriptionHandlers = (WDM_MAX_NUM_SUBSCRIPTION_HANDLERS),
         kMaxNumPathGroups           = (WDM_PUBLISHER_MAX_NUM_PATH_GROUPS),
         kMaxNumPropertyPathHandles  = (WDM_PUBLISHER_MAX_NUM_PROPERTY_PATH_HANDLES),
-        kMaxNumCommandObjs          = (WDM_MAX_NUM_COMMAND_OBJECTS), ///< Max number of command objects this engine can accommodate
+        kMaxNumCommandObjs          = (WDM_MAX_NUM_COMMAND_HANDLER_OBJECTS), ///< Max number of command objects this engine can accommodate
     };
 
     Command mCommandObjs[kMaxNumCommandObjs];
@@ -520,14 +555,19 @@ private:
                                           const nl::Weave::WeaveMessageInfo * aMsgInfo, uint32_t aProfileId, uint8_t aMsgType,
                                           PacketBuffer * aPayload);
 
-#if WDM_PUBLISHER_ENABLE_CUSTOM_COMMANDS
+#if WDM_PUBLISHER_ENABLE_CUSTOM_COMMAND_HANDLER
     static void OnCustomCommand(nl::Weave::ExchangeContext * aEC, const nl::Inet::IPPacketInfo * aPktInfo,
                                 const nl::Weave::WeaveMessageInfo * aMsgInfo, uint32_t aProfileId, uint8_t aMsgType,
                                 PacketBuffer * aPayload);
 
-#endif // WDM_PUBLISHER_ENABLE_CUSTOM_COMMANDS
+#endif // WDM_PUBLISHER_ENABLE_CUSTOM_COMMAND_HANDLER
 
 #endif // WDM_ENABLE_SUBSCRIPTION_PUBLISHER
+
+#if WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
+    SubscriptionClient * FindEstablishedIdleClient(const uint64_t aPeerNodeId);
+    SubscriptionHandler * FindEstablishedIdleHandler(const uint64_t aPeerNodeId);
+#endif // WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
 };
 
 }; // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)

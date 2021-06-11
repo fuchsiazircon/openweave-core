@@ -260,6 +260,28 @@ exit:
     return err;
 }
 
+#if WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
+void WeaveTunnelAgent::SetTunnelConnectionRepairInfoCallback(TunnelType tunType,
+                                                             nl::Weave::WeaveConnection::ConnectionRepairInfoGetterFunct aGetConnectionRepairInfo,
+                                                             void *repairCtxt)
+{
+    switch (tunType)
+    {
+      case kType_TunnelPrimary:
+        mPrimaryTunConnMgr.SetConnectionRepairInfoCallback(aGetConnectionRepairInfo, repairCtxt);
+        break;
+
+#if WEAVE_CONFIG_TUNNEL_FAILOVER_SUPPORTED
+      case kType_TunnelBackup:
+        mBackupTunConnMgr.SetConnectionRepairInfoCallback(aGetConnectionRepairInfo, repairCtxt);
+        break;
+#endif // WEAVE_CONFIG_TUNNEL_FAILOVER_SUPPORTED
+      default:
+        break;
+    }
+
+}
+#endif // WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
 /**
  * Set the WeaveAuthMode for the Tunnel.
  *
@@ -364,6 +386,31 @@ WeaveTunnelAgent::AgentState WeaveTunnelAgent::GetWeaveTunnelAgentState(void)
 {
     return mTunAgentState;
 }
+
+/**
+ * Get a pointer to the Weave Tunnel Connection.
+ *
+ * @return WeaveConnection pointer for an established Weave Tunnel. If tunnel is
+ *         not in the established state, a null pointer is returned.
+ *
+ */
+nl::Weave::WeaveConnection * WeaveTunnelAgent::GetPrimaryTunnelConnection(void) const
+{
+    return mPrimaryTunConnMgr.GetTunnelConnection();
+}
+
+#if WEAVE_CONFIG_PERSIST_CONNECTED_SESSION
+void WeaveTunnelAgent::SetCallbacksForPersistedTunnelConnection(WeaveTunnelConnectionMgr::PersistedSecureSessionExistsFunct aIsPersistedTunnelSessionPresent,
+                                                                WeaveTunnelConnectionMgr::LoadPersistedSessionFunct aLoadPersistedTunnelSession)
+{
+    mPrimaryTunConnMgr.SetCallbacksForPersistedTunnelConnection(aIsPersistedTunnelSessionPresent, aLoadPersistedTunnelSession);
+
+#if WEAVE_CONFIG_TUNNEL_FAILOVER_SUPPORTED
+    mBackupTunConnMgr.SetCallbacksForPersistedTunnelConnection(aIsPersistedTunnelSessionPresent, aLoadPersistedTunnelSession);
+#endif // WEAVE_CONFIG_TUNNEL_FAILOVER_SUPPORTED
+
+}
+#endif // WEAVE_CONFIG_PERSIST_CONNECTED_SESSION
 
 /**
  * Shutdown the Tunnel Agent. This tears down connection to the Service and closes the TunEndPoint
@@ -1588,9 +1635,9 @@ void WeaveTunnelAgent::SendQueuedMessages(const WeaveTunnelConnectionMgr *connMg
 /**
  * Post processing function after Tunnel has been opened.
  */
-void WeaveTunnelAgent::WeaveTunnelConnectionUp(const WeaveMessageInfo *msgInfo,
-                                               const WeaveTunnelConnectionMgr *connMgr,
-                                               const bool isRoutingRestricted)
+void WeaveTunnelAgent::WeaveTunnelUp(const WeaveMessageInfo *msgInfo,
+                                     const WeaveTunnelConnectionMgr *connMgr,
+                                     const bool isRoutingRestricted)
 {
    // Update the Weave Tunnel Agent mode on tunnel establishment.
 
@@ -1692,6 +1739,27 @@ void WeaveTunnelAgent::WeaveTunnelConnectionUp(const WeaveMessageInfo *msgInfo,
       default:
         break;
     }
+}
+
+/**
+ * Tunnel connection established notifier.
+ */
+void WeaveTunnelAgent::WeaveTunnelConnectionEstablishedNotify(const WeaveTunnelConnectionMgr *connMgr)
+{
+    if (OnServiceTunStatusNotify)
+    {
+        if (connMgr->mTunType == kType_TunnelPrimary)
+        {
+            OnServiceTunStatusNotify(WeaveTunnelConnectionMgr::kStatus_TunPrimaryConnEstablished, WEAVE_NO_ERROR, mAppContext);
+        }
+#if WEAVE_CONFIG_TUNNEL_FAILOVER_SUPPORTED
+        else if (connMgr->mTunType == kType_TunnelBackup)
+        {
+            OnServiceTunStatusNotify(WeaveTunnelConnectionMgr::kStatus_TunBackupConnEstablished, WEAVE_NO_ERROR, mAppContext);
+        }
+#endif // WEAVE_CONFIG_TUNNEL_FAILOVER_SUPPORTED
+    }
+
 }
 
 /**
