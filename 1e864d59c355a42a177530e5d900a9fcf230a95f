@@ -34,6 +34,24 @@
       "parentUuid": "8182a037_fdf267c7",
       "revId": "1e864d59c355a42a177530e5d900a9fcf230a95f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f96e193_8d2ffc50",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericConnectivityManagerImpl_Thread.ipp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2021-06-14T18:29:06Z",
+      "side": 1,
+      "message": "Agreed on some further changes we should plan for but no immediate concerns.",
+      "parentUuid": "4e228c07_7ab7e702",
+      "revId": "1e864d59c355a42a177530e5d900a9fcf230a95f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
