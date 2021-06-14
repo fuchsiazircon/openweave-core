@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8182a037_fdf267c7",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericConnectivityManagerImpl_Thread.ipp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2021-06-14T18:15:44Z",
+      "side": 1,
+      "message": "note: Just adding this to emphasize that, this change will affect thread interface and will trigger state changes in warm. We have to make sure we have the corresponding changes hooked up in warm(if any).",
+      "revId": "1e864d59c355a42a177530e5d900a9fcf230a95f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
