@@ -37,6 +37,7 @@
 #include <errno.h>
 #include <time.h>
 #include <string>
+#include <chrono>
 
 #include <Weave/Core/WeaveCore.h>
 
@@ -65,6 +66,8 @@ using namespace nl::Weave::Profiles::DataManagement;
 using namespace ::nl::Weave;
 using namespace ::nl::Weave::TLV;
 using namespace Schema::Weave::Common;
+using namespace nl::Weave::Profiles::DataManagement_Current::Event;
+using std::to_string;
 
 class GenericTraitUpdatableDataSink;
 class WdmClient;
@@ -73,6 +76,8 @@ GenericTraitUpdatableDataSink::GenericTraitUpdatableDataSink(
     const nl::Weave::Profiles::DataManagement::TraitSchemaEngine * apEngine, WdmClient * apWdmClient) :
     TraitUpdatableDataSink(apEngine)
 {
+    mpAppState  = NULL;
+    mOnError    = NULL;
     mpWdmClient = apWdmClient;
 }
 
@@ -123,7 +128,7 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::LocateTraitHandle(void * apContext,
 WEAVE_ERROR GenericTraitUpdatableDataSink::RefreshData(void * appReqState, DMCompleteFunct onComplete, DMErrorFunct onError)
 {
     ClearVersion();
-    mpWdmClient->RefreshData(appReqState, this, onComplete, onError, LocateTraitHandle);
+    mpWdmClient->RefreshData(appReqState, this, onComplete, onError, LocateTraitHandle, false);
     return WEAVE_NO_ERROR;
 }
 
@@ -255,8 +260,11 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::SetBytes(const char * apPath, const u
     writer.Init(pMsgBuf);
 
     reader.Init(dataBuf, dataLen);
-    reader.Next();
-    writer.CopyElement(AnonymousTag, reader);
+    err = reader.Next();
+    SuccessOrExit(err);
+
+    err = writer.CopyElement(AnonymousTag, reader);
+    SuccessOrExit(err);
 
     err = writer.Finalize();
     SuccessOrExit(err);
@@ -493,14 +501,13 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::GetBoolean(const char * apPath, bool 
     nl::Weave::TLV::TLVReader reader;
     PacketBuffer * pMsgBuf                = NULL;
     PropertyPathHandle propertyPathHandle = kNullPropertyPathHandle;
-    ;
     std::map<PropertyPathHandle, PacketBuffer *>::iterator it;
 
     err = GetSchemaEngine()->MapPathToHandle(apPath, propertyPathHandle);
     SuccessOrExit(err);
 
     it = mPathTlvDataMap.find(propertyPathHandle);
-    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INCORRECT_STATE);
+    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INVALID_TLV_TAG);
 
     pMsgBuf = mPathTlvDataMap[propertyPathHandle];
 
@@ -532,14 +539,13 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::GetBytes(const char * apPath, BytesDa
     nl::Weave::TLV::TLVReader reader;
     PacketBuffer * pMsgBuf                = NULL;
     PropertyPathHandle propertyPathHandle = kNullPropertyPathHandle;
-    ;
     std::map<PropertyPathHandle, PacketBuffer *>::iterator it;
 
     err = GetSchemaEngine()->MapPathToHandle(apPath, propertyPathHandle);
     SuccessOrExit(err);
 
     it = mPathTlvDataMap.find(propertyPathHandle);
-    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INCORRECT_STATE);
+    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INVALID_TLV_TAG);
 
     pMsgBuf = mPathTlvDataMap[propertyPathHandle];
 
@@ -553,8 +559,12 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::GetBytes(const char * apPath, BytesDa
     SuccessOrExit(err);
 
     apBytesData->mDataLen = reader.GetLength();
-    err                   = reader.GetDataPtr(apBytesData->mpDataBuf);
-    SuccessOrExit(err);
+    WeaveLogProgress(DataManagement, "GetBytes with length %d", apBytesData->mDataLen);
+    if (apBytesData->mDataLen != 0)
+    {
+        err = reader.GetDataPtr(apBytesData->mpDataBuf);
+        SuccessOrExit(err);
+    }
 
 exit:
     WeaveLogFunctError(err);
@@ -572,7 +582,7 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::GetTLVBytes(const char * apPath, Byte
     PacketBuffer * pMsgBuf = PacketBuffer::New();
     VerifyOrExit(NULL != pMsgBuf, err = WEAVE_ERROR_NO_MEMORY);
 
-    VerifyOrExit(NULL != apBytesData, err = WEAVE_ERROR_INCORRECT_STATE);
+    VerifyOrExit(NULL != apBytesData, err = WEAVE_ERROR_INVALID_ARGUMENT);
 
     err = GetSchemaEngine()->MapPathToHandle(apPath, propertyPathHandle);
     SuccessOrExit(err);
@@ -613,14 +623,13 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::IsNull(const char * apPath, bool & aI
     nl::Weave::TLV::TLVReader reader;
     PacketBuffer * pMsgBuf                = NULL;
     PropertyPathHandle propertyPathHandle = kNullPropertyPathHandle;
-    ;
     std::map<PropertyPathHandle, PacketBuffer *>::iterator it;
 
     err = GetSchemaEngine()->MapPathToHandle(apPath, propertyPathHandle);
     SuccessOrExit(err);
 
     it = mPathTlvDataMap.find(propertyPathHandle);
-    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INCORRECT_STATE);
+    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INVALID_TLV_TAG);
 
     pMsgBuf = mPathTlvDataMap[propertyPathHandle];
 
@@ -633,7 +642,7 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::IsNull(const char * apPath, bool & aI
     err = reader.Next();
     SuccessOrExit(err);
 
-    if (reader.GetType() == kTLVElementType_Null)
+    if (reader.GetType() == kTLVType_Null)
     {
         aIsNull = true;
     }
@@ -653,7 +662,6 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::GetStringArray(const char * apPath, s
     nl::Weave::TLV::TLVReader reader;
     PacketBuffer * pMsgBuf                = NULL;
     PropertyPathHandle propertyPathHandle = kNullPropertyPathHandle;
-    ;
     TLVType OuterContainerType;
     std::map<PropertyPathHandle, PacketBuffer *>::iterator it;
 
@@ -661,7 +669,7 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::GetStringArray(const char * apPath, s
     SuccessOrExit(err);
 
     it = mPathTlvDataMap.find(propertyPathHandle);
-    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INCORRECT_STATE);
+    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INVALID_TLV_TAG);
 
     pMsgBuf = mPathTlvDataMap[propertyPathHandle];
 
@@ -681,8 +689,13 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::GetStringArray(const char * apPath, s
     {
         int length               = reader.GetLength();
         const uint8_t * pDataBuf = NULL;
-        err                      = reader.GetDataPtr(pDataBuf);
-        SuccessOrExit(err);
+        WeaveLogProgress(DataManagement, "GetStringArray with length %d", length);
+        if (length != 0)
+        {
+            err = reader.GetDataPtr(pDataBuf);
+            SuccessOrExit(err);
+        }
+
         std::string val((char *) pDataBuf, length);
         aValueVector.push_back(val);
     }
@@ -714,7 +727,7 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::Get(const char * apPath, T & aValue)
     SuccessOrExit(err);
 
     it = mPathTlvDataMap.find(propertyPathHandle);
-    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INCORRECT_STATE);
+    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INVALID_TLV_TAG);
 
     pMsgBuf = mPathTlvDataMap[propertyPathHandle];
 
@@ -729,6 +742,36 @@ WEAVE_ERROR GenericTraitUpdatableDataSink::Get(const char * apPath, T & aValue)
 
     err = reader.Get(aValue);
     SuccessOrExit(err);
+
+exit:
+    WeaveLogFunctError(err);
+    return err;
+}
+
+WEAVE_ERROR GenericTraitUpdatableDataSink::DeleteData(const char * apPath)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+    nl::Weave::TLV::TLVReader reader;
+    PacketBuffer * pMsgBuf                = NULL;
+    PropertyPathHandle propertyPathHandle = kNullPropertyPathHandle;
+    std::map<PropertyPathHandle, PacketBuffer *>::iterator it;
+
+    err = GetSchemaEngine()->MapPathToHandle(apPath, propertyPathHandle);
+    SuccessOrExit(err);
+
+    it = mPathTlvDataMap.find(propertyPathHandle);
+    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INVALID_TLV_TAG);
+
+    if (NULL != it->second)
+    {
+        PacketBuffer::Free(it->second);
+        it->second = NULL;
+        WeaveLogProgress(DataManagement, "Deleted data in mPathTlvDataMap for path %s", apPath);
+    }
+
+    mPathTlvDataMap.erase(it);
+
+    err = ClearUpdated(GetSubscriptionClient(), propertyPathHandle);
 
 exit:
     WeaveLogFunctError(err);
@@ -779,7 +822,7 @@ GenericTraitUpdatableDataSink::GetLeafData(PropertyPathHandle aLeafHandle, uint6
 
     std::map<PropertyPathHandle, PacketBuffer *>::iterator it = mPathTlvDataMap.find(aLeafHandle);
 
-    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INCORRECT_STATE);
+    VerifyOrExit(it != mPathTlvDataMap.end(), err = WEAVE_ERROR_INVALID_TLV_TAG);
 
     pMsgBuf = mPathTlvDataMap[aLeafHandle];
 
@@ -838,11 +881,12 @@ exit:
 
 const nl::Weave::ExchangeContext::Timeout kResponseTimeoutMsec = 15000;
 
+// mpWdmEventProcessor is unique_ptr, so we should use nullptr instead of NULL
 WdmClient::WdmClient() :
-    mpAppState(NULL), mpPublisherPathList(NULL), mpSubscriptionClient(NULL), mpMsgLayer(NULL), mpContext(NULL), mpAppReqState(NULL)
-{
-    State = kState_NotInitialized;
-}
+    State(kState_NotInitialized), mpAppState(NULL), mOnError(NULL), mGetDataHandle(NULL), mpPublisherPathList(NULL),
+    mpSubscriptionClient(NULL), mpMsgLayer(NULL), mpContext(NULL), mpAppReqState(NULL), mOpState(kOpState_Idle),
+    mpWdmEventProcessor(nullptr), mEventStrBuffer(""), mEnableEventFetching(false)
+{ }
 
 void WdmClient::Close(void)
 {
@@ -868,6 +912,10 @@ void WdmClient::Close(void)
     mpAppReqState = NULL;
     mOnError      = NULL;
 
+    mEventStrBuffer.clear();
+    mpWdmEventProcessor.release();
+    mEventFetchingTLE = false;
+
     State = kState_NotInitialized;
     ClearOpState();
 }
@@ -882,6 +930,173 @@ void WdmClient::ClearDataSink(void * aTraitInstance, TraitDataHandle aHandle, vo
         pGenericTraitUpdatableDataSink = NULL;
     }
 }
+
+namespace {
+void WriteEscapedString(const char * apStr, size_t aLen, std::string & aBuf)
+{
+    // According to UTF8 encoding, all bytes from a multiple byte UTF8 sequence
+    // will have 1 as most siginificant bit. So this function will output the
+    // multi-byte characters without escape.
+    constexpr char hex[] = "0123456789abcdef";
+    for (size_t i = 0; i < aLen && apStr[i]; i++)
+    {
+        switch (apStr[i])
+        {
+        case 0 ... 31:
+        case '"':
+        case '\\':
+        case '/':
+            // escape it using JSON style
+            aBuf += "\\u00";
+            aBuf += hex[(apStr[i] >> 4) & 0xf];
+            aBuf += hex[(apStr[i] & 0xf)];
+            break;
+        default:
+            aBuf += apStr[i];
+            break;
+        }
+    }
+}
+
+WEAVE_ERROR FormatEventData(TLVReader aInReader, std::string & aBuf)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+
+    switch (aInReader.GetType())
+    {
+    case nl::Weave::TLV::kTLVType_Structure:
+    case nl::Weave::TLV::kTLVType_Array:
+        break;
+    case nl::Weave::TLV::kTLVType_SignedInteger: {
+        int64_t value_s64;
+
+        err = aInReader.Get(value_s64);
+        SuccessOrExit(err);
+
+        aBuf += to_string(value_s64);
+        break;
+    }
+
+    case nl::Weave::TLV::kTLVType_UnsignedInteger: {
+        uint64_t value_u64;
+
+        err = aInReader.Get(value_u64);
+        SuccessOrExit(err);
+
+        aBuf += to_string(value_u64);
+        break;
+    }
+
+    case nl::Weave::TLV::kTLVType_Boolean: {
+        bool value_b;
+
+        err = aInReader.Get(value_b);
+        SuccessOrExit(err);
+
+        aBuf += (value_b ? "true" : "false");
+        break;
+    }
+
+    case nl::Weave::TLV::kTLVType_UTF8String: {
+        char value_s[256];
+
+        err = aInReader.GetString(value_s, sizeof(value_s));
+        VerifyOrExit(err == WEAVE_NO_ERROR || err == WEAVE_ERROR_BUFFER_TOO_SMALL, );
+
+        if (err == WEAVE_ERROR_BUFFER_TOO_SMALL)
+        {
+            aBuf += "\"(utf8 string too long)\"";
+            err = WEAVE_NO_ERROR;
+        }
+        else
+        {
+            aBuf += '"';
+            // String data needs escaped
+            WriteEscapedString(value_s, min(sizeof(value_s), strlen(value_s)), aBuf);
+            aBuf += '"';
+        }
+        break;
+    }
+
+    case nl::Weave::TLV::kTLVType_ByteString: {
+        uint8_t value_b[256];
+        uint32_t len, readerLen;
+
+        readerLen = aInReader.GetLength();
+
+        err = aInReader.GetBytes(value_b, sizeof(value_b));
+        VerifyOrExit(err == WEAVE_NO_ERROR || err == WEAVE_ERROR_BUFFER_TOO_SMALL, );
+
+        if (readerLen < sizeof(value_b))
+        {
+            len = readerLen;
+        }
+        else
+        {
+            len = sizeof(value_b);
+        }
+
+        if (err == WEAVE_ERROR_BUFFER_TOO_SMALL)
+        {
+            aBuf += "\"(byte string too long)\"";
+        }
+        else
+        {
+            aBuf += "[";
+            for (size_t i = 0; i < len; i++)
+            {
+                aBuf += (i > 0 ? "," : "");
+                aBuf += to_string(value_b[i]);
+            }
+            aBuf += "]";
+        }
+        break;
+    }
+
+    case nl::Weave::TLV::kTLVType_Null:
+        aBuf += "null";
+        break;
+
+    default:
+        aBuf += "\"<error data>\"";
+        break;
+    }
+
+    if (aInReader.GetType() == nl::Weave::TLV::kTLVType_Structure || aInReader.GetType() == nl::Weave::TLV::kTLVType_Array)
+    {
+        bool insideStructure = (aInReader.GetType() == nl::Weave::TLV::kTLVType_Structure);
+        aBuf += (insideStructure ? '{' : '[');
+        const char terminating_char = (insideStructure ? '}' : ']');
+
+        nl::Weave::TLV::TLVType type;
+        bool isFirstChild = true;
+        err               = aInReader.EnterContainer(type);
+        SuccessOrExit(err);
+
+        while ((err = aInReader.Next()) == WEAVE_NO_ERROR)
+        {
+            if (!isFirstChild)
+                aBuf += ",";
+            isFirstChild = false;
+            if (insideStructure)
+            {
+                uint32_t tagNum = nl::Weave::TLV::TagNumFromTag(aInReader.GetTag());
+                aBuf += "\"" + to_string(tagNum) + "\":";
+            }
+            err = FormatEventData(aInReader, aBuf);
+            SuccessOrExit(err);
+        }
+
+        aBuf += terminating_char;
+
+        err = aInReader.ExitContainer(type);
+        SuccessOrExit(err);
+    }
+
+exit:
+    return err;
+}
+} // namespace
 
 void WdmClient::ClearDataSinkVersion(void * aTraitInstance, TraitDataHandle aHandle, void * aContext)
 {
@@ -899,9 +1114,9 @@ void WdmClient::ClientEventCallback(void * const aAppState, SubscriptionClient::
 {
     WEAVE_ERROR err              = WEAVE_NO_ERROR;
     WdmClient * const pWdmClient = reinterpret_cast<WdmClient *>(aAppState);
-
-    OpState savedOpState = pWdmClient->mOpState;
-    WeaveLogDetail(DataManagement, "WDM ClientEventCallback: current op is, %d", savedOpState);
+    DeviceStatus * deviceStatus  = NULL;
+    OpState savedOpState         = pWdmClient->mOpState;
+    WeaveLogDetail(DataManagement, "WdmClient ClientEventCallback: current op is, %d, event is %d", savedOpState, aEvent);
 
     switch (aEvent)
     {
@@ -914,6 +1129,7 @@ void WdmClient::ClientEventCallback(void * const aAppState, SubscriptionClient::
         {
             uint16_t pathListLen  = 0;
             uint16_t traitListLen = 0;
+            uint32_t eventListLen = 0;
             TraitDataHandle handle;
             bool needSubscribeSpecificTrait = false;
 
@@ -927,35 +1143,54 @@ void WdmClient::ClientEventCallback(void * const aAppState, SubscriptionClient::
             else
             {
                 traitListLen = pWdmClient->mSinkCatalog.Size();
-                VerifyOrExit(traitListLen != 0, err = WEAVE_ERROR_INCORRECT_STATE);
             }
             WeaveLogDetail(DataManagement, "prepare to subscribe %d trait data sink", traitListLen);
 
-            if (pWdmClient->mpPublisherPathList == NULL)
+            if (!pWdmClient->mEnableEventFetching)
             {
-                delete[] pWdmClient->mpPublisherPathList;
-            }
+                if (pWdmClient->mpPublisherPathList != NULL)
+                {
+                    delete[] pWdmClient->mpPublisherPathList;
+                    pWdmClient->mpPublisherPathList = NULL;
+                }
 
-            pWdmClient->mpPublisherPathList = new TraitPath[traitListLen];
+                if (traitListLen > 0)
+                {
+                    pWdmClient->mpPublisherPathList = new TraitPath[traitListLen];
+                }
 
-            if (needSubscribeSpecificTrait)
-            {
-                pathListLen = 1;
-                err = pWdmClient->mSinkCatalog.PrepareSubscriptionSpecificPathList(pWdmClient->mpPublisherPathList, traitListLen,
-                                                                                   handle);
+                if (needSubscribeSpecificTrait)
+                {
+                    pathListLen = 1;
+                    err = pWdmClient->mSinkCatalog.PrepareSubscriptionSpecificPathList(pWdmClient->mpPublisherPathList, traitListLen,
+                                                                                    handle);
+                }
+                else
+                {
+                    err = pWdmClient->mSinkCatalog.PrepareSubscriptionPathList(pWdmClient->mpPublisherPathList, traitListLen,
+                                                                            pathListLen);
+                }
+                SuccessOrExit(err);
             }
             else
             {
-                err = pWdmClient->mSinkCatalog.PrepareSubscriptionPathList(pWdmClient->mpPublisherPathList, traitListLen,
-                                                                           pathListLen);
-            }
-            SuccessOrExit(err);
+                // When mEnableEventFetching is true, we will not subscribe to any traits
+                pWdmClient->mpPublisherPathList = NULL;
+                pathListLen = 0;
 
-            aOutParam.mSubscribeRequestPrepareNeeded.mPathList                  = pWdmClient->mpPublisherPathList;
-            aOutParam.mSubscribeRequestPrepareNeeded.mPathListSize              = pathListLen;
-            aOutParam.mSubscribeRequestPrepareNeeded.mNeedAllEvents             = false;
-            aOutParam.mSubscribeRequestPrepareNeeded.mLastObservedEventList     = NULL;
-            aOutParam.mSubscribeRequestPrepareNeeded.mLastObservedEventListSize = 0;
+                err = pWdmClient->PrepareLastObservedEventList(eventListLen);
+                SuccessOrExit(err);
+            }
+
+            // Reset the tle state
+            pWdmClient->mEventFetchingTLE = false;
+
+            aOutParam.mSubscribeRequestPrepareNeeded.mPathList      = pWdmClient->mpPublisherPathList;
+            aOutParam.mSubscribeRequestPrepareNeeded.mPathListSize  = pathListLen;
+            aOutParam.mSubscribeRequestPrepareNeeded.mNeedAllEvents = pWdmClient->mEnableEventFetching;
+            // When aEnableEventFetching is false, the eventListLen will be 0
+            aOutParam.mSubscribeRequestPrepareNeeded.mLastObservedEventList = pWdmClient->mLastObservedEventByImportanceForSending;
+            aOutParam.mSubscribeRequestPrepareNeeded.mLastObservedEventListSize = eventListLen;
             aOutParam.mSubscribeRequestPrepareNeeded.mTimeoutSecMin             = 30;
             aOutParam.mSubscribeRequestPrepareNeeded.mTimeoutSecMax             = 120;
         }
@@ -975,38 +1210,78 @@ void WdmClient::ClientEventCallback(void * const aAppState, SubscriptionClient::
         break;
     case SubscriptionClient::kEvent_OnNotificationProcessed:
         WeaveLogDetail(DataManagement, "Client->kEvent_OnNotificationProcessed");
-        VerifyOrExit(kOpState_RefreshData == pWdmClient->mOpState, err = WEAVE_ERROR_INCORRECT_STATE);
+        VerifyOrExit((kOpState_RefreshData == pWdmClient->mOpState) || pWdmClient->mEventFetchingTLE, err = WEAVE_ERROR_INCORRECT_STATE);
         break;
     case SubscriptionClient::kEvent_OnSubscriptionTerminated:
         WeaveLogDetail(DataManagement, "Client->kEvent_OnSubscriptionTerminated. Reason: %u, peer = 0x%" PRIX64 "\n",
                        aInParam.mSubscriptionTerminated.mReason, aInParam.mSubscriptionTerminated.mClient->GetPeerNodeId());
-        pWdmClient->mpSubscriptionClient->AbortSubscription();
-        err = WEAVE_ERROR_INCORRECT_STATE;
+        VerifyOrExit(kOpState_RefreshData == savedOpState, err = WEAVE_ERROR_INCORRECT_STATE);
+        deviceStatus                  = new DeviceStatus();
+        deviceStatus->StatusProfileId = aInParam.mSubscriptionTerminated.mStatusProfileId;
+        deviceStatus->StatusCode      = aInParam.mSubscriptionTerminated.mStatusCode;
+        deviceStatus->SystemErrorCode = aInParam.mSubscriptionTerminated.mReason;
+        err                           = aInParam.mSubscriptionTerminated.mReason;
         break;
     case SubscriptionClient::kEvent_OnUpdateComplete:
+        VerifyOrExit(kOpState_FlushUpdate == savedOpState, err = WEAVE_ERROR_INCORRECT_STATE);
         if ((aInParam.mUpdateComplete.mReason == WEAVE_NO_ERROR) &&
             (nl::Weave::Profiles::kWeaveProfile_Common == aInParam.mUpdateComplete.mStatusProfileId) &&
             (nl::Weave::Profiles::Common::kStatus_Success == aInParam.mUpdateComplete.mStatusCode))
         {
-            WeaveLogDetail(DataManagement, "Update: path result: success");
+            WeaveLogDetail(DataManagement, "Update: path result: success, tdh %" PRIu16 ", ph %" PRIu16 ".",
+                           aInParam.mUpdateComplete.mTraitDataHandle, aInParam.mUpdateComplete.mPropertyPathHandle);
         }
         else
         {
-            WeaveLogDetail(DataManagement, "Update: path failed: %s, %s, tdh %" PRIu16 ", will %sretry, discard failed change",
+
+            WeaveLogDetail(DataManagement,
+                           "Update: path failed: %s, %s, tdh %" PRIu16 ", ph %" PRIu16 ", %s, discard failed change",
                            ErrorStr(aInParam.mUpdateComplete.mReason),
                            nl::StatusReportStr(aInParam.mUpdateComplete.mStatusProfileId, aInParam.mUpdateComplete.mStatusCode),
-                           aInParam.mUpdateComplete.mTraitDataHandle, aInParam.mUpdateComplete.mWillRetry ? "" : "not ");
+                           aInParam.mUpdateComplete.mTraitDataHandle, aInParam.mUpdateComplete.mPropertyPathHandle,
+                           aInParam.mUpdateComplete.mWillRetry ? "will retry" : "will not retry");
+
+            err = pWdmClient->UpdateFailedPathResults(
+                pWdmClient, aInParam.mUpdateComplete.mTraitDataHandle, aInParam.mUpdateComplete.mPropertyPathHandle,
+                aInParam.mUpdateComplete.mReason, aInParam.mUpdateComplete.mStatusProfileId, aInParam.mUpdateComplete.mStatusCode);
         }
 
         break;
     case SubscriptionClient::kEvent_OnNoMorePendingUpdates:
-        //TODO: notify application with all status for updated paths
         WeaveLogDetail(DataManagement, "Update: no more pending updates");
         VerifyOrExit(kOpState_FlushUpdate == savedOpState, err = WEAVE_ERROR_INCORRECT_STATE);
         pWdmClient->mpSubscriptionClient->DiscardUpdates();
-        pWdmClient->mOnComplete.General(pWdmClient->mpContext, pWdmClient->mpAppReqState);
+        pWdmClient->mOnComplete.FlushUpdate(pWdmClient->mpContext, pWdmClient->mpAppReqState,
+                                            pWdmClient->mFailedFlushPathStatus.size(), pWdmClient->mFailedFlushPathStatus.data());
+        pWdmClient->mFailedFlushPathStatus.clear();
+        pWdmClient->mFailedPaths.clear();
         pWdmClient->mpContext = NULL;
         pWdmClient->ClearOpState();
+        break;
+
+    case SubscriptionClient::kEvent_OnEventStreamReceived:
+        WeaveLogDetail(DataManagement, "kEvent_OnEventStreamReceived");
+
+        if (pWdmClient->mpWdmEventProcessor != nullptr)
+        {
+            // Remove ']' at end of buffer and append data then push ']' back to the buffer
+            pWdmClient->mEventStrBuffer.pop_back();
+            err = pWdmClient->mpWdmEventProcessor->ProcessEvents(*(aInParam.mEventStreamReceived.mReader),
+                                                                *(pWdmClient->mpSubscriptionClient));
+            pWdmClient->mEventStrBuffer += ']';
+
+            SuccessOrExit(err);
+
+            if (pWdmClient->mLimitEventFetchTimeout && std::chrono::system_clock::now() >= pWdmClient->mEventFetchTimeout)
+            {
+                pWdmClient->mEventFetchingTLE = true;
+                pWdmClient->mpSubscriptionClient->AbortSubscription();
+                VerifyOrExit(kOpState_RefreshData == pWdmClient->mOpState, err = WEAVE_ERROR_INCORRECT_STATE);
+                pWdmClient->mOnComplete.General(pWdmClient->mpContext, pWdmClient->mpAppReqState);
+                pWdmClient->mpContext = NULL;
+                pWdmClient->ClearOpState();
+            }
+        }
         break;
 
     default:
@@ -1017,10 +1292,35 @@ void WdmClient::ClientEventCallback(void * const aAppState, SubscriptionClient::
 exit:
     if (WEAVE_NO_ERROR != err)
     {
-        WeaveLogError(DataManagement, "WDM ClientEventCallback failure: err = %d", err);
-        pWdmClient->mOnError(pWdmClient->mpContext, pWdmClient->mpAppReqState, err, NULL);
+        WeaveLogError(DataManagement, "WdmClient ClientEventCallback failure: err = %d", err);
+
+        if (pWdmClient->mOnError)
+        {
+            pWdmClient->mOnError(pWdmClient->mpContext, pWdmClient->mpAppReqState, err, deviceStatus);
+            pWdmClient->mOnError = NULL;
+        }
+
+        if (kOpState_FlushUpdate == savedOpState)
+        {
+            pWdmClient->mpSubscriptionClient->DiscardUpdates();
+            pWdmClient->mFailedFlushPathStatus.clear();
+            pWdmClient->mFailedPaths.clear();
+        }
+
+        if (kOpState_RefreshData == savedOpState)
+        {
+            pWdmClient->mpSubscriptionClient->AbortSubscription();
+            pWdmClient->mSinkCatalog.Iterate(ClearDataSinkVersion, pWdmClient);
+        }
+
         pWdmClient->mpContext = NULL;
         pWdmClient->ClearOpState();
+    }
+
+    if (deviceStatus != NULL)
+    {
+        delete deviceStatus;
+        deviceStatus = NULL;
     }
 
     return;
@@ -1046,6 +1346,14 @@ WEAVE_ERROR WdmClient::Init(WeaveMessageLayer * apMsgLayer, Binding * apBinding)
     State     = kState_Initialized;
     mpContext = NULL;
     ClearOpState();
+    mFailedFlushPathStatus.clear();
+    mFailedPaths.clear();
+
+    mEventStrBuffer.clear();
+    mLimitEventFetchTimeout = false;
+    memset(mLastObservedEventByImportance, 0, sizeof mLastObservedEventByImportance);
+
+    mEventFetchingTLE = false;
 
 exit:
     return WEAVE_NO_ERROR;
@@ -1054,6 +1362,50 @@ exit:
 void WdmClient::SetNodeId(uint64_t aNodeId)
 {
     mSinkCatalog.SetNodeId(aNodeId);
+
+    mpWdmEventProcessor.reset(new WdmEventProcessor(aNodeId, this));
+
+    WeaveLogError(DataManagement, "mpWdmEventProcessor set to %p", mpWdmEventProcessor.get());
+}
+
+void WdmClient::SetEventFetchingTimeout(uint32_t aTimeoutSec)
+{
+    mLimitEventFetchTimeout = (aTimeoutSec != 0);
+    mEventFetchTimeLimit    = std::chrono::seconds(aTimeoutSec);
+}
+
+WEAVE_ERROR WdmClient::UpdateFailedPathResults(WdmClient * const apWdmClient, TraitDataHandle mTraitDataHandle,
+                                               PropertyPathHandle mPropertyPathHandle, uint32_t aReason, uint32_t aStatusProfileId,
+                                               uint16_t aStatusCode)
+{
+    TraitDataSink * dataSink = NULL;
+    WEAVE_ERROR err          = WEAVE_NO_ERROR;
+    WdmClientFlushUpdateStatus updateStatus;
+    std::string path;
+
+    err = apWdmClient->mSinkCatalog.Locate(mTraitDataHandle, &dataSink);
+    SuccessOrExit(err);
+
+    err = dataSink->GetSchemaEngine()->MapHandleToPath(mPropertyPathHandle, path);
+    SuccessOrExit(err);
+
+    mFailedPaths.push_back(path);
+    updateStatus.mpPath                     = mFailedPaths.back().c_str();
+    updateStatus.mPathLen                   = mFailedPaths.back().length();
+    updateStatus.mErrorCode                 = aReason;
+    updateStatus.mDevStatus.SystemErrorCode = aReason;
+    updateStatus.mDevStatus.StatusProfileId = aStatusProfileId;
+    updateStatus.mDevStatus.StatusCode      = aStatusCode;
+    updateStatus.mpDataSink                 = dataSink;
+    mFailedFlushPathStatus.push_back(updateStatus);
+    WeaveLogError(DataManagement, "Update: faild path is %s, length is %d", updateStatus.mpPath, updateStatus.mPathLen);
+
+exit:
+    if (WEAVE_NO_ERROR != err)
+    {
+        WeaveLogError(DataManagement, "Fail in UpdateFailedPathResults with err = %d", err);
+    }
+    return err;
 }
 
 WEAVE_ERROR WdmClient::NewDataSink(const ResourceIdentifier & aResourceId, uint32_t aProfileId, uint64_t aInstanceId,
@@ -1063,7 +1415,7 @@ WEAVE_ERROR WdmClient::NewDataSink(const ResourceIdentifier & aResourceId, uint3
     PropertyPathHandle handle = kNullPropertyPathHandle;
 
     const TraitSchemaEngine * pEngine = TraitSchemaDirectory::GetTraitSchemaEngine(aProfileId);
-    VerifyOrExit(pEngine != NULL, err = WEAVE_ERROR_INCORRECT_STATE);
+    VerifyOrExit(pEngine != NULL, err = WEAVE_ERROR_INVALID_PROFILE_ID);
 
     VerifyOrExit(mpSubscriptionClient != NULL, err = WEAVE_ERROR_INCORRECT_STATE);
 
@@ -1079,7 +1431,8 @@ WEAVE_ERROR WdmClient::NewDataSink(const ResourceIdentifier & aResourceId, uint3
     }
     else
     {
-        apGenericTraitUpdatableDataSink->GetSchemaEngine()->MapPathToHandle(apPath, handle);
+        err = apGenericTraitUpdatableDataSink->GetSchemaEngine()->MapPathToHandle(apPath, handle);
+        SuccessOrExit(err);
     }
 
     err = SubscribePublisherTrait(aResourceId, aInstanceId, handle, apGenericTraitUpdatableDataSink);
@@ -1088,6 +1441,7 @@ WEAVE_ERROR WdmClient::NewDataSink(const ResourceIdentifier & aResourceId, uint3
     apGenericTraitUpdatableDataSink->SetSubscriptionClient(mpSubscriptionClient);
 
 exit:
+    WeaveLogFunctError(err);
     return err;
 }
 
@@ -1106,15 +1460,19 @@ exit:
     return err;
 }
 
-WEAVE_ERROR WdmClient::FlushUpdate(void * apAppReqState, DMCompleteFunct onComplete, DMErrorFunct onError)
+WEAVE_ERROR WdmClient::FlushUpdate(void * apAppReqState, DMFlushUpdateCompleteFunct onComplete, DMErrorFunct onError)
 {
     VerifyOrExit(mOpState == kOpState_Idle, WeaveLogError(DataManagement, "FlushUpdate with OpState %d", mOpState));
 
-    mpAppReqState       = apAppReqState;
-    mOnComplete.General = onComplete;
-    mOnError            = onError;
-    mOpState            = kOpState_FlushUpdate;
-    mpContext           = this;
+    mpAppReqState           = apAppReqState;
+    mOnComplete.FlushUpdate = onComplete;
+    mOnError                = onError;
+    mOpState                = kOpState_FlushUpdate;
+    mpContext               = this;
+
+    mFailedFlushPathStatus.clear();
+    mFailedPaths.clear();
+
     mpSubscriptionClient->FlushUpdate(true);
 
 exit:
@@ -1122,29 +1480,30 @@ exit:
 }
 
 WEAVE_ERROR WdmClient::RefreshData(void * apAppReqState, DMCompleteFunct onComplete, DMErrorFunct onError,
-                                   GetDataHandleFunct getDataHandleCb)
+                                   GetDataHandleFunct getDataHandleCb, bool aFetchEvents)
 {
     VerifyOrExit(mpSubscriptionClient != NULL, WeaveLogError(DataManagement, "mpSubscriptionClient is NULL"));
 
     mSinkCatalog.Iterate(ClearDataSinkVersion, this);
 
-    RefreshData(apAppReqState, this, onComplete, onError, getDataHandleCb);
+    RefreshData(apAppReqState, this, onComplete, onError, getDataHandleCb, aFetchEvents);
 
 exit:
     return WEAVE_NO_ERROR;
 }
 
 WEAVE_ERROR WdmClient::RefreshData(void * apAppReqState, void * apContext, DMCompleteFunct onComplete, DMErrorFunct onError,
-                                   GetDataHandleFunct getDataHandleCb)
+                                   GetDataHandleFunct getDataHandleCb, bool aFetchEvents)
 {
     VerifyOrExit(mOpState == kOpState_Idle, WeaveLogError(DataManagement, "RefreshData with OpState %d", mOpState));
 
-    mpAppReqState       = apAppReqState;
-    mOnComplete.General = onComplete;
-    mOnError            = onError;
-    mOpState            = kOpState_RefreshData;
-    mGetDataHandle      = getDataHandleCb;
-    mpContext           = apContext;
+    mpAppReqState        = apAppReqState;
+    mOnComplete.General  = onComplete;
+    mOnError             = onError;
+    mOpState             = kOpState_RefreshData;
+    mGetDataHandle       = getDataHandleCb;
+    mpContext            = apContext;
+    mEnableEventFetching       = aFetchEvents;
 
     mpSubscriptionClient->InitiateSubscription();
 
@@ -1168,6 +1527,114 @@ WEAVE_ERROR WdmClient::UnsubscribePublisherTrait(TraitDataSink * apDataSink)
 {
     return mSinkCatalog.Remove(apDataSink);
 }
+
+WEAVE_ERROR WdmClient::GetEvents(BytesData * apBytesData)
+{
+    apBytesData->mpDataBuf = reinterpret_cast<const uint8_t *>(mEventStrBuffer.c_str());
+    apBytesData->mDataLen  = mEventStrBuffer.size();
+    apBytesData->mpMsgBuf  = NULL;
+
+    return WEAVE_NO_ERROR;
+}
+
+WEAVE_ERROR WdmClient::ProcessEvent(nl::Weave::TLV::TLVReader inReader, const EventProcessor::EventHeader & inEventHeader)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+
+    if (mEventStrBuffer.size() > 1)
+    {
+        // We will insert a bracket first, so the EventStrBuffer will be 1 for first event
+        mEventStrBuffer += ",";
+    }
+
+    mEventStrBuffer += "{";
+
+    mEventStrBuffer += "\"Source\":";
+    mEventStrBuffer += to_string(inEventHeader.mSource);
+    mEventStrBuffer += ",\"Importance\":";
+    mEventStrBuffer += to_string(inEventHeader.mImportance);
+    mEventStrBuffer += ",\"Id\":";
+    mEventStrBuffer += to_string(inEventHeader.mId);
+
+    mEventStrBuffer += ",\"RelatedImportance\":";
+    mEventStrBuffer += to_string(inEventHeader.mRelatedImportance);
+    mEventStrBuffer += ",\"RelatedId\":";
+    mEventStrBuffer += to_string(inEventHeader.mRelatedId);
+    mEventStrBuffer += ",\"UTCTimestamp\":";
+    mEventStrBuffer += to_string(inEventHeader.mUTCTimestamp);
+    mEventStrBuffer += ",\"SystemTimestamp\":";
+    mEventStrBuffer += to_string(inEventHeader.mSystemTimestamp);
+    mEventStrBuffer += ",\"ResourceId\":";
+    mEventStrBuffer += to_string(inEventHeader.mResourceId);
+    mEventStrBuffer += ",\"TraitProfileId\":";
+    mEventStrBuffer += to_string(inEventHeader.mTraitProfileId);
+    mEventStrBuffer += ",\"TraitInstanceId\":";
+    mEventStrBuffer += to_string(inEventHeader.mTraitInstanceId);
+    mEventStrBuffer += ",\"Type\":";
+    mEventStrBuffer += to_string(inEventHeader.mType);
+
+    mEventStrBuffer += ",\"DeltaUTCTime\":";
+    mEventStrBuffer += to_string(inEventHeader.mDeltaUTCTime);
+    mEventStrBuffer += ",\"DeltaSystemTime\":";
+    mEventStrBuffer += to_string(inEventHeader.mDeltaSystemTime);
+
+    mEventStrBuffer += ",\"PresenceMask\":";
+    mEventStrBuffer += to_string(inEventHeader.mPresenceMask);
+    mEventStrBuffer += ",\"DataSchemaVersionRange\": {\"MinVersion\":";
+    mEventStrBuffer += to_string(inEventHeader.mDataSchemaVersionRange.mMinVersion);
+    mEventStrBuffer += ",\"MaxVersion\":";
+    mEventStrBuffer += to_string(inEventHeader.mDataSchemaVersionRange.mMaxVersion);
+    mEventStrBuffer += "}";
+
+    mEventStrBuffer += ",\"Data\":";
+    err = FormatEventData(inReader, mEventStrBuffer);
+
+    mEventStrBuffer += "}";
+
+    mLastObservedEventByImportance[static_cast<int>(inEventHeader.mImportance) - static_cast<int>(kImportanceType_First)]
+        .mSourceId = inEventHeader.mSource;
+    mLastObservedEventByImportance[static_cast<int>(inEventHeader.mImportance) - static_cast<int>(kImportanceType_First)]
+        .mImportance = inEventHeader.mImportance;
+    mLastObservedEventByImportance[static_cast<int>(inEventHeader.mImportance) - static_cast<int>(kImportanceType_First)].mEventId =
+        inEventHeader.mId;
+
+    return err;
+}
+
+WEAVE_ERROR WdmClient::PrepareLastObservedEventList(uint32_t & aEventListLen)
+{
+    for (int i = 0; i < kImportanceType_Last - kImportanceType_First + 1; i++)
+    {
+        if (mLastObservedEventByImportance[i].mEventId)
+        {
+            mLastObservedEventByImportanceForSending[aEventListLen++] =
+                mLastObservedEventByImportance[i];
+        }
+    }
+
+    mEventFetchTimeout = std::chrono::system_clock::now() + mEventFetchTimeLimit;
+    mEventStrBuffer    = "[]";
+
+    return WEAVE_NO_ERROR;
+}
+
+WdmEventProcessor::WdmEventProcessor(uint64_t aNodeId, WdmClient * aWdmClient) : EventProcessor(aNodeId), mWdmClient(aWdmClient)
+{
+    // nothing to do
+}
+
+WEAVE_ERROR WdmEventProcessor::ProcessEvent(nl::Weave::TLV::TLVReader inReader,
+                                            nl::Weave::Profiles::DataManagement::SubscriptionClient & inClient,
+                                            const EventHeader & inEventHeader)
+{
+    return mWdmClient->ProcessEvent(inReader, inEventHeader);
+}
+
+WEAVE_ERROR WdmEventProcessor::GapDetected(const EventHeader & inEventHeader)
+{
+    // Do nothing
+    return WEAVE_NO_ERROR;
+};
 
 } // namespace DeviceManager
 } // namespace Weave

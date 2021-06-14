@@ -747,12 +747,12 @@ err_t TunEndPoint::LwIPPostToInetEventQ (struct netif *netif, struct pbuf *p)
     INET_ERROR              err             = INET_NO_ERROR;
     TunEndPoint*            ep              = static_cast<TunEndPoint *>(netif->state);
     Weave::System::Layer&   lSystemLayer    = ep->SystemLayer();
-    PacketBuffer*           buf             = PacketBuffer::NewWithAvailableSize(p->tot_len);
 
-    // Starting off with a reserved size of the default WEAVE_SYSTEM_CONFIG_HEADER_RESERVE_SIZE
-    // which allows for adding the Weave header and the underlying transport and IP headers
-    // encapsulating this tunneled packet.
-
+    // Allocate space for the tunneled IP packet. The reserved space will be the
+    // default for the Weave and underlying TCP/IP headers (WEAVE_SYSTEM_CONFIG_HEADER_RESERVE_SIZE).
+    // The requested data size will include the full pbuf received from LwIP plus
+    // WEAVE_TRAILER_RESERVE_SIZE for holding the HMAC.
+    PacketBuffer* buf = PacketBuffer::NewWithAvailableSize(p->tot_len + WEAVE_TRAILER_RESERVE_SIZE);
     VerifyOrExit(buf != NULL, lwipErr = ERR_MEM);
 
     buf->SetDataLength(p->tot_len);
@@ -909,6 +909,7 @@ INET_ERROR TunEndPoint::TunDevOpen (const char *intfName)
     {
         //Keep member copy of interface name and Id
         strncpy(tunIntfName, ifr.ifr_name, sizeof(tunIntfName) - 1);
+        tunIntfName[sizeof(tunIntfName) - 1] = '\0';
     }
     else
     {

@@ -38,8 +38,12 @@
 #include <Weave/Support/CodeUtils.h>
 
 #include <SystemLayer/SystemStats.h>
+#include <SystemLayer/SystemTimer.h>
 #include <InetLayer/InetLayer.h>
 
+#if WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
+#define CONN_REPAIR_APP_CALLBACK_DELAY_MSECS                    (1)
+#endif // WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
 
 namespace nl {
 namespace Weave {
@@ -1243,6 +1247,92 @@ void WeaveConnection::StartSession()
     }
 }
 
+#if WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
+void WeaveConnection::AppCallbackAfterConnectionRepair(System::Layer* aSystemLayer, void* aAppState, System::Error aError)
+{
+    WeaveConnection* con = static_cast<WeaveConnection*>(aAppState);
+
+    con->mTcpEndPoint->OnConnectComplete(con->mTcpEndPoint, INET_NO_ERROR);
+}
+
+/**
+ *  Attempt to repair the TCP connection using a given TCP RepairInfo.
+ *
+ *  @param[in]    peerNodeId      NodeId of the peer with which to repair TCP
+ *                                connection.
+ *
+ *  @param[in]    repairInfo      A reference to the TCP Connection repair info.
+ *
+ *  @param[in]    intf            InterfaceId over which the connection is
+ *                                expected to be made.
+ *
+ *  @note
+ *   The TCP connection restoration can only be attempted from the client side.
+ *   Upon failure to restore, the client would fall back to establishing a
+ *   negotiated TCP connection.
+ *
+ */
+WEAVE_ERROR WeaveConnection::TryConnectionRepair(uint64_t peerNodeId, const TCPConnRepairInfo &repairInfo, InterfaceId intf)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+
+    // Allocate a new TCP end point.
+    err = MessageLayer->Inet->NewTCPEndPoint(&mTcpEndPoint);
+    SuccessOrExit(err);
+
+    mTcpEndPoint->AppState = this;
+    mTcpEndPoint->OnConnectComplete = HandleConnectComplete;
+
+    mRefCount++;
+
+    State = kState_Connecting;
+
+    WeaveLogProgress(MessageLayer, "Trying to repair connection to node %" PRIx64 "", peerNodeId);
+
+    // Call into TCPEndPoint to repair the TCP connection with the fetched
+    // repair info.
+    err = mTcpEndPoint->RepairConnection(repairInfo, intf);
+    SuccessOrExit(err);
+
+    WeaveLogProgress(MessageLayer, "Connection successfully repaired");
+
+    // Set the connection variables
+    PeerAddr = repairInfo.dstIP;
+    PeerNodeId = peerNodeId;
+
+    // If the peer address is not a ULA, or if the interface identifier portion of the peer address does not match
+    // the peer node id, then force the destination node identifier field to be encoded in all sent messages.
+    if (!PeerAddr.IsIPv6ULA() || IPv6InterfaceIdToWeaveNodeId(PeerAddr.InterfaceId()) != PeerNodeId)
+    {
+        SendDestNodeId = true;
+    }
+
+    PeerPort = repairInfo.dstPort;
+    IsRepaired = true;
+
+    // After repairing connection, set an immediate timer to call the OnConnectComplete callback.
+    // This is necessary to allow the call stack to unwind and also prevent the
+    // caller of this function to inadvertently change state variables after the
+    // application has been called back.
+    MessageLayer->SystemLayer->StartTimer(CONN_REPAIR_APP_CALLBACK_DELAY_MSECS, AppCallbackAfterConnectionRepair, this);
+
+exit:
+
+    if (err != WEAVE_NO_ERROR)
+    {
+        WeaveLogProgress(MessageLayer, "Failed to repair connection to node %" PRIx64 ", err = %ld" , peerNodeId, (long)err);
+        if (mTcpEndPoint != NULL)
+        {
+            mTcpEndPoint->Abort();
+            mTcpEndPoint->Free();
+            mTcpEndPoint = NULL;
+        }
+    }
+
+    return err;
+}
+#endif // WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
+
 WEAVE_ERROR WeaveConnection::StartConnect()
 {
     WEAVE_ERROR err;
@@ -1356,7 +1446,6 @@ void WeaveConnection::HandleConnectComplete(TCPEndPoint *endPoint, INET_ERROR co
             return;
         }
 
-
         // Negotiate secure session (or not) based on AuthMode.
         con->StartSession();
     }
@@ -1403,10 +1492,50 @@ void WeaveConnection::HandleDataReceived(TCPEndPoint *endPoint, PacketBuffer *da
         msgInfo.InPacketInfo = &packetInfo;
         msgInfo.InCon = con;
 
-        // Attempt to parse an message from the head of the received data.
+        // Attempt to parse an message from the head of the received queue.
         err = msgLayer->DecodeMessageWithLength(data, con->PeerNodeId, con, &msgInfo, &payload, &payloadLen, &frameLen);
 
-        // If the data buffer contains only part of a message...
+        // If the initial buffer in the receive queue is not big enough to hold the entirety of
+        // the incoming message...
+        if (err == WEAVE_ERROR_MESSAGE_TOO_LONG)
+        {
+            // The Weave message decoding logic expects message data to be in contiguous memory.
+            // Therefore, if the packet buffer containing the initial portion of the message is
+            // not big enough to hold the entirety of the message, the data must be moved into
+            // a new buffer that is big enough.
+            //
+            // This situation can arise, for example, when when a TCP segment arrives containing
+            // part of a Weave message and the underlying network interface chooses to place the
+            // packet into a buffer that is smaller than the Weave message.
+            //
+            // Note that the logic here implies that when a system runs low on buffers, message
+            // reception can fail for lack of an appropriately sized buffer, resulting in the TCP
+            // connection being aborted.  The only way to avoid this is for the underlying network
+            // interface to always place packets into buffers that are big enough to hold the
+            // maximum size Weave message. If such a buffer is not available when a packet comes
+            // in, the network interface can simply discard the packet, resulting in the peer
+            // retransmitting it and the system recovering gracefully once the buffer pressure
+            // subsides.
+
+            // Attempt to allocate a buffer big enough to hold the entire message.  Fail with
+            // WEAVE_ERROR_MESSAGE_TOO_LONG if no such buffer is available.
+            PacketBuffer * newBuf = PacketBuffer::NewWithAvailableSize(0, frameLen);
+            if (newBuf == NULL)
+            {
+                break;
+            }
+
+            // Prepend the new buffer to the receive queue and copy the received message data into
+            // the new buffer, discarding the original buffer(s).
+            newBuf->AddToEnd(data);
+            data = newBuf;
+            data->CompactHead();
+
+            // Try again to decode the message.
+            continue;
+        }
+
+        // If the initial buffer in the receive queue contains only part of the next message...
         if (err == WEAVE_ERROR_MESSAGE_INCOMPLETE)
         {
             // If there are more buffers in the queue, move as much data as possible into the head buffer
@@ -1635,6 +1764,10 @@ void WeaveConnection::Init(WeaveMessageLayer *msgLayer)
 #if WEAVE_CONFIG_ENABLE_DNS_RESOLVER
     mDNSOptions = 0;
 #endif
+
+#if WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
+    IsRepaired = false;
+#endif // WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
     mFlags = 0;
 }
 

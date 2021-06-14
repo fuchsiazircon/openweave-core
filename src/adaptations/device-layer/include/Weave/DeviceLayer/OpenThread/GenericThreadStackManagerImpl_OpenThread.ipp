@@ -53,11 +53,11 @@ namespace DeviceLayer {
 namespace Internal {
 
 // Assert some presumptions in this code
-static_assert(DeviceNetworkInfo::kMaxThreadNetworkNameLength == OT_NETWORK_NAME_MAX_SIZE);
-static_assert(DeviceNetworkInfo::kThreadExtendedPANIdLength == OT_EXT_PAN_ID_SIZE);
-static_assert(DeviceNetworkInfo::kThreadMeshPrefixLength == OT_MESH_LOCAL_PREFIX_SIZE);
-static_assert(DeviceNetworkInfo::kThreadNetworkKeyLength == OT_MASTER_KEY_SIZE);
-static_assert(DeviceNetworkInfo::kThreadPSKcLength == OT_PSKC_MAX_SIZE);
+static_assert(DeviceNetworkInfo::kMaxThreadNetworkNameLength == OT_NETWORK_NAME_MAX_SIZE, "ERROR");
+static_assert(DeviceNetworkInfo::kThreadExtendedPANIdLength == OT_EXT_PAN_ID_SIZE, "ERROR");
+static_assert(DeviceNetworkInfo::kThreadMeshPrefixLength == OT_MESH_LOCAL_PREFIX_SIZE, "ERROR");
+static_assert(DeviceNetworkInfo::kThreadNetworkKeyLength == OT_MASTER_KEY_SIZE, "ERROR");
+static_assert(DeviceNetworkInfo::kThreadPSKcLength == OT_PSKC_MAX_SIZE, "ERROR");
 
 // Fully instantiate the generic implementation class in whatever compilation unit includes this file.
 template class GenericThreadStackManagerImpl_OpenThread<ThreadStackManagerImpl>;
@@ -290,11 +290,19 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::_GetThreadProvi
             memcpy(netInfo.ThreadNetworkKey, activeDataset.mMasterKey.m8, sizeof(netInfo.ThreadNetworkKey));
             netInfo.FieldPresent.ThreadNetworkKey = true;
         }
+#if defined(EFR32_OPENTHREAD_API) || defined(OPENTHREAD_API_VERSION)
+        if (activeDataset.mComponents.mIsPskcPresent)
+        {
+            memcpy(netInfo.ThreadPSKc, activeDataset.mPskc.m8, sizeof(netInfo.ThreadPSKc));
+            netInfo.FieldPresent.ThreadPSKc = true;
+        }
+#else // !EFR32_OPENTHREAD_API && !OPENTHREAD_API_VERSION
         if (activeDataset.mComponents.mIsPSKcPresent)
         {
             memcpy(netInfo.ThreadPSKc, activeDataset.mPSKc.m8, sizeof(netInfo.ThreadPSKc));
             netInfo.FieldPresent.ThreadPSKc = true;
         }
+#endif // !EFR32_OPENTHREAD_API && !OPENTHREAD_API_VERSION
     }
     if (activeDataset.mComponents.mIsPanIdPresent)
     {
@@ -342,8 +350,13 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::_SetThreadProvi
     }
     if (netInfo.FieldPresent.ThreadPSKc)
     {
+#if defined(EFR32_OPENTHREAD_API) || defined(OPENTHREAD_API_VERSION)
+        memcpy(newDataset.mPskc.m8, netInfo.ThreadPSKc, sizeof(newDataset.mPskc.m8));
+        newDataset.mComponents.mIsPskcPresent = true;
+#else // !EFR32_OPENTHREAD_API && !OPENTHREAD_API_VERSION
         memcpy(newDataset.mPSKc.m8, netInfo.ThreadPSKc, sizeof(newDataset.mPSKc.m8));
         newDataset.mComponents.mIsPSKcPresent = true;
+#endif // !EFR32_OPENTHREAD_API && !OPENTHREAD_API_VERSION
     }
     if (netInfo.ThreadPANId != kThreadPANId_NotSpecified)
     {
@@ -388,7 +401,11 @@ ConnectivityManager::ThreadDeviceType GenericThreadStackManagerImpl_OpenThread<I
 
     if (linkMode.mDeviceType)
     {
+#if defined(EFR32_OPENTHREAD_API) || defined(OPENTHREAD_API_VERSION)
+        if (otThreadIsRouterEligible(mOTInst))
+#else // !EFR32_OPENTHREAD_API && !OPENTHREAD_API_VERSION
         if (otThreadIsRouterRoleEnabled(mOTInst))
+#endif // !EFR32_OPENTHREAD_API && !OPENTHREAD_API_VERSION
         {
             deviceType = ConnectivityManager::kThreadDeviceType_Router;
         }
@@ -463,7 +480,11 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::_SetThreadDevic
     case ConnectivityManager::kThreadDeviceType_FullEndDevice:
         linkMode.mDeviceType = true;
         linkMode.mRxOnWhenIdle = true;
+#if defined(EFR32_OPENTHREAD_API) || defined(OPENTHREAD_API_VERSION)
+        otThreadSetRouterEligible(mOTInst, deviceType == ConnectivityManager::kThreadDeviceType_Router);
+#else // !EFR32_OPENTHREAD_API && !OPENTHREAD_API_VERSION
         otThreadSetRouterRoleEnabled(mOTInst, deviceType == ConnectivityManager::kThreadDeviceType_Router);
+#endif // !EFR32_OPENTHREAD_API && !OPENTHREAD_API_VERSION
         break;
     case ConnectivityManager::kThreadDeviceType_MinimalEndDevice:
         linkMode.mDeviceType = false;
@@ -652,14 +673,18 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::_GetAndLogThrea
                      "MAC Rx Unicast:               %d\n"
                      "MAC Rx Broadcast:             %d\n"
                      "MAC Rx Data:                  %d\n"
-                     "MAC Rx Data Polls:            %d\n"
+                     "MAC Rx Data Polls:            %d",
+                     counterEvent.phyRx, counterEvent.macUnicastRx, counterEvent.macBroadcastRx,
+                     counterEvent.macRxData, counterEvent.macRxDataPoll);
+
+    WeaveLogProgress(DeviceLayer,
+                     "Rx Counters (Contd.):\n"
                      "MAC Rx Beacons:               %d\n"
                      "MAC Rx Beacon Reqs:           %d\n"
                      "MAC Rx Other:                 %d\n"
                      "MAC Rx Filtered Whitelist:    %d\n"
-                     "MAC Rx Filtered DestAddr:     %d\n",
-                     counterEvent.phyRx, counterEvent.macUnicastRx, counterEvent.macBroadcastRx, counterEvent.macRxData,
-                     counterEvent.macRxDataPoll, counterEvent.macRxBeacon, counterEvent.macRxBeaconReq, counterEvent.macRxOtherPkt,
+                     "MAC Rx Filtered DestAddr:     %d",
+                     counterEvent.macRxBeacon, counterEvent.macRxBeaconReq, counterEvent.macRxOtherPkt,
                      counterEvent.macRxFilterWhitelist, counterEvent.macRxFilterDestAddr);
 
     WeaveLogProgress(DeviceLayer,
@@ -668,14 +693,18 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::_GetAndLogThrea
                      "MAC Tx Unicast:               %d\n"
                      "MAC Tx Broadcast:             %d\n"
                      "MAC Tx Data:                  %d\n"
-                     "MAC Tx Data Polls:            %d\n"
+                     "MAC Tx Data Polls:            %d",
+                     counterEvent.phyTx, counterEvent.macUnicastTx, counterEvent.macBroadcastTx, counterEvent.macTxData,
+                     counterEvent.macTxDataPoll);
+
+    WeaveLogProgress(DeviceLayer,
+                     "Tx Counters (Contd.):\n"
                      "MAC Tx Beacons:               %d\n"
                      "MAC Tx Beacon Reqs:           %d\n"
                      "MAC Tx Other:                 %d\n"
                      "MAC Tx Retry:                 %d\n"
-                     "MAC Tx CCA Fail:              %d\n",
-                     counterEvent.phyTx, counterEvent.macUnicastTx, counterEvent.macBroadcastTx, counterEvent.macTxData,
-                     counterEvent.macTxDataPoll, counterEvent.macTxBeacon, counterEvent.macTxBeaconReq, counterEvent.macTxOtherPkt,
+                     "MAC Tx CCA Fail:              %d",
+                     counterEvent.macTxBeacon, counterEvent.macTxBeaconReq, counterEvent.macTxOtherPkt,
                      counterEvent.macTxRetry, counterEvent.macTxFailCca);
 
     WeaveLogProgress(DeviceLayer,
@@ -685,16 +714,16 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::_GetAndLogThrea
                      "MAC Rx Unknown Neighbor Fail: %d\n"
                      "MAC Rx Invalid Src Addr Fail: %d\n"
                      "MAC Rx FCS Fail:              %d\n"
-                     "MAC Rx Other Fail:            %d\n",
+                     "MAC Rx Other Fail:            %d",
                      counterEvent.macRxFailDecrypt, counterEvent.macRxFailNoFrame, counterEvent.macRxFailUnknownNeighbor,
                      counterEvent.macRxFailInvalidSrcAddr, counterEvent.macRxFailFcs, counterEvent.macRxFailOther);
 
     eventId = nl::LogEvent(&counterEvent);
-    WeaveLogProgress(DeviceLayer, "OpenThread Telemetry Stats Event Id: %u\n", eventId);
-
-    Impl()->UnlockThreadStack();
+    WeaveLogProgress(DeviceLayer, "OpenThread Telemetry Stats Event Id: %u", eventId);
 
 exit:
+    Impl()->UnlockThreadStack();
+
     return err;
 }
 
@@ -740,21 +769,21 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::_GetAndLogThrea
                      "Parent Last RSSI: %d\n"
                      "Partition ID:     %d\n"
                      "Extended Address: %02X%02X:%02X%02X:%02X%02X:%02X%02X\n"
-                     "Instant RSSI:     %d\n",
+                     "Instant RSSI:     %d",
                      topologyEvent.rloc16, topologyEvent.routerId, topologyEvent.leaderRouterId, topologyEvent.parentAverageRssi,
                      topologyEvent.parentLastRssi, topologyEvent.partitionId, topologyEvent.extAddress.mBuf[0], topologyEvent.extAddress.mBuf[1],
                      topologyEvent.extAddress.mBuf[2], topologyEvent.extAddress.mBuf[3], topologyEvent.extAddress.mBuf[4],
                      topologyEvent.extAddress.mBuf[5], topologyEvent.extAddress.mBuf[6], topologyEvent.extAddress.mBuf[7], topologyEvent.instantRssi);
 
     eventId = nl::LogEvent(&topologyEvent);
-    WeaveLogProgress(DeviceLayer, "OpenThread Telemetry Stats Event Id: %u\n", eventId);
-
-    Impl()->UnlockThreadStack();
+    WeaveLogProgress(DeviceLayer, "OpenThread Telemetry Stats Event Id: %u", eventId);
 
 exit:
+    Impl()->UnlockThreadStack();
+
     if (err != WEAVE_NO_ERROR)
     {
-        WeaveLogError(DeviceLayer, "GetAndLogThreadTopologyMinimul failed: %s", nl::ErrorStr(err));
+        WeaveLogError(DeviceLayer, "GetAndLogThreadTopologyMinimal failed: %s", nl::ErrorStr(err));
     }
 
     return err;
@@ -852,26 +881,30 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::_GetAndLogThrea
                      "Leader Router ID:      %u\n"
                      "Leader Address:        %02X%02X:%02X%02X:%02X%02X:%02X%02X:%02X%02X:%02X%02X:%02X%02X:%02X%02X\n"
                      "Leader Weight:         %d\n"
-                     "Local Leader Weight:   %d\n"
+                     "Local Leader Weight:   %d",
+                     fullTopoEvent.rloc16, fullTopoEvent.routerId, fullTopoEvent.leaderRouterId,
+                     fullTopoEvent.leaderAddress.mBuf[0], fullTopoEvent.leaderAddress.mBuf[1], fullTopoEvent.leaderAddress.mBuf[2], fullTopoEvent.leaderAddress.mBuf[3],
+                     fullTopoEvent.leaderAddress.mBuf[4], fullTopoEvent.leaderAddress.mBuf[5], fullTopoEvent.leaderAddress.mBuf[6], fullTopoEvent.leaderAddress.mBuf[7],
+                     fullTopoEvent.leaderAddress.mBuf[8], fullTopoEvent.leaderAddress.mBuf[9], fullTopoEvent.leaderAddress.mBuf[10], fullTopoEvent.leaderAddress.mBuf[11],
+                     fullTopoEvent.leaderAddress.mBuf[12], fullTopoEvent.leaderAddress.mBuf[13], fullTopoEvent.leaderAddress.mBuf[14], fullTopoEvent.leaderAddress.mBuf[15],
+                     fullTopoEvent.leaderWeight, fullTopoEvent.leaderLocalWeight);
+
+    WeaveLogProgress(DeviceLayer,
+                     "Thread Topology (Contd.):\n"
                      "Network Data Len:      %d\n"
                      "Network Data Version:  %d\n"
                      "Extended Address:      %02X%02X:%02X%02X:%02X%02X:%02X%02X\n"
                      "Partition ID:          %X\n"
                      "Instant RSSI:          %d\n"
                      "Neighbor Table Length: %d\n"
-                     "Child Table Length:    %d\n",
-                     fullTopoEvent.rloc16, fullTopoEvent.routerId, fullTopoEvent.leaderRouterId,
-                     fullTopoEvent.leaderAddress.mBuf[0], fullTopoEvent.leaderAddress.mBuf[1], fullTopoEvent.leaderAddress.mBuf[2], fullTopoEvent.leaderAddress.mBuf[3],
-                     fullTopoEvent.leaderAddress.mBuf[4], fullTopoEvent.leaderAddress.mBuf[5], fullTopoEvent.leaderAddress.mBuf[6], fullTopoEvent.leaderAddress.mBuf[7],
-                     fullTopoEvent.leaderAddress.mBuf[8], fullTopoEvent.leaderAddress.mBuf[9], fullTopoEvent.leaderAddress.mBuf[10], fullTopoEvent.leaderAddress.mBuf[11],
-                     fullTopoEvent.leaderAddress.mBuf[12], fullTopoEvent.leaderAddress.mBuf[13], fullTopoEvent.leaderAddress.mBuf[14], fullTopoEvent.leaderAddress.mBuf[15],
-                     fullTopoEvent.leaderWeight, fullTopoEvent.leaderLocalWeight, fullTopoEvent.networkData.mLen, fullTopoEvent.networkDataVersion,
+                     "Child Table Length:    %d",
+                     fullTopoEvent.networkData.mLen, fullTopoEvent.networkDataVersion,
                      fullTopoEvent.extAddress.mBuf[0], fullTopoEvent.extAddress.mBuf[1], fullTopoEvent.extAddress.mBuf[2], fullTopoEvent.extAddress.mBuf[3],
                      fullTopoEvent.extAddress.mBuf[4], fullTopoEvent.extAddress.mBuf[5], fullTopoEvent.extAddress.mBuf[6], fullTopoEvent.extAddress.mBuf[7],
                      fullTopoEvent.partitionId, fullTopoEvent.instantRssi, fullTopoEvent.neighborTableSize, fullTopoEvent.childTableSize);
 
     eventId = nl::LogEvent(&fullTopoEvent);
-    WeaveLogProgress(DeviceLayer, "OpenThread Full Topology Event Id: %u\n", eventId);
+    WeaveLogProgress(DeviceLayer, "OpenThread Full Topology Event Id: %u", eventId);
 
     // Populate the neighbor event options.
     // This way the neighbor topology entries are linked to the actual topology full event.
@@ -913,7 +946,7 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::_GetAndLogThrea
             neighborTopoEvent.SetTimeoutPresent();
             neighborTopoEvent.SetNetworkDataVersionPresent();
 
-            snprintf(printBuf, TELEM_PRINT_BUFFER_SIZE, ", Timeout: %10lu NetworkDataVersion: %3d",
+            snprintf(printBuf, TELEM_PRINT_BUFFER_SIZE, ", Timeout: %10" PRIu32 " NetworkDataVersion: %3d",
                                neighborTopoEvent.timeout, neighborTopoEvent.networkDataVersion);
         }
         else
@@ -932,27 +965,30 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::_GetAndLogThrea
                          "AvgRSSI:           %3d\n"
                          "LastRSSI:          %3d\n"
                          "LinkFrameCounter:  %10d\n"
-                         "MleFrameCounter:   %10d\n"
-                         "RxOnWhenIdle:      %c\n"
-                         "SecureDataRequest: %c\n"
-                         "FullFunction:      %c\n"
-                         "FullNetworkData:   %c\n"
-                         "IsChild:           %c%s\n",
+                         "MleFrameCounter:   %10d",
                          i, neighborTopoEvent.extAddress.mBuf[0], neighborTopoEvent.extAddress.mBuf[1], neighborTopoEvent.extAddress.mBuf[2],
                          neighborTopoEvent.extAddress.mBuf[3], neighborTopoEvent.extAddress.mBuf[4], neighborTopoEvent.extAddress.mBuf[5],
                          neighborTopoEvent.extAddress.mBuf[6], neighborTopoEvent.extAddress.mBuf[7], neighborTopoEvent.rloc16, neighborTopoEvent.age,
                          neighborTopoEvent.linkQualityIn, neighborTopoEvent.averageRssi, neighborTopoEvent.lastRssi, neighborTopoEvent.linkFrameCounter,
-                         neighborTopoEvent.mleFrameCounter, neighborTopoEvent.rxOnWhenIdle ? 'Y' : 'n', neighborTopoEvent.secureDataRequest ? 'Y' : 'n',
+                         neighborTopoEvent.mleFrameCounter);
+
+        WeaveLogProgress(DeviceLayer,
+                         "RxOnWhenIdle:      %c\n"
+                         "SecureDataRequest: %c\n"
+                         "FullFunction:      %c\n"
+                         "FullNetworkData:   %c\n"
+                         "IsChild:           %c%s",
+                         neighborTopoEvent.rxOnWhenIdle ? 'Y' : 'n', neighborTopoEvent.secureDataRequest ? 'Y' : 'n',
                          neighborTopoEvent.fullFunction ? 'Y' : 'n', neighborTopoEvent.fullNetworkData ? 'Y' : 'n',
                          neighborTopoEvent.isChild ? 'Y' : 'n', printBuf);
 
         eventId = nl::LogEvent(&neighborTopoEvent, neighborTopoOpts);
-        WeaveLogProgress(DeviceLayer, "OpenThread Neighbor TopoEntry[%u] Event Id: %ld\n", i, eventId);
+        WeaveLogProgress(DeviceLayer, "OpenThread Neighbor TopoEntry[%u] Event Id: %ld", i, eventId);
     }
 
+exit:
     Impl()->UnlockThreadStack();
 
-exit:
     if (err != WEAVE_NO_ERROR)
     {
         WeaveLogError(DeviceLayer, "GetAndLogThreadTopologyFull failed: %s", nl::ErrorStr(err));
@@ -984,8 +1020,22 @@ WEAVE_ERROR GenericThreadStackManagerImpl_OpenThread<ImplClass>::DoInit(otInstan
     // create or acquire a singleton instance of OpenThread.
     if (otInst == NULL)
     {
+#if defined(WEAVE_DEVICE_LAYER_TARGET_ESP32) && WEAVE_DEVICE_LAYER_TARGET_ESP32
+        WeaveLogError(DeviceLayer, "otInstance is not supplied, create a new instance");
+        size_t instanceSize = 0;
+
+        // Get the instance size.
+        otInstanceInit(NULL, &instanceSize);
+        void *instanceBuffer = malloc(instanceSize);
+        otInst = otInstanceInit(instanceBuffer, &instanceSize);
+#else
         otInst = otInstanceInitSingle();
+#endif
         VerifyOrExit(otInst != NULL, err = MapOpenThreadError(OT_ERROR_FAILED));
+    }
+    else
+    {
+        WeaveLogError(DeviceLayer, "Using existing otInstance: %p", otInst);
     }
 
     mOTInst = otInst;

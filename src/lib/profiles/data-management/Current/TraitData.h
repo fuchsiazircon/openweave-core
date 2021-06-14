@@ -36,6 +36,10 @@
 #include <Weave/Support/CodeUtils.h>
 #include <Weave/Profiles/data-management/MessageDef.h>
 
+#if WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
+#include <string>
+#endif // WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
+
 namespace nl {
 namespace Weave {
 namespace Profiles {
@@ -356,6 +360,16 @@ public:
      * @retval other           Was unable to convert the handle to a TLV path
      */
     WEAVE_ERROR MapHandleToPath(PropertyPathHandle aHandle, nl::Weave::TLV::TLVWriter & aPathWriter) const;
+
+#if WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
+    /**
+     * Convert the path handle to a std string path
+     *
+     * @retval #WEAVE_NO_ERROR On success.
+     * @retval other           Was unable to convert the handle to a std string path
+     */
+    WEAVE_ERROR MapHandleToPath(PropertyPathHandle aHandle, std::string & aPathString) const;
+#endif //WEAVE_CONFIG_DATA_MANAGEMENT_CLIENT_EXPERIMENTAL
 
     /**
      * Given a path handle and a reader positioned on the corresponding data element, process the data buffer pointed to by the
@@ -768,6 +782,8 @@ private:
     /* Set to true if sink accepts subscriptionless notifications */
     bool mAcceptsSubscriptionlessNotifications;
 #endif // WDM_ENABLE_SUBSCRIPTIONLESS_NOTIFICATION
+
+    friend class TestTdm;
 };
 
 #if WEAVE_CONFIG_ENABLE_WDM_UPDATE
@@ -791,6 +807,7 @@ public:
                                 bool & aIsNull, bool & aIsPresent) __OVERRIDE;
 
     WEAVE_ERROR SetUpdated(SubscriptionClient * apSubClient, PropertyPathHandle aPropertyHandle, bool aIsConditional = false);
+    WEAVE_ERROR ClearUpdated(SubscriptionClient * apSubClient, PropertyPathHandle aPropertyHandle);
 
     void Lock(SubscriptionClient * apSubClient);
     void Unlock(SubscriptionClient * apSubClient);
@@ -814,6 +831,7 @@ public:
 private:
     friend class SubscriptionClient;
     friend class UpdateEncoder;
+    friend class WdmUpdateServerTest;
 
     /**
      * Checks if a DataVersion is more recent than the one currently stored in the Sink.
@@ -897,7 +915,7 @@ public:
 
     enum EventType
     {
-        kEvent_DataSourceMax
+        kEventDataSourceMax
     };
     /*
      * Invoked either by the base class or by an external agent (like the subscription engine) to signal the occurrence of an event
@@ -913,6 +931,9 @@ public:
     bool IsRootDirty(void) const { return mRootIsDirty; }
     bool mRootIsDirty;
 #endif
+
+    // Set current version of the data in this source.
+    void SetVersion(uint64_t version) { mVersion = version; }
 
 protected: // IGetDataDelegate
     /*
@@ -937,9 +958,6 @@ protected: // IGetDataDelegate
     }
 #endif
 
-    // Set current version of the data in this source.
-    void SetVersion(uint64_t version) { mVersion = version; }
-
     // Increment current version of the data in this source.
     void IncrementVersion(void);
     // Controls whether mVersion is incremented automatically or not.
@@ -948,6 +966,7 @@ protected: // IGetDataDelegate
     const TraitSchemaEngine * mSchemaEngine;
 
 private:
+    friend class WdmUpdateServerTest;
     // Current version of the data in this source.
     uint64_t mVersion;
     // Tracks whether SetDirty was called within a Lock/Unlock 'session'
@@ -985,21 +1004,14 @@ public:
 
     enum EventType
     {
-        kEventChangeFirst = kEvent_DataSourceMax,
-
-        /* Signals the beginning of a change record which in certain scenarios can span multiple data elements over multiple
-         * update requests (the latter only a possibility if the data being transmitted is unable to fit within a single packet)
-         */
-        kEventChangeBegin,
-
         /* Start of a data element */
-        kEventDataElementBegin,
+        kEventDataElementBegin = kEventDataSourceMax + 1,
 
         /* End of a data element */
         kEventDataElementEnd,
 
-        /* End of a change record */
-        kEventChangeEnd,
+        /* Signal complete of update processing */
+        kEventUpdateProcessingComplete,
 
         /* Start of replacement of an entire dictionary */
         kEventDictionaryReplaceBegin,
@@ -1027,7 +1039,7 @@ public:
         /* Signals the termination of a subscription either due to an error, or the subscription was cancelled */
         kEventSubscriptionTerminated,
 
-        kEvent_UpdatableDataSourceMax
+        kEventUpdatableDataSourceMax
     };
 
     union InEventParam
