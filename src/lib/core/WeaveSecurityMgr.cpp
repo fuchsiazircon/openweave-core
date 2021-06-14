@@ -2472,6 +2472,12 @@ bool WeaveSecurityManager::IsKeyError(WEAVE_ERROR err)
             err == WEAVE_ERROR_UNKNOWN_KEY_TYPE ||
             err == WEAVE_ERROR_INVALID_USE_OF_SESSION_KEY ||
             err == WEAVE_ERROR_UNSUPPORTED_ENCRYPTION_TYPE);
+
+    // NOTE: This method should NOT return true for WEAVE_ERROR_SESSION_KEY_SUSPENDED.
+    // A suspended session is one that has been serialized for persistence.  Once this
+    // has happened, subsequent inbound messages referencing the session should not
+    // provoke a Key Error back to the sender, lest they cause the other end of the
+    // session to abort.
 }
 
 /**
@@ -2508,6 +2514,7 @@ WEAVE_ERROR WeaveSecurityManager::SendKeyErrorMsg(WeaveMessageInfo *rcvdMsgInfo,
     }
     else
     {
+        con->PeerNodeId = rcvdMsgInfo->SourceNodeId;
         ec = ExchangeManager->NewContext(con, this);
     }
     VerifyOrExit(ec != NULL, err = WEAVE_ERROR_NO_MEMORY);

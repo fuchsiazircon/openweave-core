@@ -66,6 +66,8 @@ NetworkProvisioningServer::NetworkProvisioningServer()
  */
 WEAVE_ERROR NetworkProvisioningServer::Init(WeaveExchangeManager *exchangeMgr)
 {
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+
     ExchangeMgr = exchangeMgr;
     FabricState = exchangeMgr->FabricState;
     mCurOp = NULL;
@@ -73,10 +75,16 @@ WEAVE_ERROR NetworkProvisioningServer::Init(WeaveExchangeManager *exchangeMgr)
     mLastOpResult.StatusProfileId = kWeaveProfile_Common;
     mLastOpResult.StatusCode = Common::kStatus_Success;
     mLastOpResult.SysError = WEAVE_NO_ERROR;
+    memset(&mCredentialAccessSession, 0, sizeof(mCredentialAccessSession));
 
     // Register to receive unsolicited Network Provisioning messages from the exchange manager.
-    WEAVE_ERROR err =
+    err =
         ExchangeMgr->RegisterUnsolicitedMessageHandler(kWeaveProfile_NetworkProvisioning, HandleRequest, this);
+    SuccessOrExit(err);
+
+    err = RegisterSessionEndCallbackWithFabricState();
+
+exit:
 
     return err;
 }
@@ -104,6 +112,7 @@ WEAVE_ERROR NetworkProvisioningServer::Shutdown()
 void NetworkProvisioningServer::SetDelegate(NetworkProvisioningDelegate *delegate)
 {
     mDelegate = delegate;
+    mDelegate->Server = this;
 }
 
 /**
@@ -195,6 +204,14 @@ WEAVE_ERROR NetworkProvisioningServer::SendAddNetworkComplete(uint32_t networkId
     VerifyOrExit(mDelegate != NULL, err = WEAVE_ERROR_INCORRECT_STATE);
     VerifyOrExit(mCurOp != NULL, err = WEAVE_ERROR_INCORRECT_STATE);
 
+    // Authorize the current session for privileged access to secret
+    // credential information.
+    if (mCurOp->EncryptionType != kWeaveEncryptionType_None &&
+        WeaveKeyId::IsSessionKey(mCurOp->KeyId))
+    {
+        GrantCredentialAccessPrivilege(mCurOp->KeyId, mCurOp->PeerNodeId);
+    }
+
     respBuf = PacketBuffer::NewWithAvailableSize(respLen);
     VerifyOrExit(respBuf != NULL, err = WEAVE_ERROR_NO_MEMORY);
 
@@ -217,6 +234,42 @@ exit:
     }
     if (respBuf != NULL)
         PacketBuffer::Free(respBuf);
+    return err;
+}
+
+/**
+ * Send a GetWirelessRegulatoryConfigComplete message to the peer.
+ *
+ * @param[in]   resultsTLV   A packet buffer containing the wireless regulatory configuration information
+ *                           to be returned.
+ *
+ * @retval #WEAVE_ERROR_INCORRECT_STATE     If the Network Provisioning Server is not initialized correctly.
+ * @retval #WEAVE_ERROR_NO_MEMORY           On failure to allocate an PacketBuffer.
+ * @retval #WEAVE_NO_ERROR                  On success.
+ * @retval other                            Other Weave or platform-specific error codes indicating that an error
+ *                                          occurred preventing the device from sending the Add Network Complete message.
+ */
+WEAVE_ERROR NetworkProvisioningServer::SendGetWirelessRegulatoryConfigComplete(PacketBuffer *resultsTLV)
+{
+    WEAVE_ERROR err;
+
+    VerifyOrExit(mDelegate != NULL, err = WEAVE_ERROR_INCORRECT_STATE);
+    VerifyOrExit(mCurOp != NULL, err = WEAVE_ERROR_INCORRECT_STATE);
+
+    err = mCurOp->SendMessage(kWeaveProfile_NetworkProvisioning, kMgrType_GetWirelessRegulatoryConfigComplete, resultsTLV, 0);
+    resultsTLV = NULL;
+
+    mLastOpResult.StatusProfileId = kWeaveProfile_Common;
+    mLastOpResult.StatusCode = Common::kStatus_Success;
+    mLastOpResult.SysError = WEAVE_NO_ERROR;
+
+exit:
+    if (mCurOp != NULL)
+    {
+        mCurOp->Close();
+        mCurOp = NULL;
+    }
+    PacketBuffer::Free(resultsTLV);
     return err;
 }
 
@@ -265,6 +318,55 @@ exit:
         mCurOp->Close();
         mCurOp = NULL;
     }
+
+    return err;
+}
+
+/**
+ * Indicates if the session with the given node id and the session key id is
+ * authorized to retrieve secret credential information.
+ *
+ * @return Returns 'true' if the given peer is privileged, else
+ * 'false'.
+ */
+
+bool NetworkProvisioningServer::SessionHasCredentialAccessPrivilege(uint16_t keyId, uint64_t peerNodeId) const
+{
+    return (peerNodeId == mCredentialAccessSession.PeerNodeId &&
+            keyId == mCredentialAccessSession.SessionKeyId);
+}
+
+void NetworkProvisioningServer::GrantCredentialAccessPrivilege(uint16_t keyId, uint64_t peerNodeId)
+{
+    mCredentialAccessSession.PeerNodeId = peerNodeId;
+    mCredentialAccessSession.SessionKeyId = keyId;
+}
+
+void NetworkProvisioningServer::ClearCredentialAccessPrivilege(void)
+{
+    memset(&mCredentialAccessSession, 0, sizeof(mCredentialAccessSession));
+}
+
+void NetworkProvisioningServer::HandleSessionEnd(uint16_t keyId, uint64_t peerNodeId, void *context)
+{
+    NetworkProvisioningServer *server = static_cast<NetworkProvisioningServer *>(context);
+
+    // Clear the privileged session when notified of its removal by FabricState
+    if (server->SessionHasCredentialAccessPrivilege(keyId, peerNodeId))
+    {
+        server->ClearCredentialAccessPrivilege();
+    }
+}
+
+WEAVE_ERROR NetworkProvisioningServer::RegisterSessionEndCallbackWithFabricState(void)
+{
+    WEAVE_ERROR err = WEAVE_NO_ERROR;
+
+    mSessionEndCbCtxt.OnSessionRemoved = HandleSessionEnd;
+    mSessionEndCbCtxt.context = this;
+    mSessionEndCbCtxt.next = NULL;
+
+    err = FabricState->RegisterSessionEndCallback(&mSessionEndCbCtxt);
 
     return err;
 }
@@ -369,9 +471,11 @@ void NetworkProvisioningServer::HandleRequest(ExchangeContext *ec, const IPPacke
         // According to Weave Device Access Control Policy,
         // When servicing a GetNetworks message from a peer that has authenticated using PASE/PairingCode,
         // a device in an unpaired state must reject the message with an access denied error if the peer has
-        // set the IncludeCredentials flag.
+        // set the IncludeCredentials flag and the current session is not privileged to retrieve secret
+        // credentials.
         if (msgInfo->PeerAuthMode == kWeaveAuthMode_PASE_PairingCode && !delegate->IsPairedToAccount()
-                && (flags & kGetNetwork_IncludeCredentials) != 0)
+                && (flags & kGetNetwork_IncludeCredentials) != 0
+                && !server->SessionHasCredentialAccessPrivilege(msgInfo->KeyId, msgInfo->SourceNodeId))
         {
             server->SendStatusReport(kWeaveProfile_Common, Common::kStatus_AccessDenied);
             break;
@@ -408,8 +512,18 @@ void NetworkProvisioningServer::HandleRequest(ExchangeContext *ec, const IPPacke
         err = server->SendStatusReport(server->mLastOpResult.StatusProfileId, server->mLastOpResult.StatusCode, server->mLastOpResult.SysError);
         break;
 
+    case kMsgType_GetWirelessRegulatoryConfig:
+        err = delegate->HandleGetWirelessRegulatoryConfig();
+        break;
+
+    case kMsgType_SetWirelessRegulatoryConfig:
+        VerifyOrExit(dataLen >= 1, err = WEAVE_ERROR_INVALID_MESSAGE_LENGTH);
+        err = delegate->HandleSetWirelessRegulatoryConfig(payload);
+        payload = NULL;
+        break;
+
     default:
-        server->SendStatusReport(kWeaveProfile_Common, Common::kStatus_BadRequest);
+        server->SendStatusReport(kWeaveProfile_Common, Common::kStatus_UnsupportedMessage);
         break;
     }
 
@@ -424,6 +538,19 @@ exit:
 
     if (payload != NULL)
         PacketBuffer::Free(payload);
+}
+
+WEAVE_ERROR NetworkProvisioningDelegate::HandleGetWirelessRegulatoryConfig(void)
+{
+    Server->SendStatusReport(kWeaveProfile_Common, Common::kStatus_UnsupportedMessage);
+    return WEAVE_NO_ERROR;
+}
+
+WEAVE_ERROR NetworkProvisioningDelegate::HandleSetWirelessRegulatoryConfig(PacketBuffer * regConfigTLV)
+{
+    PacketBuffer::Free(regConfigTLV);
+    Server->SendStatusReport(kWeaveProfile_Common, Common::kStatus_UnsupportedMessage);
+    return WEAVE_NO_ERROR;
 }
 
 void NetworkProvisioningDelegate::EnforceAccessControl(ExchangeContext *ec, uint32_t msgProfileId, uint8_t msgType,
@@ -445,6 +572,8 @@ void NetworkProvisioningDelegate::EnforceAccessControl(ExchangeContext *ec, uint
         case kMsgType_DisableNetwork:
         case kMsgType_TestConnectivity:
         case kMsgType_GetNetworks:
+        case kMsgType_GetWirelessRegulatoryConfig:
+        case kMsgType_SetWirelessRegulatoryConfig:
         case kMsgType_GetLastResult:
 #if WEAVE_CONFIG_REQUIRE_AUTH_NETWORK_PROV
             if (msgInfo->PeerAuthMode == kWeaveAuthMode_CASE_AccessToken ||

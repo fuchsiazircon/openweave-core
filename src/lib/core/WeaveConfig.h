@@ -1881,6 +1881,22 @@
 #define WEAVE_CONFIG_ENABLE_CONDITION_LOGGING 0
 #endif // WEAVE_CONFIG_ENABLE_CONDITION_LOGGING
 
+/**
+ *  @def WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
+ *
+ *  @brief
+ *    If set to (1), use of the persistent subscription state
+ *    implementation is enabled. Default value is (0) or disabled.
+ *
+ *  @note
+ *    Enabling this profile allows applications using Weave to
+ *    persist the mutual subscription states between device and service
+ *    across device reboots.
+ *
+ */
+#ifndef WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
+#define WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE               0
+#endif // WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
 
 /**
  *  @def WEAVE_CONFIG_ENABLE_SERVICE_DIRECTORY
@@ -1903,6 +1919,23 @@
 #ifndef WEAVE_CONFIG_ENABLE_SERVICE_DIRECTORY
 #define WEAVE_CONFIG_ENABLE_SERVICE_DIRECTORY               1
 #endif // WEAVE_CONFIG_ENABLE_SERVICE_DIRECTORY
+
+/**
+ *  @def WEAVE_CONFIG_PERSIST_SERVICE_DIRECTORY
+ *
+ *  @brief
+ *    If set to (1), persistent service directory is enabled.
+ *    Default value is (0) or disabled.
+ *
+ *  @note
+ *    Enabling this feature flag persists the service directory
+ *    cache retrieved from the directory server and use it to
+ *    populate the in-memory cache at initialization time.
+ *
+ */
+#ifndef WEAVE_CONFIG_PERSIST_SERVICE_DIRECTORY
+#define WEAVE_CONFIG_PERSIST_SERVICE_DIRECTORY               0
+#endif // WEAVE_CONFIG_PERSIST_SERVICE_DIRECTORY
 
 /**
  *  @def WEAVE_CONFIG_SERVICE_DIR_CONNECT_TIMEOUT_MSECS
@@ -2284,7 +2317,7 @@
  *  @def WEAVE_CONFIG_ALWAYS_USE_LEGACY_ADD_NETWORK_MESSAGE
  *
  *  @brief
- *    Enable (1) or disable (0) the exclusive use of the depricated
+ *    Enable (1) or disable (0) the exclusive use of the deprecated
  *    version of AddNetwork() message in the Network Provisioning
  *    profile.
  *    This option should be enabled when exclusively pairing with Nest
@@ -2307,6 +2340,67 @@
 #ifndef WEAVE_CONFIG_ENABLE_IFJ_SERVICE_FABRIC_JOIN
 #define WEAVE_CONFIG_ENABLE_IFJ_SERVICE_FABRIC_JOIN         0
 #endif // WEAVE_CONFIG_ENABLE_IFJ_SERVICE_FABRIC_JOIN
+
+/**
+ *  @def WEAVE_CONFIG_DEVICE_MGR_DEMAND_ENABLE_UDP
+ *
+ *  @brief
+ *    Demand enable UDP as needed in the WeaveDeviceManager
+ *
+ *  When this option is enabled, the WeaveDeviceManager will automatically enable
+ *  listening for Weave messages over UDP whenever required to perform a device
+ *  management operation, and disable it when the operation completes.
+ *
+ *  This feature can be used to reduce competition for UDP listening ports the
+ *  WeaveDeviceManager is used in multiple processes on the same host.
+ *
+ */
+#ifndef WEAVE_CONFIG_DEVICE_MGR_DEMAND_ENABLE_UDP
+#define WEAVE_CONFIG_DEVICE_MGR_DEMAND_ENABLE_UDP     0
+#endif // WEAVE_CONFIG_DEVICE_MGR_DEMAND_ENABLE_UDP
+
+/**
+ *  @def WEAVE_CONFIG_MAX_SOFTWARE_VERSION_LENGTH
+ *
+ *  @brief
+ *    Maximum length of the software version field
+ *    in DeviceDescription.
+ *
+ */
+#ifndef WEAVE_CONFIG_MAX_SOFTWARE_VERSION_LENGTH
+#define WEAVE_CONFIG_MAX_SOFTWARE_VERSION_LENGTH           32
+#endif // WEAVE_CONFIG_MAX_SOFTWARE_VERSION_LENGTH
+
+/**
+ *  @def WEAVE_CONFIG_ENABLE_OFFLOAD_EVENTS_FIRST
+ *
+ *  @brief
+ *    Enable offloading of events before trait properties
+ *
+ *  When this option is enabled, WeaveDataManagement will first
+ *  attempt to pack events from the eventlist into the NotifyRequest
+ *  message before adding modified trait data properties from
+ *  the datalist.
+ *
+ *  This feature can be useful in systems that might need
+ *  the events to be dispatched as early as possible.
+ *
+ */
+#ifndef WEAVE_CONFIG_ENABLE_OFFLOAD_EVENTS_FIRST
+#define WEAVE_CONFIG_ENABLE_OFFLOAD_EVENTS_FIRST            0
+#endif // WEAVE_CONFIG_ENABLE_OFFLOAD_EVENTS_FIRST
+
+/**
+ * @def WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
+ *
+ * @brief
+ *   When this option is enabled, Weave will try to restore the TCP connection
+ *   first before attempting to establish a new one.
+ *
+ */
+#ifndef WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
+#define WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED            (INET_CONFIG_TCP_CONN_REPAIR_SUPPORTED)
+#endif // WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
 
 /**
  * @def WEAVE_NON_PRODUCTION_MARKER

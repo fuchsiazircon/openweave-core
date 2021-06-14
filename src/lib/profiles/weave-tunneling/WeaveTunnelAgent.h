@@ -217,6 +217,12 @@ public:
  */
     AgentState GetWeaveTunnelAgentState(void);
 
+/**
+ * Get the Primary Tunnel Connection
+ *
+ */
+    nl::Weave::WeaveConnection * GetPrimaryTunnelConnection(void) const;
+
 #if WEAVE_CONFIG_TUNNEL_TCP_USER_TIMEOUT_SUPPORTED
 /**
  *  Configure the TCP user timeout option on the primary tunnel connection.
@@ -265,6 +271,23 @@ public:
  *
  */
     WEAVE_ERROR ResetPrimaryReconnectBackoff(bool reconnectImmediately);
+
+#if WEAVE_CONFIG_PERSIST_CONNECTED_SESSION
+/**
+ * Set Callbacks for persisted tunnel connection
+ */
+    void SetCallbacksForPersistedTunnelConnection(WeaveTunnelConnectionMgr::PersistedSecureSessionExistsFunct aIsPersistedTunnelSessionPresent,
+                                                  WeaveTunnelConnectionMgr::LoadPersistedSessionFunct aLoadPersistedTunnelSession);
+#endif // WEAVE_CONFIG_PERSIST_CONNECTED_SESSION
+
+#if WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
+/**
+ * Set the callback to get TCP connection repair info
+ */
+    void SetTunnelConnectionRepairInfoCallback(TunnelType tunType,
+                                               nl::Weave::WeaveConnection::ConnectionRepairInfoGetterFunct aGetConnectionRepairInfo,
+                                               void *repairCtxt);
+#endif // WEAVE_CONFIG_TCP_CONN_REPAIR_SUPPORTED
 
 #if WEAVE_CONFIG_TUNNEL_FAILOVER_SUPPORTED
 
@@ -662,9 +685,9 @@ private:
 
     // Tunnel Control post-processing functions
 
-    void WeaveTunnelConnectionUp(const WeaveMessageInfo *msgInfo,
-                                 const WeaveTunnelConnectionMgr *connMgr,
-                                 const bool isRoutingRestricted);
+    void WeaveTunnelUp(const WeaveMessageInfo *msgInfo,
+                       const WeaveTunnelConnectionMgr *connMgr,
+                       const bool isRoutingRestricted);
     void WeaveTunnelConnectionDown(const WeaveTunnelConnectionMgr *connMgr, WEAVE_ERROR conErr);
     void WeaveTunnelServiceReconnectRequested(const WeaveTunnelConnectionMgr *connMgr,
                                               const char *redirectHost, const uint16_t redirectPort);
@@ -684,6 +707,7 @@ private:
                                                 WEAVE_ERROR conErr);
 #endif // WEAVE_CONFIG_TUNNEL_FAILOVER_SUPPORTED
     void WeaveTunnelConnectionErrorNotify(const WeaveTunnelConnectionMgr *connMgr, WEAVE_ERROR conErr);
+    void WeaveTunnelConnectionEstablishedNotify(const WeaveTunnelConnectionMgr *connMgr);
 
 #if WEAVE_CONFIG_TUNNEL_LIVENESS_SUPPORTED
     void RestartTunnelLivenessTimer(TunnelType tunType);

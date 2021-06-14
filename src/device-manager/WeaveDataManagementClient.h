@@ -36,8 +36,13 @@
 #include <SystemLayer/SystemPacketBuffer.h>
 #include <Weave/Profiles/data-management/SubscriptionClient.h>
 #include <Weave/Profiles/data-management/Current/GenericTraitCatalogImpl.h>
+#include <Weave/Profiles/data-management/Current/EventProcessor.h>
 #include <map>
+#include <memory>
 #include <vector>
+#include "WeaveDeviceManager.h"
+
+#include <chrono>
 
 namespace nl {
 namespace Weave {
@@ -69,11 +74,23 @@ public:
 
 class GenericTraitUpdatableDataSink;
 class WdmClient;
-class DeviceStatus;
+class WdmEventProcessor;
+
+class WdmClientFlushUpdateStatus
+{
+public:
+    uint32_t mErrorCode;
+    DeviceStatus mDevStatus;
+    const char * mpPath;
+    uint32_t mPathLen;
+    TraitDataSink * mpDataSink;
+};
 
 extern "C" {
 typedef void (*DMCompleteFunct)(void * appState, void * appReqState);
 typedef void (*DMErrorFunct)(void * appState, void * appReqState, WEAVE_ERROR err, DeviceStatus * devStatus);
+typedef void (*DMFlushUpdateCompleteFunct)(void * appState, void * appReqState, uint16_t pathCount,
+                                           WdmClientFlushUpdateStatus * statusResults);
 typedef WEAVE_ERROR (*GetDataHandleFunct)(void * apContext, const TraitCatalogBase<TraitDataSink> * const apCatalog,
                                           TraitDataHandle & aHandle);
 };
@@ -81,6 +98,8 @@ typedef WEAVE_ERROR (*GetDataHandleFunct)(void * apContext, const TraitCatalogBa
 class NL_DLL_EXPORT GenericTraitUpdatableDataSink : public nl::Weave::Profiles::DataManagement::TraitUpdatableDataSink
 {
     friend class WdmClient;
+    using nl::Weave::Profiles::DataManagement_Current::TraitDataSink::SetData;
+    using nl::Weave::Profiles::DataManagement_Current::TraitUpdatableDataSink::GetData;
 
 private:
     GenericTraitUpdatableDataSink(const nl::Weave::Profiles::DataManagement::TraitSchemaEngine * aEngine, WdmClient * apWdmClient);
@@ -112,6 +131,8 @@ public:
     WEAVE_ERROR GetTLVBytes(const char * apPath, BytesData * apBytesData);
     WEAVE_ERROR IsNull(const char * apPath, bool & aIsNull);
     WEAVE_ERROR GetStringArray(const char * apPath, std::vector<std::string> & aValueVector);
+
+    WEAVE_ERROR DeleteData(const char * apPath);
 
     void * mpAppState;
 
@@ -151,6 +172,7 @@ private:
 class NL_DLL_EXPORT WdmClient
 {
     friend class GenericTraitUpdatableDataSink;
+    friend class WdmEventProcessor;
 
 public:
     enum
@@ -170,10 +192,13 @@ public:
     WEAVE_ERROR NewDataSink(const ResourceIdentifier & aResourceId, uint32_t aProfileId, uint64_t aInstanceId, const char * apPath,
                             GenericTraitUpdatableDataSink *& apGenericTraitUpdatableDataSink);
 
-    WEAVE_ERROR FlushUpdate(void * apAppReqState, DMCompleteFunct onComplete, DMErrorFunct onError);
+    WEAVE_ERROR FlushUpdate(void * apAppReqState, DMFlushUpdateCompleteFunct onComplete, DMErrorFunct onError);
 
     WEAVE_ERROR RefreshData(void * apAppReqState, DMCompleteFunct onComplete, DMErrorFunct onError,
-                            GetDataHandleFunct getDataHandleCb);
+                            GetDataHandleFunct getDataHandleCb, bool aFetchEvents = false);
+
+    WEAVE_ERROR GetEvents(BytesData * aBytes);
+    void SetEventFetchingTimeout(uint32_t aTimeoutSec);
 
     void * mpAppState;
 
@@ -190,6 +215,7 @@ private:
     union
     {
         DMCompleteFunct General;
+        DMFlushUpdateCompleteFunct FlushUpdate;
     } mOnComplete;
     DMErrorFunct mOnError;
     GetDataHandleFunct mGetDataHandle;
@@ -199,15 +225,22 @@ private:
     static void ClientEventCallback(void * const aAppState, SubscriptionClient::EventID aEvent,
                                     const SubscriptionClient::InEventParam & aInParam,
                                     SubscriptionClient::OutEventParam & aOutParam);
-
     WEAVE_ERROR RefreshData(void * apAppReqState, void * apContext, DMCompleteFunct onComplete, DMErrorFunct onError,
-                            GetDataHandleFunct getDataHandleCb);
+                            GetDataHandleFunct getDataHandleCb, bool aWithEvents);
     WEAVE_ERROR GetDataSink(const ResourceIdentifier & aResourceId, uint32_t aProfileId, uint64_t aInstanceId,
                             GenericTraitUpdatableDataSink *& apGenericTraitUpdatableDataSink);
     WEAVE_ERROR SubscribePublisherTrait(const ResourceIdentifier & aResourceId, const uint64_t & aInstanceId,
                                         PropertyPathHandle aBasePathHandle, TraitDataSink * apDataSink);
 
     WEAVE_ERROR UnsubscribePublisherTrait(TraitDataSink * apDataSink);
+
+    WEAVE_ERROR UpdateFailedPathResults(WdmClient * const apWdmClient, TraitDataHandle mTraitDataHandle,
+                                        PropertyPathHandle mPropertyPathHandle, uint32_t aReason, uint32_t aStatusProfileId,
+                                        uint16_t aStatusCode);
+
+    WEAVE_ERROR ProcessEvent(nl::Weave::TLV::TLVReader inReader, const EventProcessor::EventHeader & inEventHeader);
+
+    WEAVE_ERROR PrepareLastObservedEventList(uint32_t & aEventListLen);
 
     GenericTraitSinkCatalog mSinkCatalog;
     TraitPath * mpPublisherPathList;
@@ -217,7 +250,41 @@ private:
     void * mpContext;
     void * mpAppReqState;
     OpState mOpState;
+    std::vector<std::string> mFailedPaths;
+    std::vector<WdmClientFlushUpdateStatus> mFailedFlushPathStatus;
+
+    std::unique_ptr<WdmEventProcessor> mpWdmEventProcessor;
+    std::string mEventStrBuffer;
+
+    // Three flags for event fetching
+    // If EventFetching is enabled
+    // If we limit the event fetching time
+    // If event fetching time limit exceeded (TLE)
+    bool mEnableEventFetching, mLimitEventFetchTimeout, mEventFetchingTLE;
+
+    std::chrono::time_point<std::chrono::system_clock> mEventFetchTimeout;
+    std::chrono::seconds mEventFetchTimeLimit;
+    SubscriptionClient::LastObservedEvent mLastObservedEventByImportance[kImportanceType_Last - kImportanceType_First + 1];
+    SubscriptionClient::LastObservedEvent
+        mLastObservedEventByImportanceForSending[kImportanceType_Last - kImportanceType_First + 1];
 };
+
+class WdmEventProcessor : public EventProcessor
+{
+public:
+    WdmEventProcessor(uint64_t aNodeId, WdmClient * aWdmClient);
+    virtual ~WdmEventProcessor() = default;
+
+protected:
+    WEAVE_ERROR ProcessEvent(nl::Weave::TLV::TLVReader inReader, nl::Weave::Profiles::DataManagement::SubscriptionClient & inClient,
+                             const EventHeader & inEventHeader) override;
+
+    WEAVE_ERROR GapDetected(const EventHeader & inEventHeader) override;
+
+private:
+    WdmClient * mWdmClient;
+};
+
 } // namespace DeviceManager
 } // namespace Weave
 } // namespace nl
