@@ -131,6 +131,34 @@ WEAVE_ERROR DeviceIdentityTraitDataSource::GetLeafData(PropertyPathHandle aLeafH
         }
         break;
 
+    case DeviceIdentityTrait::kPropertyHandle_ProductIdDescription:
+    {
+        char productIdDescription[ConfigurationManager::kMaxProductIdDescriptionLength + 1];
+        size_t productIdDescriptionLen = 0;
+        err = ConfigurationMgr().GetProductIdDescription(productIdDescription,
+                                                        sizeof(productIdDescription),
+                                                        productIdDescriptionLen);
+        VerifyOrExit(err != WEAVE_DEVICE_ERROR_CONFIG_NOT_FOUND, err = WEAVE_NO_ERROR);
+        SuccessOrExit(err);
+        err = aWriter.PutString(aTagToWrite, productIdDescription, (uint32_t)productIdDescriptionLen);
+        SuccessOrExit(err);
+        break;
+    }
+
+    case DeviceIdentityTrait::kPropertyHandle_VendorIdDescription:
+    {
+        char vendorIdDescription[ConfigurationManager::kMaxVendorIdDescriptionLength + 1];
+        size_t vendorIdDescriptionLen = 0;
+        err = ConfigurationMgr().GetVendorIdDescription(vendorIdDescription,
+                                                        sizeof(vendorIdDescription),
+                                                        vendorIdDescriptionLen);
+        VerifyOrExit(err != WEAVE_DEVICE_ERROR_CONFIG_NOT_FOUND, err = WEAVE_NO_ERROR);
+        SuccessOrExit(err);
+        err = aWriter.PutString(aTagToWrite, vendorIdDescription, (uint32_t)vendorIdDescriptionLen);
+        SuccessOrExit(err);
+        break;
+    }
+
     default:
         break;
     }

@@ -142,6 +142,16 @@
 #endif
 
 /**
+ * WEAVE_DEVICE_CONFIG_DEVICE_VENDOR_ID_DESCRIPTION
+ *
+ * The vendor-assigned string description for the organization responsible for
+ * producing the device.
+ */
+#ifndef WEAVE_DEVICE_CONFIG_DEVICE_VENDOR_ID_DESCRIPTION
+#define WEAVE_DEVICE_CONFIG_DEVICE_VENDOR_ID_DESCRIPTION ""
+#endif
+
+/**
  * WEAVE_DEVICE_CONFIG_DEVICE_PRODUCT_ID
  *
  * The unique id assigned by the device vendor to identify the product or device type.  This
@@ -149,6 +159,15 @@
  */
 #ifndef WEAVE_DEVICE_CONFIG_DEVICE_PRODUCT_ID
 #define WEAVE_DEVICE_CONFIG_DEVICE_PRODUCT_ID 65279
+#endif
+
+/**
+ * WEAVE_DEVICE_CONFIG_DEVICE_PRODUCT_ID_DESCRIPTION
+ *
+ * The vendor-assigned string description for the product.
+ */
+#ifndef WEAVE_DEVICE_CONFIG_DEVICE_PRODUCT_ID_DESCRIPTION
+#define WEAVE_DEVICE_CONFIG_DEVICE_PRODUCT_ID_DESCRIPTION ""
 #endif
 
 /**

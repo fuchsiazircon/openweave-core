@@ -26,6 +26,8 @@
 #ifndef GENERIC_CONFIGURATION_MANAGER_IMPL_H
 #define GENERIC_CONFIGURATION_MANAGER_IMPL_H
 
+#include <cstring>
+
 namespace nl {
 namespace Weave {
 namespace DeviceLayer {
@@ -52,7 +54,9 @@ public:
     WEAVE_ERROR _Init();
     WEAVE_ERROR _ConfigureWeaveStack();
     WEAVE_ERROR _GetVendorId(uint16_t & vendorId);
+    WEAVE_ERROR _GetVendorIdDescription(char * buf, size_t bufSize, size_t & vendorIdDescriptionLen);
     WEAVE_ERROR _GetProductId(uint16_t & productId);
+    WEAVE_ERROR _GetProductIdDescription(char * buf, size_t bufSize, size_t & productIdDescriptionLen);
     WEAVE_ERROR _GetProductRevision(uint16_t & productRev);
     WEAVE_ERROR _StoreProductRevision(uint16_t productRev);
     WEAVE_ERROR _GetFirmwareRevision(char * buf, size_t bufSize, size_t & outLen);
@@ -152,9 +156,29 @@ inline WEAVE_ERROR GenericConfigurationManagerImpl<ImplClass>::_GetVendorId(uint
 }
 
 template<class ImplClass>
+inline WEAVE_ERROR GenericConfigurationManagerImpl<ImplClass>::_GetVendorIdDescription(char * buf, size_t bufSize, size_t & vendorIdDescriptionLen)
+{
+    if (strlen(WEAVE_DEVICE_CONFIG_DEVICE_VENDOR_ID_DESCRIPTION) > bufSize) {
+      return WEAVE_ERROR_BUFFER_TOO_SMALL;
+    }
+    strncpy(buf, WEAVE_DEVICE_CONFIG_DEVICE_VENDOR_ID_DESCRIPTION, bufSize);
+    return WEAVE_NO_ERROR;
+}
+
+template<class ImplClass>
 inline WEAVE_ERROR GenericConfigurationManagerImpl<ImplClass>::_GetProductId(uint16_t & productId)
 {
     productId = (uint16_t)WEAVE_DEVICE_CONFIG_DEVICE_PRODUCT_ID;
+    return WEAVE_NO_ERROR;
+}
+
+template<class ImplClass>
+inline WEAVE_ERROR GenericConfigurationManagerImpl<ImplClass>::_GetProductIdDescription(char * buf, size_t bufSize, size_t & productIdDescriptionLen)
+{
+    if (strlen(WEAVE_DEVICE_CONFIG_DEVICE_PRODUCT_ID_DESCRIPTION) > bufSize) {
+      return WEAVE_ERROR_BUFFER_TOO_SMALL;
+    }
+    strncpy(buf, WEAVE_DEVICE_CONFIG_DEVICE_PRODUCT_ID_DESCRIPTION, bufSize);
     return WEAVE_NO_ERROR;
 }
 

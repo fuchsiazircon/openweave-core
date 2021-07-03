@@ -64,10 +64,14 @@ public:
         kMaxPairingCodeLength = 15,
         kMaxSerialNumberLength = WeaveDeviceDescriptor::kMaxSerialNumberLength,
         kMaxFirmwareRevisionLength = WeaveDeviceDescriptor::kMaxSoftwareVersionLength,
+        kMaxProductIdDescriptionLength = 256,
+        kMaxVendorIdDescriptionLength = 256,
     };
 
     WEAVE_ERROR GetVendorId(uint16_t & vendorId);
+    WEAVE_ERROR GetVendorIdDescription(char * buf, size_t bufSize, size_t & vendorIdDescriptionLen);
     WEAVE_ERROR GetProductId(uint16_t & productId);
+    WEAVE_ERROR GetProductIdDescription(char * buf, size_t bufSize, size_t & productIdDescriptionLen);
     WEAVE_ERROR GetProductRevision(uint16_t & productRev);
     WEAVE_ERROR GetSerialNumber(char * buf, size_t bufSize, size_t & serialNumLen);
     WEAVE_ERROR GetPrimaryWiFiMACAddress(uint8_t * buf);
@@ -215,11 +219,27 @@ inline WEAVE_ERROR ConfigurationManager::GetVendorId(uint16_t & vendorId)
 }
 
 /**
+ * Description of the vendor that produced the device.
+ */
+inline WEAVE_ERROR ConfigurationManager::GetVendorIdDescription(char * buf, size_t bufSize, size_t & vendorIdDescriptionLen)
+{
+    return static_cast<ImplClass*>(this)->_GetVendorIdDescription(buf, bufSize, vendorIdDescriptionLen);
+}
+
+/**
  * Device product id assigned by the vendor.
  */
 inline WEAVE_ERROR ConfigurationManager::GetProductId(uint16_t & productId)
 {
     return static_cast<ImplClass*>(this)->_GetProductId(productId);
+}
+
+/**
+ * Description of the product created by the vendor.
+ */
+inline WEAVE_ERROR ConfigurationManager::GetProductIdDescription(char * buf, size_t bufSize, size_t & productIdDescriptionLen)
+{
+    return static_cast<ImplClass*>(this)->_GetProductIdDescription(buf, bufSize, productIdDescriptionLen);
 }
 
 /**
