@@ -205,7 +205,8 @@ private:
 
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
     fuchsia::net::tun::ControlSyncPtr mTunCtl;
-    fuchsia::net::tun::DeviceSyncPtr mTunDevice;
+    fuchsia::net::tun::Device2SyncPtr mTunDevice;
+    fuchsia::net::tun::PortSyncPtr mTunPort;
     fuchsia::net::stack::StackSyncPtr mStackPtr;
     uint64_t mInterfaceId;
 
@@ -216,11 +217,11 @@ private:
      *  Add the tun interface to netstack, so that the
      *  tun endpoint can send/receive frames.
      *
-     * @param[in] device       pointer to host end of tun device.
+     * @param[in] device       handle to host end of tun device.
      * @param[in] intfName     interface name provided by WeaveTunnelAgent, defaults to TUN_DEFAULT_INTF_NAME.
      * @return                 INET_OK on success and INET_ERROR on failure.
      */
-    INET_ERROR AddInterfaceToNetstack(fuchsia::hardware::network::DeviceSyncPtr& device, const char *intfName);
+    INET_ERROR AddInterfaceToNetstack(fuchsia::hardware::network::DeviceHandle& device, const char *intfName);
 
     /**
      * @brief   Create tun device.
