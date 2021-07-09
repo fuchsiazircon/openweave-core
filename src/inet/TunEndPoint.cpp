@@ -55,21 +55,25 @@ using namespace nl::Weave::Encoding;
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
 
 constexpr uint32_t kDefaultMtu = 1500;
+constexpr uint8_t kTunPortId = 0;
 
 namespace {
 
-fuchsia::net::tun::BaseConfig DefaultBaseConfig() {
-  fuchsia::net::tun::BaseConfig config;
+fuchsia::net::tun::DevicePortConfig DefaultPortConfig() {
+  fuchsia::net::tun::BasePortConfig base;
+  fuchsia::net::tun::DevicePortConfig config;
   std::vector<fuchsia::hardware::network::FrameType> rxFrameTypes;
   std::vector<fuchsia::hardware::network::FrameTypeSupport> txFrameTypes;
+
+  base.set_id(kTunPortId);
 
   // Add both ipv4 and ipv6 for supported rx frame types.
   rxFrameTypes.push_back(fuchsia::hardware::network::FrameType::IPV4);
   rxFrameTypes.push_back(fuchsia::hardware::network::FrameType::IPV6);
-  config.set_rx_types(rxFrameTypes);
+  base.set_rx_types(rxFrameTypes);
 
   // Configure default MTU
-  config.set_mtu(kDefaultMtu);
+  base.set_mtu(kDefaultMtu);
 
   // Add both ipv4 and ipv6 for supported tx frame types.
   // FrameType specifies the type of frame(IPv4/IPv6), features specific to
@@ -81,14 +85,15 @@ fuchsia::net::tun::BaseConfig DefaultBaseConfig() {
   txFrameTypes.push_back(fuchsia::hardware::network::FrameTypeSupport{
       fuchsia::hardware::network::FrameType::IPV6, 0,
       static_cast<fuchsia::hardware::network::TxFlags>(0)});
-  config.set_tx_types(txFrameTypes);
+  base.set_tx_types(txFrameTypes);
+
+  config.set_base(std::move(base));
 
   return config;
 }
 
-fuchsia::net::tun::DeviceConfig DefaultDeviceConfig() {
-  fuchsia::net::tun::DeviceConfig config;
-  config.set_base(DefaultBaseConfig());
+fuchsia::net::tun::DeviceConfig2 DefaultDeviceConfig() {
+  fuchsia::net::tun::DeviceConfig2 config;
   config.set_blocking(false);
   return config;
 }
@@ -114,12 +119,21 @@ INET_ERROR TunEndPoint::CreateTunDevice(void) {
     WeaveLogError(Inet, "tunctl is not bound");
     return INET_ERROR_INTERFACE_INIT_FAILURE;
   }
-  mTunCtl->CreateDevice(std::move(config), mTunDevice.NewRequest());
+  err = mTunCtl->CreateDevice2(std::move(config), mTunDevice.NewRequest());
+  if(err != ZX_OK) {
+    WeaveLogError(Inet, "tunctl failed to create device: %s", zx_status_get_string(err));
+    return INET_ERROR_INTERFACE_INIT_FAILURE;
+  }
+  err = mTunDevice->AddPort(DefaultPortConfig(), mTunPort.NewRequest());
+  if(err != ZX_OK) {
+    WeaveLogError(Inet, "tunctl failed to add device port: %s", zx_status_get_string(err));
+    return INET_ERROR_INTERFACE_INIT_FAILURE;
+  }
   return INET_NO_ERROR;
 }
 
 // Add the tun interface to netstack. If successful the tun interface shows up in "net if list".
-INET_ERROR TunEndPoint::AddInterfaceToNetstack(fuchsia::hardware::network::DeviceSyncPtr& device, const char *intfName) {
+INET_ERROR TunEndPoint::AddInterfaceToNetstack(fuchsia::hardware::network::DeviceHandle & device, const char *intfName) {
   zx_status_t err;
   fuchsia::net::stack::DeviceDefinition deviceDefinition;
   fuchsia::net::stack::InterfaceConfig config;
@@ -148,10 +162,8 @@ INET_ERROR TunEndPoint::AddInterfaceToNetstack(fuchsia::hardware::network::Devic
 }
 
 INET_ERROR TunEndPoint::CreateHostDevice(const char *intfName) {
-  fuchsia::hardware::network::DeviceSyncPtr device;
-  fuchsia::net::tun::Protocols protos;
-  protos.set_network_device(device.NewRequest());
-  mTunDevice->ConnectProtocols(std::move(protos));
+  fuchsia::hardware::network::DeviceHandle device;
+  mTunDevice->GetDevice(device.NewRequest());
   return AddInterfaceToNetstack(device, intfName);
 }
 
@@ -425,9 +437,13 @@ INET_ERROR TunEndPoint::InterfaceUp (void)
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
-    // Set tun device to online
+    // Set tun device to online.
     fuchsia::net::stack::Stack_EnableInterface_Result result;
-    mTunDevice->SetOnline(true);
+    err = mTunPort->SetOnline(true);
+    if (err != ZX_OK) {
+      WeaveLogError(Inet, "InterfaceUp failed due to SetOnline error: %s\n", zx_status_get_string(err));
+      ExitNow();
+    }
     if (!mStackPtr.is_bound()) {
       ExitNow(err = ZX_ERR_BAD_STATE);
     }
@@ -517,7 +533,11 @@ INET_ERROR TunEndPoint::InterfaceDown (void)
       ExitNow(err = ZX_ERR_BAD_STATE);
     }
     // Set offline and disable the interface.
-    mTunDevice->SetOnline(false);
+    err = mTunPort->SetOnline(false);
+    if (err != ZX_OK) {
+      WeaveLogError(Inet, "InterfaceDown failed due to SetOnline error: %s\n", zx_status_get_string(err));
+      ExitNow();
+    }
 
     err = mStackPtr->DisableInterface(mInterfaceId, &result);
     if (err != ZX_OK) {
@@ -634,7 +654,7 @@ INET_ERROR TunEndPoint::TunDevSendMessage(PacketBuffer *msg)
 
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
     fuchsia::net::tun::Frame frame;
-    fuchsia::net::tun::Device_WriteFrame_Result result;
+    fuchsia::net::tun::Device2_WriteFrame_Result result;
     if (msg == NULL) {
       return INET_ERROR_BAD_ARGS;
     }
@@ -645,6 +665,7 @@ INET_ERROR TunEndPoint::TunDevSendMessage(PacketBuffer *msg)
       return ZX_ERR_BAD_STATE;
     }
 
+    frame.set_port(kTunPortId);
     frame.set_frame_type(fuchsia::hardware::network::FrameType::IPV6);
     frame.set_data(data);
     ret = mTunDevice->WriteFrame(std::move(frame), &result);
@@ -966,7 +987,7 @@ INET_ERROR TunEndPoint::TunDevRead (PacketBuffer *msg)
     p = msg->Start();
 
 #ifdef WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
-    fuchsia::net::tun::Device_ReadFrame_Result result;
+    fuchsia::net::tun::Device2_ReadFrame_Result result;
     if (!mTunCtl.is_bound()) {
       WeaveLogError(Inet, "Can't read as mTunCtl is not bound\n");
       ExitNow(err = ZX_ERR_BAD_STATE);
