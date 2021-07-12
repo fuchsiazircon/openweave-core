@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab62b9f0_c5f0a985",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-07-12T23:01:05Z",
+      "side": 1,
+      "message": "Exit now expands as\n```\n#define ExitNow(...)                                                   \\\n    do {                                                               \\\n        __VA_ARGS__;                                                   \\\n        goto exit;                                                     \\\n    } while (0)\n```\nSo it basically wants an expression `err` is a no-op expression.\nI see other uses of ExitNow, but nothing that would be like `ExitNow(err)`\n\nCan\u0027t say I like this style at all, but just trying to follow what exists.",
+      "parentUuid": "0d0e6b1c_6e236fd4",
+      "revId": "a3b1c4039ca230364d4e7bbd335935dc735616ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0675a0c1_57558ca0",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 2
