@@ -16,6 +16,29 @@
       "message": "Seems legit.",
       "revId": "c669b54240d66636510f9456177dbf4b78feda01",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a3922b_828cb28e",
+        "filename": "src/adaptations/device-layer/ServiceProvisioningServer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 45612
+      },
+      "writtenOn": "2021-07-13T04:10:09Z",
+      "side": 1,
+      "message": "Was this intended to be here now?",
+      "range": {
+        "startLine": 267,
+        "startChar": 98,
+        "endLine": 268,
+        "endChar": 22
+      },
+      "revId": "c669b54240d66636510f9456177dbf4b78feda01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
