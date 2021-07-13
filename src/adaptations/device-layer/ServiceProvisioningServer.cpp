@@ -264,7 +264,7 @@ void ServiceProvisioningServer::SendPairDeviceToAccountRequest(void)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     const RegisterServicePairAccountMessage & regServiceMsg = mCurClientOpMsg.RegisterServicePairAccount;
-    uint8_t devDesc[100]; // TODO: make configurable
+    uint8_t devDesc[Profiles::DeviceDescription::WeaveDeviceDescriptor::kMaxEncodedTLVLength]; // TODO: make configurable
     size_t devDescLen;
 
     // Generate a device descriptor for the local device in TLV.

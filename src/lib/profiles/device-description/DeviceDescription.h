@@ -168,6 +168,60 @@ public:
     uint16_t PairingCompatibilityVersionMinor;                  /**< Minor device pairing software compatibility version. */
     uint8_t Flags;                                              /**< Bit field containing additional information about the device. */
 
+    /**
+     * Defines TLV attribute lengths.
+     */
+    enum
+    {
+        /**
+         *  The max encoded length is computed by evaluating the size of the
+         *  container and max attribute lengths as defined in EncodeTLV.
+         *
+         *  Control + Profile Tag = 8 bytes
+         *  Length = 8 bytes
+         *  Control + Context Tag (per element) = 8 bytes (16 unique elements)
+         *  Values:
+         *    Vendor ID = 2 bytes
+         *    Product ID = 2 bytes
+         *    Product Revision = 2 bytes
+         *    Manufacturing Date = 2 bytes
+         *    Serial Number = kMaxSerialNumberLength + 1 bytes
+         *    Primary 802.15.4 MAC = 8 bytes
+         *    Primary WiFi MAC = 6 bytes
+         *    Rendezvous WiFi ESSID = kMaxRendezvousWiFiESSID + 1 bytes
+         *    Pairing Code = kMaxPairingCodeLength + 1 bytes
+         *    Device ID = 8 bytes
+         *    Fabric ID = 8 bytes
+         *    Software Version = kMaxSoftwareVersionLength + 1 bytes
+         *    Pairing Compatability Version Major = 2 bytes
+         *    Pairing Compatability Version Minor = 2 bytes
+         *    Device Features = 0 bytes (value is implicit in tag)
+         *  End of Container Byte = 1 byte
+         *
+         *  Not all fields will be populated in all cases, so this represents
+         *  an upper bound of space required to encode the TLV.
+         */
+        kMaxEncodedTLVLength                    =
+              8 /* Control + Profile Tag */
+            + 8 /* Length */
+            + (8 * 16) /* Control + Context Tag */
+            + sizeof(VendorId)
+            + sizeof(ProductId)
+            + sizeof(ProductRevision)
+            + sizeof(ManufacturingDate)
+            + sizeof(SerialNumber)
+            + sizeof(Primary802154MACAddress)
+            + sizeof(PrimaryWiFiMACAddress)
+            + sizeof(RendezvousWiFiESSID)
+            + sizeof(PairingCode)
+            + sizeof(DeviceId)
+            + sizeof(FabricId)
+            + sizeof(SoftwareVersion)
+            + sizeof(PairingCompatibilityVersionMajor)
+            + sizeof(PairingCompatibilityVersionMinor)
+            + 1 /* End of container byte */,
+    };
+
     void Clear(void);
 
     static WEAVE_ERROR EncodeText(const WeaveDeviceDescriptor& desc, char *buf, uint32_t bufLen, uint32_t& outEncodedLen);
