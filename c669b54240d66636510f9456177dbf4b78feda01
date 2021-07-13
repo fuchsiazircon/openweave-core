@@ -39,6 +39,30 @@
       },
       "revId": "c669b54240d66636510f9456177dbf4b78feda01",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5873a36_46de09b7",
+        "filename": "src/adaptations/device-layer/ServiceProvisioningServer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2021-07-13T04:18:51Z",
+      "side": 1,
+      "message": "Yes, will follow up upstream if we really need to make this configurable.",
+      "parentUuid": "e1a3922b_828cb28e",
+      "range": {
+        "startLine": 267,
+        "startChar": 98,
+        "endLine": 268,
+        "endChar": 22
+      },
+      "revId": "c669b54240d66636510f9456177dbf4b78feda01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
