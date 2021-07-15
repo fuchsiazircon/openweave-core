@@ -350,6 +350,7 @@ void TraitManager::HandleOutboundServiceSubscriptionEvent(void * appState, Subsc
         const SubscriptionClient::InEventParam & inParam, SubscriptionClient::OutEventParam & outParam)
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
+    TraitManager* self = reinterpret_cast<TraitManager*>(appState);
 
     switch (eventType)
     {
@@ -401,6 +402,8 @@ void TraitManager::HandleOutboundServiceSubscriptionEvent(void * appState, Subsc
             event.ServiceSubscriptionStateChange.Result = kConnectivity_Lost;
             PlatformMgr().PostEvent(&event);
         }
+        // Disable resubscribe as subscription was already terminated.
+        self->mServiceSubClient->DisableResubscribe();
         break;
 
     default:
