@@ -130,6 +130,17 @@
 #define WEAVE_DEVICE_CONFIG_LOG_PROVISIONING_HASH 1
 #endif
 
+/**
+ * WEAVE_DEVICE_CONFIG_LOG_PII
+ *
+ * Log information that could be used to identify a user or device.
+ *
+ * The default is 0 to ensure logging sensitive info is explicitly opted-in.
+ */
+#ifndef WEAVE_DEVICE_CONFIG_LOG_PII
+#define WEAVE_DEVICE_CONFIG_LOG_PII 0
+#endif
+
 // -------------------- Device Identification Configuration --------------------
 
 /**

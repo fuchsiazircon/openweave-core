@@ -1085,13 +1085,21 @@ void GenericConfigurationManagerImpl<ImplClass>::LogDeviceConfig()
 
     WeaveLogProgress(DeviceLayer, "Device Configuration:");
 
+#if WEAVE_DEVICE_CONFIG_LOG_PII
     WeaveLogProgress(DeviceLayer, "  Device Id: %016" PRIX64, FabricState.LocalNodeId);
+#else
+    WeaveLogProgress(DeviceLayer, "  Device Id: [PII Redacted]");
+#endif // WEAVE_DEVICE_CONFIG_LOG_PII
 
     {
         char serialNum[ConfigurationManager::kMaxSerialNumberLength + 1];
         size_t serialNumLen;
         err = Impl()->_GetSerialNumber(serialNum, sizeof(serialNum), serialNumLen);
+#if WEAVE_DEVICE_CONFIG_LOG_PII
         WeaveLogProgress(DeviceLayer, "  Serial Number: %s", (err == WEAVE_NO_ERROR) ? serialNum : "(not set)");
+#else
+        WeaveLogProgress(DeviceLayer, "  Serial Number: %s", (err == WEAVE_NO_ERROR) ? "[PII Redacted]" : "(not set)");
+#endif // WEAVE_DEVICE_CONFIG_LOG_PII
     }
 
     {
@@ -1138,14 +1146,22 @@ void GenericConfigurationManagerImpl<ImplClass>::LogDeviceConfig()
 
     if (FabricState.FabricId != kFabricIdNotSpecified)
     {
+#if WEAVE_DEVICE_CONFIG_LOG_PII
         WeaveLogProgress(DeviceLayer, "  Fabric Id: %016" PRIX64, FabricState.FabricId);
+#else
+        WeaveLogProgress(DeviceLayer, "  Fabric Id: [PII Redacted]";
+#endif // WEAVE_DEVICE_CONFIG_LOG_PII
     }
     else
     {
         WeaveLogProgress(DeviceLayer, "  Fabric Id: (none)");
     }
 
+#if WEAVE_DEVICE_CONFIG_LOG_PII
     WeaveLogProgress(DeviceLayer, "  Pairing Code: %s", (FabricState.PairingCode != NULL) ? FabricState.PairingCode : "(none)");
+#else
+    WeaveLogProgress(DeviceLayer, "  Pairing Code: %s", (FabricState.PairingCode != NULL) ? "[PII Redacted]" : "(none)");
+#endif // WEAVE_DEVICE_CONFIG_LOG_PII
 }
 
 #endif // WEAVE_PROGRESS_LOGGING
