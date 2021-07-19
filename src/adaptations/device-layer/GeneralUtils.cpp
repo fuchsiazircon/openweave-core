@@ -200,6 +200,32 @@ bool FormatDeviceLayerError(char * buf, uint16_t bufSize, int32_t err)
     return true;
 }
 
+/**
+ * Utility function to produce a std::string with printf-style formatting.
+ */
+std::string FormatString(const char* fmt, ...) {
+  std::string buffer;
+  char dummy_buffer;
+  size_t size;
+
+  va_list args;
+
+  // Determine size of buffer.
+  va_start(args, fmt);
+  size = vsnprintf(&dummy_buffer, 0, fmt, args);
+  va_end(args);
+
+  // Allocate buffer.
+  buffer.resize(size);
+
+  // Format into buffer.
+  va_start(args, fmt);
+  vsnprintf(buffer.data(), buffer.size(), fmt, args);
+  va_end(args);
+
+  return buffer;
+}
+
 } // namespace DeviceLayer
 } // namespace Weave
 } // namespace nl
