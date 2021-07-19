@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d0762c_0cc515e9",
+        "filename": "src/adaptations/device-layer/DeviceDescriptionServer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2021-07-19T22:23:11Z",
+      "side": 1,
+      "message": "Suggestion:\n\n1) I don\u0027t see a huge value in creating a separate log PII config (Generally speaking, what\u0027s the use-case for logging PII in an NDEBUG setting? I worry that we\u0027re encouraging it implicitly by making it configurable.)\n\n2) To avoid duplicating the log lines:\n\n// In main logging header.\n#if NDEBUG\n#define PII_STR(str) \"[PII Redacted]\"\n#else\n#define PII_STR(str) str\n#fi\n\n// In logging files.\nWeaveLogProgress(DeviceLayer, \"IdentifyRequest received from node %s (%s)\", PII_STR(std::to_string(nodeId)), ipAddrStr);\n\nSome benefits I see of doing it this way;\nA) There\u0027s no additional config.\nB) It\u0027s PII-safe by default.\nC) It avoids duplicating the log lines.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 112
+      },
+      "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
