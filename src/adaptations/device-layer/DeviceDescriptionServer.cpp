@@ -100,7 +100,7 @@ void DeviceDescriptionServer::HandleIdentifyRequest(void *appState, uint64_t nod
     WEAVE_ERROR err = WEAVE_NO_ERROR;
     WeaveDeviceDescriptor deviceDesc;
 
-#if WEAVE_PROGRESS_LOGGING
+#if WEAVE_PROGRESS_LOGGING && WEAVE_DEVICE_CONFIG_DEBUG_LOGGING
     {
         char ipAddrStr[64];
         nodeAddr.ToString(ipAddrStr, sizeof(ipAddrStr));
@@ -111,7 +111,7 @@ void DeviceDescriptionServer::HandleIdentifyRequest(void *appState, uint64_t nod
         WeaveLogProgress(DeviceLayer, "  Target Vendor Id: %04" PRIX16, reqMsg.TargetVendorId);
         WeaveLogProgress(DeviceLayer, "  Target Product Id: %04" PRIX16, reqMsg.TargetProductId);
     }
-#endif // WEAVE_PROGRESS_LOGGING
+#endif // WEAVE_PROGRESS_LOGGING && WEAVE_DEVICE_CONFIG_DEBUG_LOGGING
 
     sendResp = true;
 

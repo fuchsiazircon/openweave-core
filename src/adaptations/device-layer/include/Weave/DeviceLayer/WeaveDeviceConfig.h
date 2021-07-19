@@ -130,6 +130,17 @@
 #define WEAVE_DEVICE_CONFIG_LOG_PROVISIONING_HASH 1
 #endif
 
+/**
+ * WEAVE_DEVICE_CONFIG_DEBUG_LOGGING
+ *
+ * Log information that should only be shown in debug or development contexts.
+ *
+ * The default is 0 to ensure logging sensitive info is explicitly opted-in.
+ */
+#ifndef WEAVE_DEVICE_CONFIG_DEBUG_LOGGING
+#define WEAVE_DEVICE_CONFIG_DEBUG_LOGGING 0
+#endif
+
 // -------------------- Device Identification Configuration --------------------
 
 /**

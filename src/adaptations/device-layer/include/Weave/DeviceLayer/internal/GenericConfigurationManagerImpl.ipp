@@ -92,7 +92,9 @@ WEAVE_ERROR GenericConfigurationManagerImpl<ImplClass>::_ConfigureWeaveStack()
 
 #if WEAVE_PROGRESS_LOGGING
 
+#if WEAVE_DEVICE_CONFIG_DEBUG_LOGGING
     Impl()->LogDeviceConfig();
+#endif // WEAVE_DEVICE_CONFIG_DEBUG_LOGGING
 
 #if WEAVE_DEVICE_CONFIG_LOG_PROVISIONING_HASH
     {
@@ -1076,7 +1078,7 @@ void GenericConfigurationManagerImpl<ImplClass>::HashLengthAndBase64Value(Platfo
     }
 }
 
-#if WEAVE_PROGRESS_LOGGING
+#if WEAVE_PROGRESS_LOGGING && WEAVE_DEVICE_CONFIG_DEBUG_LOGGING
 
 template<class ImplClass>
 void GenericConfigurationManagerImpl<ImplClass>::LogDeviceConfig()
@@ -1148,7 +1150,7 @@ void GenericConfigurationManagerImpl<ImplClass>::LogDeviceConfig()
     WeaveLogProgress(DeviceLayer, "  Pairing Code: %s", (FabricState.PairingCode != NULL) ? FabricState.PairingCode : "(none)");
 }
 
-#endif // WEAVE_PROGRESS_LOGGING
+#endif // WEAVE_PROGRESS_LOGGING && WEAVE_DEVICE_CONFIG_DEBUG_LOGGING
 template class GenericConfigurationManagerImpl<ConfigurationManagerImpl>;
 
 } // namespace Internal
