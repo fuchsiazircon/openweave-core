@@ -22,6 +22,30 @@
       },
       "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfe594a7_72d3eb8e",
+        "filename": "src/adaptations/device-layer/DeviceDescriptionServer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 47257
+      },
+      "writtenOn": "2021-07-20T00:20:21Z",
+      "side": 1,
+      "message": "This was pretty much the approach I originally wanted to go for, but there\u0027s a few reasons I didn\u0027t:\n\n1. I was trying to keep this all contained in DeviceLayer if possible, the main logging header is in core. We can certainly add a macro there, but it felt wrong to add something weave-wide just for DeviceLayer specific stuff.\n\n2. I didn\u0027t want to use to_string since that\u0027s C++11 and Weave supports compiling pre C++11.\n\n3. I didn\u0027t want to include NDEBUG in weave headers.\n\n4. I wanted the default for PII to not be printed if no defines are supplied.\n\nThat said, as I wrote those out and thought more on them, all of those may be concerns for upstream OW, but since this is for our fork of OpenWeave, that could work.",
+      "parentUuid": "45d0762c_0cc515e9",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 112
+      },
+      "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
