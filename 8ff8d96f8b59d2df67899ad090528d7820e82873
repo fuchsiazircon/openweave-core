@@ -94,6 +94,30 @@
       },
       "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf33dd6_24668b19",
+        "filename": "src/adaptations/device-layer/DeviceDescriptionServer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 47257
+      },
+      "writtenOn": "2021-07-20T17:00:16Z",
+      "side": 1,
+      "message": "The latest patch set implements the proposed suggestion above.",
+      "parentUuid": "47952e93_ee53d75a",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 112
+      },
+      "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
