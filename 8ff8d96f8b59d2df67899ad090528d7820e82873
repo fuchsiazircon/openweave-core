@@ -118,6 +118,30 @@
       },
       "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04cca5a_b1f8dcc0",
+        "filename": "src/adaptations/device-layer/DeviceDescriptionServer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2021-07-20T17:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf33dd6_24668b19",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 112
+      },
+      "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
