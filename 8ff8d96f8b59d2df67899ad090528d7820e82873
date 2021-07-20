@@ -46,6 +46,30 @@
       },
       "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff40fed_687dc41f",
+        "filename": "src/adaptations/device-layer/DeviceDescriptionServer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2021-07-20T00:34:45Z",
+      "side": 1,
+      "message": "1. Fair point, I also would like to avoid this, but I figured this was something we could propose upstream (and would unlikely prevent merges).\n2. Good catch, I forgot this detail - we could potentially reroute it to a function that writes the string into a buffer, but that might be overcomplicated for such a point change.\n3. I\u0027m curious why - NDEBUG is used in Weave\u0027s Makefiles, can you elaborate on the specific concern you have?\n4. I agree. Let me propose an in-between - I think defines like this ought to be declared in src/adaptations/device-layer/include/Weave/DeviceLayer/WeaveDeviceConfig.h (inside openweave-core), and should be ON by default. Depending on our discussion of (3), we might make it either:\n\nWEAVE_DEVICE_CONFIG_LOG_PII (0) // Don\u0027t do it by default.\nWEAVE_DEVICE_CONFIG_LOG_PII (!NDEBUG) // Do it only if NDEBUG.\n\nThis would also drop the fxr/ change.",
+      "parentUuid": "dfe594a7_72d3eb8e",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 112
+      },
+      "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
