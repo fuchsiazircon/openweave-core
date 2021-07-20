@@ -70,6 +70,30 @@
       },
       "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47952e93_ee53d75a",
+        "filename": "src/adaptations/device-layer/DeviceDescriptionServer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 47257
+      },
+      "writtenOn": "2021-07-20T16:59:49Z",
+      "side": 1,
+      "message": "I think our concerns about 1 \u0026 2 may be alleviated if we figure out a good place to put the logging macros in DeviceLayer. I\u0027m considering GeneralUtils.h for this?\n\nFor 3. You\u0027re correct, for some reason I missed that the OW makefiles do have NDEBUG. I think I was led astray because I couldn\u0027t find any instances of NDEBUG in .cpp or .h files. Similarly for 4. I was considering that someone could build Weave without defining NDEBUG in a release context, but as long as they use the official Makefiles that shouldn\u0027t be an issue.\n\nI\u0027m proposing this:\n\nA. We include WEAVE_DEVICE_CONFIG_LOG_PII and default it to (!NDEBUG) here (and remove the other fxr/). This allows implementations to override PII on conditions other than just release/debug if they wish.\nB. We add a WEAVE_PII(...) macro in GeneralUtils.h inside DeviceLayer.\nC. Wrap the PII in the WEAVE_PII(...) macro.\n\nI think that should cover all concerns, be easier to maintain for any future PII, and likely be able to be upstreamed without any major issues.",
+      "parentUuid": "0ff40fed_687dc41f",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 112
+      },
+      "revId": "8ff8d96f8b59d2df67899ad090528d7820e82873",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
