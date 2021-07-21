@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51336917_98b9e33b",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-07-21T20:11:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "082abf48_009319c8",
+      "revId": "a3b1c4039ca230364d4e7bbd335935dc735616ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65a549e4_d9a5fb8d",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-21T19:13:19Z",
       "side": 1,
       "message": "the instance above don\u0027t have this newline, but this one and below do?",
+      "range": {
+        "startLine": 444,
+        "startChar": 72,
+        "endLine": 444,
+        "endChar": 74
+      },
+      "revId": "a3b1c4039ca230364d4e7bbd335935dc735616ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "853ec40c_85111620",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-07-21T20:11:14Z",
+      "side": 1,
+      "message": "Good catch. This file is a bit all over the place, but the rest of the repo seems to indicate no newline. Fixed all points in this file.",
+      "parentUuid": "65a549e4_d9a5fb8d",
       "range": {
         "startLine": 444,
         "startChar": 72,
