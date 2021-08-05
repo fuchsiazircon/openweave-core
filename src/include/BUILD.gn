@@ -33,6 +33,7 @@ config("fuchsia") {
     "-Wno-conversion",
     "-Wno-implicit-fallthrough",
     "-Wno-sign-compare",
+    "-Wno-unused-but-set-variable",
   ]
 }
 
