@@ -34,10 +34,16 @@ void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, con
             severity = syslog::LOG_ERROR;
             break;
         case kLogCategory_Progress:
-        case kLogCategory_Retain:
-        case kLogCategory_Detail:
             severity = syslog::LOG_INFO;
             break;
+        case kLogCategory_Detail:
+        case kLogCategory_Retain:
+            severity = syslog::LOG_DEBUG;
+            break;
+        }
+
+        if (!syslog::ShouldCreateLogMessage(severity)) {
+            return;
         }
 
         const char * file_basename = strrchr(file, '/');
