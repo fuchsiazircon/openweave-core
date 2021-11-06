@@ -101,5 +101,6 @@ source_set("WeaveProfiles") {
     ]
   }
   configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
+  configs += [ "//build/config:Wno-extra-semi" ]
   public_deps = [ "//third_party/openweave-core/src/include:common" ]
 }
