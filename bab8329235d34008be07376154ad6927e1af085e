@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a80b7e_75382c10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-11-06T00:02:13Z",
+      "side": 1,
+      "message": "Hey Prashanth, if you preferred fixing these upstream then it\u0027s easy to do.\n\nJust gotta build with:\n-Wextra-semi -Xclang -fixit-recompile\n\nThen change the cflags to add:\n-Wextra-semi\nso that the code stays compliant.\n\nPlease lmk if you\u0027d rather fix upstream than take the suppressions.\nI\u0027m happy to help.",
+      "revId": "bab8329235d34008be07376154ad6927e1af085e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
