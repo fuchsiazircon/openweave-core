@@ -267,7 +267,7 @@ namespace Profiles {
     inline bool isEmpty(void)
     {
         return (theLength == 0 && theWriteCallback == NULL);
-    };
+    }
 
     // packing and parsing
 
@@ -287,7 +287,7 @@ namespace Profiles {
         MessageIterator i(buff);
 
         return pack(i);
-    };
+    }
 
     WEAVE_ERROR pack(MessageIterator&i, uint32_t maxLen = 0xFFFFFFFFUL);
 
@@ -301,7 +301,7 @@ namespace Profiles {
     inline uint16_t packedLength(void)
     {
         return theLength;
-    };
+    }
 
     /**
      * @fn WEAVE_ERROR parse(System::PacketBuffer *buff, ReferencedTLVData &aTarget)
@@ -324,7 +324,7 @@ namespace Profiles {
         MessageIterator i(buff);
 
         return parse(i, aTarget);
-    };
+    }
 
     static WEAVE_ERROR parse(MessageIterator&i, ReferencedTLVData&aTarget);
 
@@ -343,10 +343,10 @@ namespace Profiles {
     void            *theAppState;
   };
 
-}; // Profiles
+} // Profiles
 
-}; // Weave
+} // Weave
 
-}; // nl
+} // nl
 
 #endif // _WEAVE_MESSAGE_H

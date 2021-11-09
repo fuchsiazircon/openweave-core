@@ -61,6 +61,6 @@ inline void SetFlag(FlagsT& inFlags, const FlagT inFlag, const bool inValue)
     }
 }
 
-}; // namespace nl
+} // namespace nl
 
 #endif // NL_WEAVE_SUPPORT_FLAGUTILS_HPP

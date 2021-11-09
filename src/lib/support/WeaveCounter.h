@@ -39,8 +39,8 @@ namespace Weave {
 class Counter
 {
 public:
-    Counter(void) { };
-    ~Counter(void) { };
+    Counter(void) { }
+    ~Counter(void) { }
 
     /**
      *  @brief

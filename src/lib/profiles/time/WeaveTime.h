@@ -1144,7 +1144,7 @@ public:
      *
      *  @return current state
      */
-    ClientState GetClientState(void) const { return mClientState; };
+    ClientState GetClientState(void) const { return mClientState; }
 
     /**
      *  @brief
@@ -1259,10 +1259,10 @@ protected:
     void OnResponseTimeout(void);
 
     /// Invalidate the registered information for time correction
-    inline void InvalidateRegisteredResult(void) { mFlightTime_usec = kFlightTimeInvalid; };
+    inline void InvalidateRegisteredResult(void) { mFlightTime_usec = kFlightTimeInvalid; }
 
     /// Check if the registered information for time correction is valid
-    inline bool IsRegisteredResultValid(void) { return mFlightTime_usec >= kFlightTimeMinimum; };
+    inline bool IsRegisteredResultValid(void) { return mFlightTime_usec >= kFlightTimeMinimum; }
 
     void ProceedToNextState(void);
     void EnterSync2(void);

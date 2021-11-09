@@ -45,8 +45,8 @@ enum WeaveVendorId
     kWeaveVendor_NotSpecified                   = 0xFFFF
 };
 
-}; // namespace Weave
+} // namespace Weave
 
-}; // namespace nl
+} // namespace nl
 
 #endif // WEAVE_VENDOR_IDENTIFIERS_HPP

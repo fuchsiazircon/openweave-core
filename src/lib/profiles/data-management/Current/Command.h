@@ -107,7 +107,7 @@ public:
      *
      *  @return  A pointer to the exchange context object used by this incoming command
      */
-    nl::Weave::ExchangeContext * GetExchangeContext(void) const { return mEC; };
+    nl::Weave::ExchangeContext * GetExchangeContext(void) const { return mEC; }
 
     WEAVE_ERROR ValidateAuthenticator(nl::Weave::System::PacketBuffer * aRequestBuffer);
 
@@ -138,12 +138,12 @@ private:
     void SetExpiryTimeValid(bool inExpiryTimeValid);
     void SetIsOneWay(bool inIsOneWay);
 
-    bool IsFree(void) { return (NULL == mEC); };
+    bool IsFree(void) { return (NULL == mEC); }
 };
 
-}; // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)
-}; // namespace Profiles
-}; // namespace Weave
-}; // namespace nl
+} // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)
+} // namespace Profiles
+} // namespace Weave
+} // namespace nl
 
 #endif // _WEAVE_DATA_MANAGEMENT_COMMAND_CURRENT_H

@@ -540,10 +540,10 @@ inline void WeaveServiceManager::SetConnectBeginCallback(OnConnectBegin aConnect
 }
 
 
-}; // ServiceDirectory
-}; // Profiles
-}; // Weave
-}; // nl
+} // ServiceDirectory
+} // Profiles
+} // Weave
+} // nl
 
 #endif //  WEAVE_CONFIG_ENABLE_SERVICE_DIRECTORY
 #endif // _WSD_PROFILE_H

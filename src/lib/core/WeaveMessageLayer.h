@@ -503,7 +503,7 @@ private:
     void Init(WeaveMessageLayer *messageLayer);
     WEAVE_ERROR MakeTunnelConnected(TCPEndPoint *endpointOne, TCPEndPoint *endpointTwo);
     void CloseEndPoint(TCPEndPoint **endPoint);
-    inline bool IsInUse(void) const { return mMessageLayer != NULL; };
+    inline bool IsInUse(void) const { return mMessageLayer != NULL; }
 
     static void HandleTunnelDataReceived(TCPEndPoint *endPoint, PacketBuffer *data);
     static void HandleTunnelConnectionClosed(TCPEndPoint *endPoint, INET_ERROR err);
@@ -585,7 +585,7 @@ public:
 #if WEAVE_CONFIG_ENABLE_EPHEMERAL_UDP_PORT
             enableEphemeralUDPPort = false;
 #endif
-        };
+        }
     };
 
     WeaveMessageLayer(void);
