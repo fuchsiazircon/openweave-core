@@ -374,7 +374,7 @@ public:
     WEAVE_ERROR RegisterForSubscriptionlessNotifications(const TraitCatalogBase<TraitDataSink> * const apCatalog);
 #endif // WDM_ENABLE_SUBSCRIPTIONLESS_NOTIFICATION
 
-    nl::Weave::WeaveExchangeManager * GetExchangeManager(void) const { return mExchangeMgr; };
+    nl::Weave::WeaveExchangeManager * GetExchangeManager(void) const { return mExchangeMgr; }
 
 private:
     friend class SubscriptionHandler;
@@ -570,9 +570,9 @@ private:
 #endif // WEAVE_CONFIG_PERSIST_SUBSCRIPTION_STATE
 };
 
-}; // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)
-}; // namespace Profiles
-}; // namespace Weave
-}; // namespace nl
+} // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)
+} // namespace Profiles
+} // namespace Weave
+} // namespace nl
 
 #endif // _WEAVE_DATA_MANAGEMENT_SUBSCRIPTION_ENGINE_CURRENT_H

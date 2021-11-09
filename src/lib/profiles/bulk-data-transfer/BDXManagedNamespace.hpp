@@ -49,14 +49,14 @@ namespace Profiles {
  *     This namespace includes all interfaces within Weave for the
  *     Bulk Data Transfer (BDX) profile that are currently in production use.
  */
-namespace WeaveMakeManagedNamespaceIdentifier(BDX, kWeaveManagedNamespaceDesignation_Current) { };
+namespace WeaveMakeManagedNamespaceIdentifier(BDX, kWeaveManagedNamespaceDesignation_Current) { }
 
 #if WEAVE_CONFIG_BDX_NAMESPACE == kWeaveManagedNamespace_Current
 namespace BulkDataTransfer = WeaveMakeManagedNamespaceIdentifier(BDX, kWeaveManagedNamespaceDesignation_Current);
 #endif
 
-}; // namespace Profiles
-}; // namespace Weave
-}; // namespace nl
+} // namespace Profiles
+} // namespace Weave
+} // namespace nl
 
 #endif // _WEAVE_BDX_CURRENT_HPP

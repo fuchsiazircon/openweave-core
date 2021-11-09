@@ -619,7 +619,7 @@ inline WEAVE_ERROR Binding::Configuration::GetError(void) const
     return mError;
 }
 
-}; // Weave
-}; // nl
+} // Weave
+} // nl
 
 #endif // WEAVE_BINDING_H_

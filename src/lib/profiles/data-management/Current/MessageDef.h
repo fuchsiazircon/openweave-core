@@ -248,8 +248,8 @@ class BuilderBase
 public:
     void ResetError(void);
     void ResetError(WEAVE_ERROR aErr);
-    WEAVE_ERROR GetError(void) const { return mError; };
-    nl::Weave::TLV::TLVWriter * GetWriter(void) { return mpWriter; };
+    WEAVE_ERROR GetError(void) const { return mError; }
+    nl::Weave::TLV::TLVWriter * GetWriter(void) { return mpWriter; }
 
 protected:
     WEAVE_ERROR mError;
@@ -296,7 +296,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace Path
+} // namespace Path
 
 /**
  *  @class Parser
@@ -377,7 +377,7 @@ namespace StatusElement {
 
     class Parser;
     class Builder;
-}; // namespace DataElement
+} // namespace DataElement
 
 /**
  *  @brief
@@ -444,7 +444,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace DataElement
+} // namespace DataElement
 
 /**
  *  @brief
@@ -534,7 +534,7 @@ private:
 namespace PathList {
 class Parser;
 class Builder;
-}; // namespace PathList
+} // namespace PathList
 
 class PathList::Parser : public ListParserBase
 {
@@ -562,7 +562,7 @@ private:
 namespace DataList {
 class Parser;
 class Builder;
-}; // namespace DataList
+} // namespace DataList
 
 class DataList::Parser : public ListParserBase
 {
@@ -617,7 +617,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace Event
+} // namespace Event
 
 class Event::Parser : protected DataElement::Parser
 {
@@ -676,7 +676,7 @@ public:
 namespace EventList {
 class Parser;
 class Builder;
-}; // namespace EventList
+} // namespace EventList
 
 class EventList::Parser : public ListParserBase
 {
@@ -704,7 +704,7 @@ private:
 namespace VersionList {
 class Parser;
 class Builder;
-}; // namespace VersionList
+} // namespace VersionList
 
 class VersionList::Parser : public ListParserBase
 {
@@ -735,7 +735,7 @@ public:
 namespace StatusList {
     class Parser;
     class Builder;
-}; // namespace StatusList
+} // namespace StatusList
 
 /**
  * StatusList builder.
@@ -770,14 +770,14 @@ enum
 {
     kCsTag_PathList = 1,
 };
-};
+}
 
 namespace ViewResponse {
 enum
 {
     kCsTag_DataList = 2,
 };
-};
+}
 
 namespace BaseMessageWithSubscribeId {
 enum
@@ -787,7 +787,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace BaseMessageWithSubscribeId
+} // namespace BaseMessageWithSubscribeId
 
 class BaseMessageWithSubscribeId::Parser : public ParserBase
 {
@@ -833,7 +833,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace SubscribeRequest
+} // namespace SubscribeRequest
 
 /**
  *  @brief
@@ -919,7 +919,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace SubscribeResponse
+} // namespace SubscribeResponse
 
 /**
  *  @brief
@@ -981,7 +981,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace SubscribeCancelRequest
+} // namespace SubscribeCancelRequest
 
 class SubscribeCancelRequest::Parser : public BaseMessageWithSubscribeId::Parser
 {
@@ -1018,7 +1018,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace SubscribeConfirmRequest
+} // namespace SubscribeConfirmRequest
 
 class SubscribeConfirmRequest::Parser : public SubscribeCancelRequest::Parser
 {
@@ -1042,7 +1042,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace RejectionRecord
+} // namespace RejectionRecord
 
 class RejectionRecord::Parser : public ParserBase
 {
@@ -1071,7 +1071,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace RejectionRecordList
+} // namespace RejectionRecordList
 
 class RejectionRecordList::Parser : public ListParserBase
 {
@@ -1117,7 +1117,7 @@ enum
 };
 
 class Parser;
-}; // namespace NotificationRequest
+} // namespace NotificationRequest
 
 class NotificationRequest::Parser : public BaseMessageWithSubscribeId::Parser
 {
@@ -1171,7 +1171,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace CustomCommand
+} // namespace CustomCommand
 
 /**
  *  @brief
@@ -1390,7 +1390,7 @@ enum
 
 class Parser;
 class Builder;
-}; // namespace CustomCommandResponse
+} // namespace CustomCommandResponse
 
 /**
  *  @brief
@@ -1496,7 +1496,7 @@ namespace UpdateRequest {
     };
 
     class Parser;
-}; // namespace UpdateRequest
+} // namespace UpdateRequest
 
 /**
  *  @brief
@@ -1572,7 +1572,7 @@ namespace UpdateResponse {
 
     class Parser;
     class Builder;
-};
+}
 
 /**
  *  @brief
@@ -1630,9 +1630,9 @@ public:
     WEAVE_ERROR GetVersionList(VersionList::Parser * const apVersionList) const;
 };
 
-}; // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)
-}; // namespace Profiles
-}; // namespace Weave
-}; // namespace nl
+} // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)
+} // namespace Profiles
+} // namespace Weave
+} // namespace nl
 
 #endif // _WEAVE_DATA_MANAGEMENT_MESSAGE_DEF_CURRENT_H

@@ -360,7 +360,7 @@ public:
 
     WEAVE_ERROR GetSubscriptionId(uint64_t * const apSubscriptionId);
 
-    uint32_t GetLivenessTimeoutMsec(void) const { return mLivenessTimeoutMsec; };
+    uint32_t GetLivenessTimeoutMsec(void) const { return mLivenessTimeoutMsec; }
     void SetLivenessTimeoutMsec(uint32_t val) { mLivenessTimeoutMsec = val; }
 
     void EnableResubscribe(ResubscribePolicyCallback aCallback);
@@ -691,9 +691,9 @@ private:
 #endif // WEAVE_CONFIG_ENABLE_WDM_UPDATE
 };
 
-}; // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)
-}; // namespace Profiles
-}; // namespace Weave
-}; // namespace nl
+} // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)
+} // namespace Profiles
+} // namespace Weave
+} // namespace nl
 
 #endif // _WEAVE_DATA_MANAGEMENT_SUBSCRIPTION_CLIENT_CURRENT_H

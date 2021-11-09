@@ -151,7 +151,7 @@ struct DetailedRootSection
     /**
      * Default constructor
      */
-    DetailedRootSection(void) : ResourceID(ResourceIdentifier::SELF_NODE_ID) { };
+    DetailedRootSection(void) : ResourceID(ResourceIdentifier::SELF_NODE_ID) { }
 
     ResourceIdentifier ResourceID;      /**< The ID of the resource that the generated event pertains to.
                                    When the event resource is equal to the event source, set
@@ -179,17 +179,17 @@ union Timestamp
     /**
      * Default constructor.
      */
-    Timestamp(void) : systemTimestamp(0) { };
+    Timestamp(void) : systemTimestamp(0) { }
 
     /**
      * UTC timestamp constructor.
      */
-    Timestamp(utc_timestamp_t aUtc) : utcTimestamp(aUtc) { };
+    Timestamp(utc_timestamp_t aUtc) : utcTimestamp(aUtc) { }
 
     /**
      * System timestamp constructor.
      */
-    Timestamp(timestamp_t aSystem) : systemTimestamp(aSystem) { };
+    Timestamp(timestamp_t aSystem) : systemTimestamp(aSystem) { }
 
     timestamp_t systemTimestamp;  ///< System timestamp.
     utc_timestamp_t utcTimestamp; ///< UTC timestamp.
@@ -359,7 +359,7 @@ typedef void (*NotifyExternalEventsEvictedFunct)(ExternalEvents * inEv);
  */
 struct ExternalEvents
 {
-    ExternalEvents(void) : mFirstEventID(1), mLastEventID(0), mFetchEventsFunct(NULL), mNotifyEventsDeliveredFunct(NULL), mNotifyEventsEvictedFunct(NULL) { };
+    ExternalEvents(void) : mFirstEventID(1), mLastEventID(0), mFetchEventsFunct(NULL), mNotifyEventsDeliveredFunct(NULL), mNotifyEventsEvictedFunct(NULL) { }
 
     event_id_t mFirstEventID; /**< The first event ID stored externally. */
     event_id_t mLastEventID;  /**< The last event ID stored externally. */
@@ -367,8 +367,8 @@ struct ExternalEvents
     FetchExternalEventsFunct mFetchEventsFunct; /**< The callback to use to fetch the above IDs. */
     NotifyExternalEventsDeliveredFunct mNotifyEventsDeliveredFunct;
     NotifyExternalEventsEvictedFunct mNotifyEventsEvictedFunct;
-    bool IsValid(void) const { return mFirstEventID <= mLastEventID; };
-    void Invalidate(void) { mFirstEventID = 1; mLastEventID = 0; };
+    bool IsValid(void) const { return mFirstEventID <= mLastEventID; }
+    void Invalidate(void) { mFirstEventID = 1; mLastEventID = 0; }
 };
 
 // internal API

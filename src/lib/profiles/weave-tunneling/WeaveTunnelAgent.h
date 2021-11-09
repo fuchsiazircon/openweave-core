@@ -167,7 +167,7 @@ public:
 #endif
 
     WeaveTunnelAgent(void);
-    virtual ~WeaveTunnelAgent(void) {};
+    virtual ~WeaveTunnelAgent(void) {}
 
 #if WEAVE_CONFIG_ENABLE_SERVICE_DIRECTORY
 /**

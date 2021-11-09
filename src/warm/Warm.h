@@ -362,7 +362,7 @@ namespace Platform {
      */
     extern PlatformResult SetThreadRoutePriority   (InterfaceType inInterfaceType, const Inet::IPPrefix &inPrefix, RoutePriority inPriority);
 
-}; // namespace Platform
+} // namespace Platform
 
 /**
  *  A WARM API to perform one time module initialization.

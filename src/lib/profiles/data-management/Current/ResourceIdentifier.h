@@ -73,7 +73,7 @@ public:
      *  of an RESERVED resource type with an kNodeIdNotSpeficied
      *  resource.
      */
-    ResourceIdentifier() : ResourceType(RESOURCE_TYPE_RESERVED), ResourceId(nl::Weave::kNodeIdNotSpecified) { };
+    ResourceIdentifier() : ResourceType(RESOURCE_TYPE_RESERVED), ResourceId(nl::Weave::kNodeIdNotSpecified) { }
 
     /**
      * Construct a ResourceIdentifier of type DEVICE based on a given aNodeId
@@ -83,7 +83,7 @@ public:
     ResourceIdentifier(const uint64_t & aNodeId) : ResourceType(Schema::Weave::Common::RESOURCE_TYPE_DEVICE), ResourceId(aNodeId)
     {
         NormalizeResource();
-    };
+    }
 
     /**
      * Construct the ResourceIdentifier of the specified type with the given ID
@@ -94,7 +94,7 @@ public:
     ResourceIdentifier(uint16_t aResourceType, const uint64_t & aResourceId) : ResourceType(aResourceType), ResourceId(aResourceId)
     {
         NormalizeResource();
-    };
+    }
 
     /**
      * Construct the ResourceIdentifier of the specified type with the given ID
@@ -111,7 +111,7 @@ public:
             aResourceIdLen = sizeof(ResourceIdBytes);
 
         memcpy(ResourceIdBytes, aResourceId, aResourceIdLen);
-    };
+    }
 
     enum
     {
@@ -248,13 +248,13 @@ public:
      * @brief
      *   An accessor function for fetching the ResourceId
      */
-    uint64_t GetResourceId() const { return ResourceId; };
+    uint64_t GetResourceId() const { return ResourceId; }
 
     /**
      * @brief
      *   An accessor function for fetching the ResourceType
      */
-    uint16_t GetResourceType() const { return ResourceType; };
+    uint16_t GetResourceType() const { return ResourceType; }
 
     friend bool operator ==(const ResourceIdentifier & lhs, const ResourceIdentifier & rhs);
 
@@ -272,16 +272,16 @@ private:
 inline bool operator ==(const ResourceIdentifier & lhs, const ResourceIdentifier & rhs)
 {
     return lhs.ResourceId == rhs.ResourceId && lhs.ResourceType == rhs.ResourceType;
-};
+}
 
 inline bool operator !=(const ResourceIdentifier & lhs, const ResourceIdentifier & rhs)
 {
     return !(lhs == rhs);
 }
 
-}; // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)
-}; // namespace Profiles
-}; // namespace Weave
-}; // namespace nl
+} // namespace WeaveMakeManagedNamespaceIdentifier(DataManagement, kWeaveManagedNamespaceDesignation_Current)
+} // namespace Profiles
+} // namespace Weave
+} // namespace nl
 
 #endif // _WEAVE_DATA_MANAGEMENT_MESSAGE_DEF_CURRENT_H

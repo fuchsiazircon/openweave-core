@@ -98,9 +98,9 @@ namespace StatusReporting {
         ReferencedTLVData mAdditionalInfo;
     };
 
-}; // StatusReporting
-}; // namespace Profiles
-}; // namespace Weave
-}; // namespace nl
+} // StatusReporting
+} // namespace Profiles
+} // namespace Weave
+} // namespace nl
 
 #endif // _STATUS_REPORT_PROFILE_H

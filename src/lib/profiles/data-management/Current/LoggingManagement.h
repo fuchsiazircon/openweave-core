@@ -232,7 +232,7 @@ public:
      * @retval true  The instance is valid (initialized with the appropriate backing store)
      * @retval false Otherwise
      */
-    bool IsValid(void) { return (mEventBuffer != NULL); };
+    bool IsValid(void) { return (mEventBuffer != NULL); }
 
     event_id_t GetLastEventID(ImportanceType inImportance);
     event_id_t GetFirstEventID(ImportanceType inImportance);

@@ -155,16 +155,16 @@ enum {
     kSystemStatusCode_MandatoryUpdateInProgress = 0x0004,  //Mandatory update in progress
 } SystemStatusCode;
 
-}; // namespace Thermostat
+} // namespace Thermostat
 
-}; // namespace Nestlabs
+} // namespace Nestlabs
 
-}; // namespace Vendor
+} // namespace Vendor
 
-}; // namespace Profiles
+} // namespace Profiles
 
-}; // namespace Weave
+} // namespace Weave
 
-}; // namespace nl
+} // namespace nl
 
 #endif // WEAVE_PROFILES_NEST_THERMOSTAT_CONSTANTS
