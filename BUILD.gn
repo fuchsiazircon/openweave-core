@@ -29,4 +29,5 @@ source_set("openweave-core-minimal") {
     "src/adaptations/device-layer/Fuchsia/minimal/Logging.cpp",
     "src/adaptations/device-layer/Fuchsia/minimal/PersistedStorage-Stub.cpp",
   ]
+  configs += [ "//build/config:Wno-extra-semi" ]
 }
