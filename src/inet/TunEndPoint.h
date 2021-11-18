@@ -33,6 +33,7 @@
 #include <SystemLayer/SystemPacketBuffer.h>
 
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+#include <fuchsia/net/interfaces/admin/cpp/fidl.h>
 #include <fuchsia/net/tun/cpp/fidl.h>
 #include <fuchsia/net/stack/cpp/fidl.h>
 #include <lib/sys/cpp/component_context.h>
@@ -208,6 +209,8 @@ private:
     fuchsia::net::tun::DeviceSyncPtr mTunDevice;
     fuchsia::net::tun::PortSyncPtr mTunPort;
     fuchsia::net::stack::StackSyncPtr mStackPtr;
+    fuchsia::net::interfaces::admin::ControlSyncPtr mControlPtr;
+    fuchsia::net::interfaces::admin::DeviceControlSyncPtr mDeviceControlPtr;
     uint64_t mInterfaceId;
 
     /**
@@ -221,7 +224,7 @@ private:
      * @param[in] intfName     interface name provided by WeaveTunnelAgent, defaults to TUN_DEFAULT_INTF_NAME.
      * @return                 INET_OK on success and INET_ERROR on failure.
      */
-    INET_ERROR AddInterfaceToNetstack(fuchsia::hardware::network::DeviceHandle& device, const char *intfName);
+    INET_ERROR AddInterfaceToNetstack(const char *intfName);
 
     /**
      * @brief   Create tun device.

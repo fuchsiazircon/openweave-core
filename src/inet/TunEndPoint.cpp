@@ -132,12 +132,9 @@ INET_ERROR TunEndPoint::CreateTunDevice(void) {
 }
 
 // Add the tun interface to netstack. If successful the tun interface shows up in "net if list".
-INET_ERROR TunEndPoint::AddInterfaceToNetstack(fuchsia::hardware::network::DeviceHandle & device, const char *intfName) {
+INET_ERROR TunEndPoint::AddInterfaceToNetstack(const char *intfName) {
   zx_status_t err;
-  fuchsia::net::stack::DeviceDefinition deviceDefinition;
-  fuchsia::net::stack::InterfaceConfig config;
-  config.set_name(intfName);
-  deviceDefinition.set_ip(std::move(device));
+
   InetLayer::FuchsiaPlatformData *platformData = static_cast<InetLayer::FuchsiaPlatformData*>(Layer().GetPlatformData());
   if (platformData == NULL || platformData->ctx == NULL) {
     WeaveLogError(Inet, "PlatformData is NULL");
@@ -145,25 +142,64 @@ INET_ERROR TunEndPoint::AddInterfaceToNetstack(fuchsia::hardware::network::Devic
   }
   err = platformData->ctx->svc()->Connect(mStackPtr.NewRequest());
   if (err != ZX_OK) {
-    WeaveLogError(Inet,"connect to stack fidl failed");
+    WeaveLogError(Inet, "connect to stack fidl failed");
     return err;
   }
 
-  fuchsia::net::stack::Stack_AddInterface_Result result;
-  err = mStackPtr->AddInterface(std::move(config), std::move(deviceDefinition), &result);
-  if (err != ZX_OK || result.is_err()) {
-    WeaveLogError(Inet,"AddInterface failed %d:%s", err, zx_status_get_string(err));
-    return err;
+  fuchsia::hardware::network::DeviceHandle device;
+  err = mTunDevice->GetDevice(device.NewRequest());
+  if (err != ZX_OK) {
+      WeaveLogError(Inet, "get device failed: %s", zx_status_get_string(err));
+      return err;
+  }
+  fuchsia::hardware::network::PortSyncPtr port;
+  err = mTunPort->GetPort(port.NewRequest());
+  if (err != ZX_OK) {
+      WeaveLogError(Inet, "get port failed: %s", zx_status_get_string(err));
+      return err;
+  }
+  fuchsia::hardware::network::PortInfo port_info;
+  err = port->GetInfo(&port_info);
+  if (err != ZX_OK) {
+      WeaveLogError(Inet, "port GetInfo failed: %s", zx_status_get_string(err));
+      return err;
+  }
+  if (!port_info.has_id()) {
+      WeaveLogError(Inet, "missing port id");
+      return ZX_ERR_INTERNAL;
+  }
+  const fuchsia::hardware::network::PortId& port_id = port_info.id();
+
+  fuchsia::net::interfaces::admin::InstallerSyncPtr installer;
+  err = platformData->ctx->svc()->Connect(installer.NewRequest());
+  if (err != ZX_OK) {
+      WeaveLogError(Inet, "connect to installer fidl failed");
+      return err;
+  }
+  err = installer->InstallDevice(std::move(device), mDeviceControlPtr.NewRequest());
+  if (err != ZX_OK) {
+      WeaveLogError(Inet, "InstallDevice failed: %s", zx_status_get_string(err));
+      return err;
+  }
+  fuchsia::net::interfaces::admin::Options options;
+  options.set_name(intfName);
+  err = mDeviceControlPtr->CreateInterface(port_id, mControlPtr.NewRequest(), std::move(options));
+  if (err != ZX_OK) {
+      WeaveLogError(Inet, "CreateInterface failed: %s", zx_status_get_string(err));
+      return err;
   }
 
-  mInterfaceId = result.response().id;
+  err = mControlPtr->GetId(&mInterfaceId);
+  if (err != ZX_OK) {
+      WeaveLogError(Inet, "GetId failed: %s", zx_status_get_string(err));
+      return err;
+  }
+
   return INET_NO_ERROR;
 }
 
 INET_ERROR TunEndPoint::CreateHostDevice(const char *intfName) {
-  fuchsia::hardware::network::DeviceHandle device;
-  mTunDevice->GetDevice(device.NewRequest());
-  return AddInterfaceToNetstack(device, intfName);
+  return AddInterfaceToNetstack(intfName);
 }
 
 /* Read packets from TUN device in Linux */

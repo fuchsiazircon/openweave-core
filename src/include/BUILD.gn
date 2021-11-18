@@ -785,6 +785,7 @@ group("public_headers") {
 group("common") {
   public_deps = [
     ":public_headers",
+    "//sdk/fidl/fuchsia.net.interfaces.admin",
     "//sdk/fidl/fuchsia.net.stack",
     "//sdk/fidl/fuchsia.net.tun",
     "//sdk/fidl/fuchsia.netstack",
