@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ffa387_2c704ce8",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-11-23T18:13:04Z",
+      "side": 1,
+      "message": "this should still check mStackPtr.",
+      "range": {
+        "startLine": 395,
+        "startChar": 9,
+        "endLine": 395,
+        "endChar": 20
+      },
+      "revId": "49edde573aac3b9c4f7b1ef1c0d09ecf712d00b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532d6bd2_6da932be",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-11-23T18:13:04Z",
+      "side": 1,
+      "message": "nit: this is the last use of mStackPtr and it is only used to check if the interface is up - we should replace this with the watcher.\n\nCould you add a TODO referencing https://fxbug.dev/80064?",
+      "range": {
+        "startLine": 402,
+        "startChar": 12,
+        "endLine": 402,
+        "endChar": 21
+      },
+      "revId": "49edde573aac3b9c4f7b1ef1c0d09ecf712d00b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f69491_38fddcfc",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-11-23T18:13:04Z",
+      "side": 1,
+      "message": "is an integer the best we can do here?",
+      "range": {
+        "startLine": 493,
+        "startChar": 70,
+        "endLine": 493,
+        "endChar": 71
+      },
+      "revId": "49edde573aac3b9c4f7b1ef1c0d09ecf712d00b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
