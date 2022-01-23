@@ -34,8 +34,8 @@
 
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
 #include <fuchsia/net/interfaces/admin/cpp/fidl.h>
+#include <fuchsia/net/interfaces/cpp/fidl.h>
 #include <fuchsia/net/tun/cpp/fidl.h>
-#include <fuchsia/net/stack/cpp/fidl.h>
 #include <lib/sys/cpp/component_context.h>
 #endif
 
@@ -152,7 +152,7 @@ public:
 
     INET_ERROR Send(Weave::System::PacketBuffer *message);
 
-    bool IsInterfaceUp(void) const;
+    bool IsInterfaceUp(void);
 
     INET_ERROR InterfaceUp(void);
 
@@ -208,7 +208,7 @@ private:
     fuchsia::net::tun::ControlSyncPtr mTunCtl;
     fuchsia::net::tun::DeviceSyncPtr mTunDevice;
     fuchsia::net::tun::PortSyncPtr mTunPort;
-    fuchsia::net::stack::StackSyncPtr mStackPtr;
+    fuchsia::net::interfaces::StateSyncPtr mInterfacesStatePtr;
     fuchsia::net::interfaces::admin::ControlSyncPtr mControlPtr;
     fuchsia::net::interfaces::admin::DeviceControlSyncPtr mDeviceControlPtr;
     uint64_t mInterfaceId;

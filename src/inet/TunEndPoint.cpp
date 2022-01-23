@@ -140,11 +140,6 @@ INET_ERROR TunEndPoint::AddInterfaceToNetstack(const char *intfName) {
     WeaveLogError(Inet, "PlatformData is NULL");
     return INET_ERROR_BAD_ARGS;
   }
-  err = platformData->ctx->svc()->Connect(mStackPtr.NewRequest());
-  if (err != ZX_OK) {
-    WeaveLogError(Inet, "connect to stack fidl failed");
-    return err;
-  }
 
   fuchsia::hardware::network::DeviceHandle device;
   err = mTunDevice->GetDevice(device.NewRequest());
@@ -375,51 +370,97 @@ INET_ERROR TunEndPoint::Send (PacketBuffer *msg)
  * @returns \c true if the tunnel interface is active,
  *          otherwise \c false.
  */
-bool TunEndPoint::IsInterfaceUp (void) const
+bool TunEndPoint::IsInterfaceUp(void)
 {
-    bool ret = false;
-
 #if WEAVE_SYSTEM_CONFIG_USE_LWIP
     // Lock LwIP stack
     LOCK_TCPIP_CORE();
 
-    ret = netif_is_up(&mTunNetIf);
+    bool ret = netif_is_up(&mTunNetIf);
 
     // UnLock LwIP stack
     UNLOCK_TCPIP_CORE();
 
-    ExitNow();
+    return ret;
 #endif // WEAVE_SYSTEM_CONFIG_USE_LWIP
 
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
-    // TODO(https://fxbug.dev/80064): Migrate away from stack.GetInterfaceInfo.
-    // NOTE: This is the last use of mStackPtr (fuchsia.net.stack/Stack) in this
-    // class.
-    if (!mStackPtr.is_bound()) {
-      WeaveLogError(Inet, "mControlPtr is not bound");
-      ExitNow(ret = false);
+    if (!mInterfacesStatePtr.is_bound())
+    {
+        InetLayer::FuchsiaPlatformData * platformData = static_cast<InetLayer::FuchsiaPlatformData *>(Layer().GetPlatformData());
+        zx_status_t err                               = platformData->ctx->svc()->Connect(mInterfacesStatePtr.NewRequest());
+        if (err != ZX_OK)
+        {
+            WeaveLogError(Inet, "connect to interfaces state fidl failed: %s", zx_status_get_string(err));
+            return false;
+        }
     }
-    else {
-      zx_status_t err;
-      fuchsia::net::stack::Stack_GetInterfaceInfo_Result result;
-      err = mStackPtr->GetInterfaceInfo(mInterfaceId, &result);
-      if (err != ZX_OK) {
-        WeaveLogError(Inet, "GetInterfaceInfo failed: %s", zx_status_get_string(err));
-        ExitNow(ret = false);
-      }
-      fuchsia::net::stack::Stack_GetInterfaceInfo_Response resp = std::move(result.response());
-      if (resp.info.properties.administrative_status == fuchsia::net::stack::AdministrativeStatus::ENABLED &&
-          resp.info.properties.physical_status == fuchsia::net::stack::PhysicalStatus::UP) {
-        ExitNow(ret = true);
-      }
+    fuchsia::net::interfaces::WatcherSyncPtr watcher;
+    zx_status_t err = mInterfacesStatePtr->GetWatcher(fuchsia::net::interfaces::WatcherOptions(), watcher.NewRequest());
+    if (err != ZX_OK)
+    {
+        WeaveLogError(Inet, "interfaces state get watcher call failed: %s", zx_status_get_string(err));
+        return false;
+    }
+    while (true)
+    {
+        fuchsia::net::interfaces::Event event;
+        zx_status_t err = watcher->Watch(&event);
+        if (err != ZX_OK)
+        {
+            WeaveLogError(Inet, "interface watcher failed: %s", zx_status_get_string(err));
+            return false;
+        }
+        switch (event.Which())
+        {
+        case fuchsia::net::interfaces::Event::kExisting: {
+            const fuchsia::net::interfaces::Properties & properties = event.existing();
+            if (!properties.has_id())
+            {
+                WeaveLogError(Inet, "interface watcher existing event without ID");
+                return false;
+            }
+            if (properties.id() != mInterfaceId)
+            {
+                continue;
+            }
+            if (!properties.has_online())
+            {
+                WeaveLogError(Inet, "interface watcher existing event without online");
+                return false;
+            }
+            return properties.online();
+        }
+        case fuchsia::net::interfaces::Event::kIdle: {
+            WeaveLogError(Inet, "interface watcher idle event before existing; interface with ID %d doesn't exist", mInterfaceId);
+            return false;
+        }
+        case fuchsia::net::interfaces::Event::kAdded: {
+            WeaveLogError(Inet, "unexpected interface watcher added event");
+            return false;
+        }
+        case fuchsia::net::interfaces::Event::kChanged: {
+            WeaveLogError(Inet, "unexpected interface watcher changed event");
+            return false;
+        }
+        case fuchsia::net::interfaces::Event::kRemoved: {
+            WeaveLogError(Inet, "unexpected interface watcher removed event");
+            return false;
+        }
+        case fuchsia::net::interfaces::Event::Invalid: {
+            WeaveLogError(Inet, "interface watcher invalid event");
+            return false;
+        }
+        }
     }
 #elif WEAVE_SYSTEM_CONFIG_USE_SOCKETS
+    bool ret   = false;
     int sockfd = INET_INVALID_SOCKET_FD;
     struct ::ifreq ifr;
 
     memset(&ifr, 0, sizeof(ifr));
 
-    //Get interface
+    // Get interface
     if (TunGetInterface(mSocket, &ifr) < 0)
     {
         ExitNow();
@@ -431,25 +472,23 @@ bool TunEndPoint::IsInterfaceUp (void) const
         ExitNow();
     }
 
-    //Get interface flags
+    // Get interface flags
     if (ioctl(sockfd, SIOCGIFFLAGS, &ifr) < 0)
     {
         ExitNow();
     }
 
     ret = ((ifr.ifr_flags & IFF_UP) == IFF_UP);
-
 #endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 
-exit:
 #if WEAVE_SYSTEM_CONFIG_USE_SOCKETS && !WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+exit:
     if (sockfd >= 0)
     {
         close(sockfd);
     }
-#endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
-
     return ret;
+#endif // WEAVE_SYSTEM_CONFIG_USE_SOCKETS
 }
 
 /**
@@ -1001,7 +1040,6 @@ exit:
 void TunEndPoint::TunDevClose (void)
 {
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
-  fuchsia::net::stack::Stack_DelEthernetInterface_Result result;
   if (!mControlPtr.is_bound()) {
     WeaveLogError(Inet, "TunDevClose failed as mControlPtr is not bound");
     return;
