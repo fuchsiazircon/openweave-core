@@ -14,7 +14,6 @@ config("public") {
     "-Wno-deprecated-anon-enum-enum-conversion",
   ]
 
-
   # Once the file generation in mainline is fixed, we can remove this exception.
   # Until then, certain generated files have lower-case instead of upper-case paths.
   if (host_os == "mac") {
@@ -787,8 +786,8 @@ group("public_headers") {
 group("common") {
   public_deps = [
     ":public_headers",
+    "//sdk/fidl/fuchsia.net.interfaces",
     "//sdk/fidl/fuchsia.net.interfaces.admin",
-    "//sdk/fidl/fuchsia.net.stack",
     "//sdk/fidl/fuchsia.net.tun",
     "//sdk/fidl/fuchsia.netstack",
     "//sdk/lib/sys/cpp",
