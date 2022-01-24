@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "905d75be_c909b3ed",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-01-24T17:12:45Z",
+      "side": 1,
+      "message": "Simply because we don\u0027t know that this is the final state until we get to the end. We can\u0027t assume that there isn\u0027t already a queued update to let us know that the state of this interface has changed from what\u0027s observed here.",
+      "parentUuid": "e82798f1_9fd4e733",
+      "revId": "c23cadfab346293d67edff4fe8b7c8e5e0cfa34c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7466afa0_fe587578",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-24T17:04:55Z",
       "side": 1,
       "message": "ditto?",
+      "revId": "c23cadfab346293d67edff4fe8b7c8e5e0cfa34c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c78122_c644e32d",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-01-24T17:12:45Z",
+      "side": 1,
+      "message": "Resolving, let\u0027s discuss above.",
+      "parentUuid": "7466afa0_fe587578",
       "revId": "c23cadfab346293d67edff4fe8b7c8e5e0cfa34c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -48,6 +84,30 @@
       "writtenOn": "2022-01-24T17:04:55Z",
       "side": 1,
       "message": "? Shouldn\u0027t we have hit added or existing already? Doesn\u0027t make a lot of sense to process changed",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 11
+      },
+      "revId": "c23cadfab346293d67edff4fe8b7c8e5e0cfa34c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec52a4c4_b721ea85",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-01-24T17:12:45Z",
+      "side": 1,
+      "message": "This is the same comment comment as above; resolving and moving discussion there.",
+      "parentUuid": "f4b8f2ec_7a386730",
       "range": {
         "startLine": 443,
         "startChar": 0,
@@ -77,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f733eb11_2fcc164e",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-01-24T17:12:45Z",
+      "side": 1,
+      "message": "Isn\u0027t it possible to observe changed before idle?",
+      "parentUuid": "7575aa99_9630eee9",
+      "revId": "c23cadfab346293d67edff4fe8b7c8e5e0cfa34c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5fcbd2d_a2b582d4",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 1
@@ -88,6 +166,24 @@
       "writtenOn": "2022-01-24T17:04:55Z",
       "side": 1,
       "message": "exitnow returns, right? Do you need `break` after it?",
+      "revId": "c23cadfab346293d67edff4fe8b7c8e5e0cfa34c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7b6ab4_0f3594a9",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-01-24T17:12:45Z",
+      "side": 1,
+      "message": "Probably not. The general structure here (using goto for cleanup) makes me a bit nervous, so I\u0027ll let an owner of this code chime in.",
+      "parentUuid": "f5fcbd2d_a2b582d4",
       "revId": "c23cadfab346293d67edff4fe8b7c8e5e0cfa34c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
