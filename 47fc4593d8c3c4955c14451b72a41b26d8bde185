@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8dff23_10f75192",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-01-24T19:45:39Z",
+      "side": 1,
+      "message": "Should this be logging a warning? I don\u0027t know what the assumption of this class is, if the interface is supposed to exist while this class exists than this is somehow inconsistent state because we failed to see ourselves in that list.",
+      "revId": "47fc4593d8c3c4955c14451b72a41b26d8bde185",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6a705d_b2d07d60",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-01-24T19:45:39Z",
+      "side": 1,
+      "message": "bad formatting?",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 9
+      },
+      "revId": "47fc4593d8c3c4955c14451b72a41b26d8bde185",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3206bdcd_1e09fbdb",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-01-24T19:45:39Z",
+      "side": 1,
+      "message": "Looks like bad formatting",
+      "revId": "47fc4593d8c3c4955c14451b72a41b26d8bde185",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
