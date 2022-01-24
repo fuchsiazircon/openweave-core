@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "395f807b_7b82e014",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-01-24T17:24:55Z",
+      "side": 1,
+      "message": "I think there\u0027s a misunderstanding of how this API works see other comment",
+      "parentUuid": "905d75be_c909b3ed",
+      "revId": "c23cadfab346293d67edff4fe8b7c8e5e0cfa34c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7466afa0_fe587578",
         "filename": "src/inet/TunEndPoint.cpp",
         "patchSetId": 1
@@ -149,6 +167,24 @@
       "side": 1,
       "message": "Isn\u0027t it possible to observe changed before idle?",
       "parentUuid": "7575aa99_9630eee9",
+      "revId": "c23cadfab346293d67edff4fe8b7c8e5e0cfa34c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92998257_bc8d3d6b",
+        "filename": "src/inet/TunEndPoint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-01-24T17:24:55Z",
+      "side": 1,
+      "message": "No, it\u0027s always `existing` N times then `Idle` then a stream of `added`, `removed`, `changed`.",
+      "parentUuid": "f733eb11_2fcc164e",
       "revId": "c23cadfab346293d67edff4fe8b7c8e5e0cfa34c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
