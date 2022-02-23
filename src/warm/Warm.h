@@ -253,6 +253,9 @@ namespace Platform {
      */
     extern PlatformResult AddRemoveHostAddress           (InterfaceType inInterfaceType, const Inet::IPAddress &inAddress, uint8_t inPrefixLength, bool inAdd);
 
+
+#if (WARM_CONFIG_SUPPORT_THREAD || WARM_CONFIG_SUPPORT_LEGACY6LOWPAN_NETWORK)
+
     /**
      *  A platform API that Warm will call to add / remove a IP address to the specified interface on the Thread TCP/IP stack.
      *  After completion, the platform must call ReportActionComplete with the
@@ -274,6 +277,10 @@ namespace Platform {
      */
     extern PlatformResult AddRemoveThreadAddress         (InterfaceType inInterfaceType, const Inet::IPAddress &inAddress, bool inAdd);
 
+#endif  // (WARM_CONFIG_SUPPORT_THREAD || WARM_CONFIG_SUPPORT_LEGACY6LOWPAN_NETWORK)
+
+#if WARM_CONFIG_SUPPORT_THREAD_ROUTING
+
     /**
      *  A platform API that Warm will call to start / stop advertisement of a IP prefix on the Thread interface.
      *  After completion, the platform must call ReportActionComplete with the
@@ -294,6 +301,8 @@ namespace Platform {
      *
      */
     extern PlatformResult StartStopThreadAdvertisement   (InterfaceType inInterfaceType, const Inet::IPPrefix &inPrefix, bool inStart);
+
+#endif  // WARM_CONFIG_SUPPORT_THREAD_ROUTING
 
     /**
      *  A platform API that Warm will call to add / remove a IP route for the specified interface on the host TCP/IP stack.
