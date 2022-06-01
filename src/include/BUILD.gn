@@ -786,10 +786,10 @@ group("public_headers") {
 group("common") {
   public_deps = [
     ":public_headers",
-    "//sdk/fidl/fuchsia.net.interfaces",
-    "//sdk/fidl/fuchsia.net.interfaces.admin",
-    "//sdk/fidl/fuchsia.net.tun",
-    "//sdk/fidl/fuchsia.netstack",
+    "//sdk/fidl/fuchsia.net.interfaces:fuchsia.net.interfaces_hlcpp",
+    "//sdk/fidl/fuchsia.net.interfaces.admin:fuchsia.net.interfaces.admin_hlcpp",
+    "//sdk/fidl/fuchsia.net.tun:fuchsia.net.tun_hlcpp",
+    "//sdk/fidl/fuchsia.netstack:fuchsia.netstack_hlcpp",
     "//sdk/lib/sys/cpp",
     "//third_party/boringssl",
     "//third_party/micro-ecc",
