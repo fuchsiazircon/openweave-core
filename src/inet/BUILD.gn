@@ -50,6 +50,6 @@ source_set("InetLayer") {
     "//sdk/fidl/fuchsia.netstack",
     "//sdk/lib/sys/cpp",
     "//third_party/openweave-core/src/include:common",
-    "//zircon/public/lib/zx",
+    "//zircon/system/ulib/zx",
   ]
 }

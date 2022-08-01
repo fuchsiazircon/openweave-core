@@ -796,6 +796,6 @@ group("common") {
     "//third_party/nlassert",
     "//third_party/nlio",
     "//third_party/openssl-ecjpake",
-    "//zircon/public/lib/zx",
+    "//zircon/system/ulib/zx",
   ]
 }
