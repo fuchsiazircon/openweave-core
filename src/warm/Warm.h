@@ -529,6 +529,29 @@ WEAVE_ERROR GetULA(InterfaceType inInterfaceType, Inet::IPAddress & outAddress);
  */
 WEAVE_ERROR GetFabricState(const WeaveFabricState *& outFabricState);
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+
+class InterfacesAdminControlHandleStore
+{
+public:
+    // TODO docstring
+    bool RemoveHandle(uint64_t interfaceId);
+
+    // TODO docstring
+    bool AddHandle(uint64_t interfaceId, fuchsia::net::interfaces::admin::Control_Sync * handle);
+
+    // TODO docstring
+    fuchsia::net::interfaces::admin::Control_Sync * GetHandle(uint64_t interfaceId);
+
+private:
+    // TODO docstring
+    std::map<uint64_t, fuchsia::net::interfaces::admin::Control_Sync *> handle_store;
+}; /* class InterfacesAdminControlHandleStore */
+
+extern InterfacesAdminControlHandleStore controlHandleStore;
+
+#endif /* WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN */
+
 } /* namespace Warm */
 } /* namespace Weave */
 } /* namespace nl */
