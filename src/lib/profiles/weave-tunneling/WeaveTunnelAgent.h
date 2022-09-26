@@ -560,6 +560,20 @@ public:
  */
     void NetworkOnlineCheckResult(TunnelType tunType, bool isOnline);
 
+    #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+/** 
+ * Get a pointer to the Tun Interface's `fuchsia.net.interfaces.admin/Control`
+ * handle.
+ */
+    fuchsia::net::interfaces::admin::ControlSyncPtr* GetInterfaceControlSyncPtr() {
+        if (mTunEP != nullptr) {
+            return mTunEP->GetInterfaceControlSyncPtr();
+        } else {
+            return nullptr;
+        }
+    }
+    #endif
+
 private:
 
     // Node Id of the Service endpoint
