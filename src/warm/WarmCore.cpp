@@ -124,6 +124,10 @@ static void TakeActions(void);
 static ModuleState sState;
 static WarmFabricStateDelegate sFabricStateDelegate;
 
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+InterfacesAdminControlHandleStore controlHandleStore;
+#endif
+
 // These may be unused depending on WARM_CONFIG_SUPPORT_XXX definitions
 #if WARM_CONFIG_SUPPORT_THREAD_ROUTING || WARM_CONFIG_SUPPORT_WIFI || WARM_CONFIG_SUPPORT_CELLULAR ||                              \
     WARM_CONFIG_SUPPORT_THREAD_ROUTING || WARM_CONFIG_SUPPORT_WEAVE_TUNNEL || WARM_CONFIG_SUPPORT_BORDER_ROUTING
@@ -1298,6 +1302,34 @@ static void TakeActions(void)
         }
     }
 }
+
+#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+
+bool InterfacesAdminControlHandleStore::RemoveHandle(uint64_t interfaceId)
+{
+    return handle_store.erase(interfaceId);
+}
+
+bool InterfacesAdminControlHandleStore::AddHandle(uint64_t interfaceId, fuchsia::net::interfaces::admin::Control_Sync * handle)
+{
+    return handle_store.insert({ interfaceId, handle }).second;
+}
+
+fuchsia::net::interfaces::admin::Control_Sync * InterfacesAdminControlHandleStore::GetHandle(uint64_t interfaceId)
+{
+    auto it = handle_store.find(interfaceId);
+    if (it == handle_store.end())
+    {
+        FX_LOGS(ERROR) << "fuchsia.net.interface.admin/Control handle unexpectedly missing for interface " << interfaceId;
+        return nullptr;
+    }
+    else
+    {
+        return it->second;
+    }
+}
+
+#endif /* WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN */
 
 }; // namespace Warm
 
