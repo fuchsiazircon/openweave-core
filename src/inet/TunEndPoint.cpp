@@ -40,6 +40,8 @@
 #include "arpa-inet-compatibility.h"
 
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+#include <Warm/Warm.h>
+#include <assert.h>
 #include <fuchsia/netstack/cpp/fidl.h>
 #endif
 
@@ -205,6 +207,9 @@ INET_ERROR TunEndPoint::AddInterfaceToNetstack(const char * intfName)
         WeaveLogError(Inet, "GetId failed: %s", zx_status_get_string(err));
         return err;
     }
+
+    // Add a raw pointer to this interface's control handle to the global store.
+    assert(Weave::Warm::controlHandleStore.AddHandle(mInterfaceId, mControlPtr.get()));
 
     return INET_NO_ERROR;
 }
@@ -1073,6 +1078,9 @@ exit:
 void TunEndPoint::TunDevClose(void)
 {
 #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    // Remove the interface's control handle from the global store.
+    assert(Weave::Warm::controlHandleStore.RemoveHandle(mInterfaceId));
+
     if (!mControlPtr.is_bound())
     {
         WeaveLogError(Inet, "TunDevClose failed as mControlPtr is not bound");
