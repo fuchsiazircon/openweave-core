@@ -188,6 +188,12 @@ public:
 
     InterfaceId GetTunnelInterfaceId(void);
 
+    #if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
+    fuchsia::net::interfaces::admin::ControlSyncPtr* GetInterfaceControlSyncPtr() {
+        return &mControlPtr;
+    }
+    #endif
+
 private:
 
     TunEndPoint(void);                                  // not defined
