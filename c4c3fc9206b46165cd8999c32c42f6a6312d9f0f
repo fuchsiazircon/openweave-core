@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c09fe0d_1cfd8dc1",
+        "filename": "src/lib/profiles/weave-tunneling/WeaveTunnelAgent.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2022-10-14T21:23:42Z",
+      "side": 1,
+      "message": "nit: remove space before #if and align with rest of the file.",
+      "revId": "c4c3fc9206b46165cd8999c32c42f6a6312d9f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f104ff_eaead3b1",
+        "filename": "src/lib/profiles/weave-tunneling/WeaveTunnelAgent.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2022-10-14T21:23:42Z",
+      "side": 1,
+      "message": "nit: same here.",
+      "revId": "c4c3fc9206b46165cd8999c32c42f6a6312d9f0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
