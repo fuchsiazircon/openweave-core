@@ -39,10 +39,6 @@
 
 #include "arpa-inet-compatibility.h"
 
-#if WEAVE_SYSTEM_CONFIG_USE_FUCHSIA_TUN
-#include <fuchsia/netstack/cpp/fidl.h>
-#endif
-
 namespace nl {
 namespace Inet {
 
