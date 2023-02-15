@@ -789,7 +789,6 @@ group("common") {
     "//sdk/fidl/fuchsia.net.interfaces:fuchsia.net.interfaces_hlcpp",
     "//sdk/fidl/fuchsia.net.interfaces.admin:fuchsia.net.interfaces.admin_hlcpp",
     "//sdk/fidl/fuchsia.net.tun:fuchsia.net.tun_hlcpp",
-    "//sdk/fidl/fuchsia.netstack:fuchsia.netstack_hlcpp",
     "//sdk/lib/sys/cpp",
     "//third_party/boringssl",
     "//third_party/micro-ecc",
