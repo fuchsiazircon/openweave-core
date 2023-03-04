@@ -1057,7 +1057,7 @@ void GenericConfigurationManagerImpl<ImplClass>::HashLengthAndBase64Value(Platfo
 {
     constexpr uint16_t kInputBufSize = 80;
     static_assert(kInputBufSize > 0 && kInputBufSize % 4 == 0, "kInputBufSize must be a positive multiple of 4");
-    char inputBuf[kInputBufSize];
+    char inputBuf[kInputBufSize + 1];
     constexpr uint16_t kMaxChunkLen = BASE64_MAX_DECODED_LEN(kInputBufSize);
 
     // Hash the length of the base-64 value as 4 hex digits.
