@@ -16,6 +16,24 @@
       "message": "The static assert above explicitly checks that the buffer size is divisible by 4 - can you speak a bit more to why hwasan is triggering here?",
       "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105469fb_1d4240b3",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericConfigurationManagerImpl.ipp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 25261
+      },
+      "writtenOn": "2023-03-07T02:24:48Z",
+      "side": 1,
+      "message": "Hwasan is triggering a tag mismatch error on line 1072 at `inputBuf[encodedLen] \u003d 0;`. That is, the underlying pointer for calculating `inputBuf + encodedLen` has a different tag from the one assosciated with the stack allocation for `inputBuf`. This is indicative of an access past the end of the array on the stack. Here, this occurs when `encodedLen \u003d\u003d kInputBufSize` which performs an access just after the end of the array `inputBuf`. `encodedLen` can equal `kInputBufSize` due to `Base64Encode` which increments its output length by 4 every time the input length is decremented by 3. The max input length size is `kMaxChunkLen`, whose value is 3/4ths of `kInputBufSize` (via `kMaxChunkLen \u003d BASE64_MAX_DECODED_LEN(kInputBufSize)`).\n\nIf the buffer size must be a multiple of 4, perhaps there could be a check before `inputBuf[encodedLen] \u003d 0;` that only assigns the 80th element to zero if `encodedLen \u003c kInputBufSize`?",
+      "parentUuid": "4520d255_75482201",
+      "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
