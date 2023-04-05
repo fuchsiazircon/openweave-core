@@ -46,28 +46,29 @@ void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, con
         char module_name[nlWeaveLoggingModuleNameLen + 1];
         ::GetModuleName(module_name, module);
 
-        syslog::LogSeverity severity = syslog::LOG_INFO;
+        fuchsia_logging::LogSeverity severity = fuchsia_logging::LOG_INFO;
         switch (category)
         {
         case kLogCategory_Error:
-            severity = syslog::LOG_ERROR;
+            severity = fuchsia_logging::LOG_ERROR;
             break;
         case kLogCategory_Progress:
-            severity = syslog::LOG_INFO;
+            severity = fuchsia_logging::LOG_INFO;
             break;
         case kLogCategory_Detail:
         case kLogCategory_Retain:
-            severity = syslog::LOG_DEBUG;
+            severity = fuchsia_logging::LOG_DEBUG;
             break;
         }
 
-        if (!syslog::ShouldCreateLogMessage(severity)) {
+        if (!fuchsia_logging::ShouldCreateLogMessage(severity))
+        {
             return;
         }
 
         const char * file_basename = strrchr(file, '/');
-        file_basename = file_basename ? file_basename + 1 : file;
-        syslog::LogMessage(severity, file_basename, line, nullptr, nullptr).stream()
+        file_basename              = file_basename ? file_basename + 1 : file;
+        fuchsia_logging::LogMessage(severity, file_basename, line, nullptr, nullptr).stream()
             << "[" << module_name << "] " << formattedMsg;
     }
 }
@@ -94,4 +95,4 @@ void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, con
 } // namespace Weave
 } // namespace nl
 
-#endif //#if WEAVE_LOGGING_STYLE_EXTERNAL
+#endif // #if WEAVE_LOGGING_STYLE_EXTERNAL
