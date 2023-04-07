@@ -122,6 +122,24 @@
       "parentUuid": "105469fb_1d4240b3",
       "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ab0ca0_0b9c2ee1",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericConfigurationManagerImpl.ipp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 25261
+      },
+      "writtenOn": "2023-04-07T21:28:42Z",
+      "side": 1,
+      "message": "Assuming my math checks out, I think `BASE64_MAX_DECODED_LEN(kInputBufSize + 2);` would still allow the bug to surface. Since `kInputBufSize \u003d 80`, then `BASE64_MAX_DECODED_LEN(kInputBufSize + 2)` is `(80 + 2) * 3 / 4 \u003d\u003d 61.5 (truncated to 61)`. This means the `chunkLen` can be 61, and when passed to `Base64Encode`, the returned output buffer will have incremented an extra 4 times, so `encodedLen` can be 84 and `inputBuf[encodedLen]` would still be a buffer overflow.\n\nFor `Base64Encode`, if the output buffer (`inputBuf`) must be at least `(inLen + 2) / 3 * 4`, where `inLen` is `chunkLen` which initially is at most `60`, then the buffer itself must be at least `(60+2)/3*4 \u003d\u003d 82.67`. Given the comment above, we can round this up to 84 to ensure enough buffer space.\n\nI\u0027m not familiar with openweave, but I want to say it should be fine to just increase the buffer size independently of `kMaxChunkLen`. Based on the code, it looks like `kMaxChunkLen` intends to represent the maximum \"writable/meaningful\" parts of the buffer but not necessarily the actual length of the buffer (perhaps akin to the capacity of a string vs its size).",
+      "parentUuid": "71bd73c4_65453846",
+      "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
