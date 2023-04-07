@@ -71,6 +71,42 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a834f9a2_876c9f6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25261
+      },
+      "writtenOn": "2023-04-07T22:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624b5ae4_cd7b192c",
+      "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74d6679_8c3d50f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25261
+      },
+      "writtenOn": "2023-04-07T22:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ef7f25_5d43585f",
+      "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4520d255_75482201",
