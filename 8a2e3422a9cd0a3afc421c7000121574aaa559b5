@@ -158,6 +158,24 @@
       "parentUuid": "34ab0ca0_0b9c2ee1",
       "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca152cd_24baa740",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericConfigurationManagerImpl.ipp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 25261
+      },
+      "writtenOn": "2023-04-07T22:20:53Z",
+      "side": 1,
+      "message": "Thanks. Do you know if openweave has an autoroller, or will I need to roll this in manually?",
+      "parentUuid": "84521cec_f425f605",
+      "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
