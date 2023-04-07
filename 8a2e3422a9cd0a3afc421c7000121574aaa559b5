@@ -69,6 +69,24 @@
       "parentUuid": "4520d255_75482201",
       "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bd73c4_65453846",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericConfigurationManagerImpl.ipp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2023-04-07T01:27:02Z",
+      "side": 1,
+      "message": "It looks like in Base64Encode, we further suggest:\n\n`// Output buffer must be at least (inLen + 2) / 3 * 4 bytes long.`\n\nIt looks like `BASE64_MAX_DECODED_LEN` should add 2 to the value before performing the computation. I wonder if the fix here is to make line 1061:\n\nBASE64_MAX_DECODED_LEN(kInputBufSize + 2);",
+      "parentUuid": "105469fb_1d4240b3",
+      "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
