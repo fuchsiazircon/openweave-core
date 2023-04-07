@@ -212,6 +212,24 @@
       "parentUuid": "84521cec_f425f605",
       "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b5dd62_f86cb86e",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericConfigurationManagerImpl.ipp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2023-04-07T23:03:13Z",
+      "side": 1,
+      "message": "Auto-roll!",
+      "parentUuid": "6ca152cd_24baa740",
+      "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ],
   "submitRequirementResults": [
