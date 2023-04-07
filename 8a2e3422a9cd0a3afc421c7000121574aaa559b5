@@ -140,6 +140,24 @@
       "parentUuid": "71bd73c4_65453846",
       "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84521cec_f425f605",
+        "filename": "src/adaptations/device-layer/include/Weave/DeviceLayer/internal/GenericConfigurationManagerImpl.ipp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2023-04-07T22:18:05Z",
+      "side": 1,
+      "message": "Fair enough, let\u0027s go forward with your original change. Thanks for doing the analysis!",
+      "parentUuid": "34ab0ca0_0b9c2ee1",
+      "revId": "8a2e3422a9cd0a3afc421c7000121574aaa559b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
