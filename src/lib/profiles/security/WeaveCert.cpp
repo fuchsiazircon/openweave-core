@@ -163,22 +163,37 @@ exit:
 WEAVE_ERROR WeaveCertificateSet::LoadCert(TLVReader& reader, uint16_t decodeFlags, WeaveCertificateData *& cert)
 {
     WEAVE_ERROR err;
-    ASN1Writer writer;
-    uint8_t *decodeBuf = mDecodeBuf;
 
     cert = NULL;
 
-    // Must be positioned on the structure element representing the certificate.
-    VerifyOrExit(reader.GetType() == kTLVType_Structure, err = WEAVE_ERROR_INVALID_ARGUMENT);
-
     // Verify we have room for the new certificate.
     VerifyOrExit(CertCount < MaxCerts, err = WEAVE_ERROR_NO_MEMORY);
+
+    cert = &Certs[CertCount];
+
+    err = LoadCertToElement(reader, decodeFlags, cert);
+    SuccessOrExit(err);
+
+    CertCount++;
+
+exit:
+    return err;
+}
+
+WEAVE_ERROR WeaveCertificateSet::LoadCertToElement(TLVReader& reader, uint16_t decodeFlags, WeaveCertificateData * cert)
+{
+    WEAVE_ERROR err;
+    ASN1Writer writer;
+    uint8_t *decodeBuf = mDecodeBuf;
+
+    // Must be positioned on the structure element representing the certificate.
+    VerifyOrExit(reader.GetType() == kTLVType_Structure, err = WEAVE_ERROR_INVALID_ARGUMENT);
 
     if (decodeBuf == NULL && mAllocFunct != NULL)
         decodeBuf = (uint8_t *)(mAllocFunct(mDecodeBufSize));
     VerifyOrExit(decodeBuf != NULL, err = WEAVE_ERROR_NO_MEMORY);
 
-    cert = &Certs[CertCount];
+    VerifyOrExit(cert != NULL, err = WEAVE_ERROR_INVALID_ARGUMENT);
     memset(cert, 0, sizeof(*cert));
 
     // Record the starting point of the certificate's elements.
@@ -272,8 +287,6 @@ WEAVE_ERROR WeaveCertificateSet::LoadCert(TLVReader& reader, uint16_t decodeFlag
     // Record the overall size of the certificate.
     cert->EncodedCertLen = reader.GetReadPoint() - cert->EncodedCert;
 
-    CertCount++;
-
     // If requested by the caller, mark the certificate as trusted.
     if (decodeFlags & kDecodeFlag_IsTrusted)
     {
@@ -287,6 +300,28 @@ WEAVE_ERROR WeaveCertificateSet::LoadCert(TLVReader& reader, uint16_t decodeFlag
 exit:
     if (decodeBuf != NULL && decodeBuf != mDecodeBuf && mFreeFunct != NULL)
         mFreeFunct(decodeBuf);
+
+    return err;
+}
+
+WEAVE_ERROR WeaveCertificateSet::ReplaceCert(const uint8_t *weaveCert, uint32_t weaveCertLen,
+                                             uint16_t decodeFlags, WeaveCertificateData *& oldCert)
+{
+    WEAVE_ERROR err = WEAVE_ERROR_CERT_NOT_FOUND;
+    VerifyOrExit(oldCert != NULL, err = WEAVE_ERROR_INVALID_ARGUMENT);
+
+    TLVReader reader;
+
+    reader.Init(weaveCert, weaveCertLen);
+    reader.ImplicitProfileId = kWeaveProfile_Security;
+
+    err = reader.Next(kTLVType_Structure,
+                      ProfileTag(kWeaveProfile_Security, kTag_WeaveCertificate));
+    SuccessOrExit(err);
+
+    err = LoadCertToElement(reader, decodeFlags, oldCert);
+
+exit:
     return err;
 }
 
