@@ -248,6 +248,16 @@ public:
     WeaveCertificateData *FindCert(const CertificateKeyId& subjectKeyId) const;
     WeaveCertificateData *LastCert(void) const { return (CertCount > 0) ? &Certs[CertCount-1] : NULL; }
 
+    // Load a weave-encoded cert from a TLVReader to a WeaveCertificateData pointer.
+    WEAVE_ERROR LoadCertToElement(TLVReader& reader, uint16_t decodeFlags, WeaveCertificateData * cert);
+
+    // Replace a certificate in the set.
+    // This takes a pointer to the old cert to be replaced, which can be
+    // obtained by FindCert. The new cert is loaded to the pointer reference.
+    // The args are parallel with the LoadCert API.
+    WEAVE_ERROR ReplaceCert(const uint8_t *weaveCert, uint32_t weaveCertLen, uint16_t decodeFlags,
+                            WeaveCertificateData *& oldCert);
+
     WEAVE_ERROR ValidateCert(WeaveCertificateData& cert, ValidationContext& context);
     WEAVE_ERROR FindValidCert(const WeaveDN& subjectDN, const CertificateKeyId& subjectKeyId,
             ValidationContext& context, WeaveCertificateData *& cert);
