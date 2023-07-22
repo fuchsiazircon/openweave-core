@@ -53,15 +53,16 @@ exit:
 
 bool DeviceDescriptionServer::IsUserSelectedModeActive(void)
 {
-    if (mUserSelectedModeEndTime != 0)
-    {
-        uint32_t nowShifted = static_cast<uint32_t>(System::Platform::Layer::GetClock_MonotonicMS() >> kUserSelectedModeTimeShift);
-        return nowShifted <= mUserSelectedModeEndTime;
-    }
-    else
-    {
-        return false;
-    }
+    return true;
+    // if (mUserSelectedModeEndTime != 0)
+    // {
+    //     uint32_t nowShifted = static_cast<uint32_t>(System::Platform::Layer::GetClock_MonotonicMS() >> kUserSelectedModeTimeShift);
+    //     return nowShifted <= mUserSelectedModeEndTime;
+    // }
+    // else
+    // {
+    //     return false;
+    // }
 }
 
 void DeviceDescriptionServer::SetUserSelectedMode(bool val)
