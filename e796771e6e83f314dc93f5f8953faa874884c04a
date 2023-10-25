@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49cee391_8e003a40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2023-10-25T17:56:14Z",
+      "side": 1,
+      "message": "@sundarsrini@google.com do we make changes directly to this repository or is it preferable to do it in upstream and then merge the changes to our fork?",
+      "revId": "e796771e6e83f314dc93f5f8953faa874884c04a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
