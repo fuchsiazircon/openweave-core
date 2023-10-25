@@ -16,6 +16,24 @@
       "message": "@sundarsrini@google.com do we make changes directly to this repository or is it preferable to do it in upstream and then merge the changes to our fork?",
       "revId": "e796771e6e83f314dc93f5f8953faa874884c04a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32096522_833b082f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47189
+      },
+      "writtenOn": "2023-10-25T18:05:31Z",
+      "side": 1,
+      "message": "We make changes directly to this repo and then we can plan to upstream them later.",
+      "parentUuid": "49cee391_8e003a40",
+      "revId": "e796771e6e83f314dc93f5f8953faa874884c04a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
