@@ -102,5 +102,9 @@ source_set("WeaveProfiles") {
   }
   configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
   configs += [ "//build/config:Wno-extra-semi" ]
+
+  # TODO(https://fxbug.dev/135694): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-vla-cxx-extension" ]
+
   public_deps = [ "//third_party/openweave-core/src/include:common" ]
 }
