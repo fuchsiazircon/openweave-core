@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d048682b_8707dae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2023-11-21T23:29:27Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/p/fuchsia/builders/try/core.x64-asan-cxx_consistency-build_only/b8763780318604106097/overview\n\nhas already progressed *far* beyond the point of failure that this CL addresses.\n\nThank you!",
+      "revId": "8e918396c6b8d444412fcf885c2042974235c394",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
