@@ -31,7 +31,7 @@
 #include <Weave/Core/WeaveCore.h>
 #include <Weave/Core/WeaveServerBase.h>
 #include <Weave/Profiles/WeaveProfiles.h>
-#include "WeaveSecurityMgr.h"
+#include <Weave/Core/WeaveSecurityMgr.h>
 #include <Weave/Support/CodeUtils.h>
 #include <Weave/Profiles/common/CommonProfile.h>
 #include <Weave/Profiles/common/WeaveMessage.h>

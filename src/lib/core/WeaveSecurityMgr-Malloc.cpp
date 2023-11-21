@@ -29,8 +29,8 @@
  *
  */
 
-#include "WeaveConfig.h"
-#include "WeaveSecurityMgr.h"
+#include <Weave/Core/WeaveConfig.h>
+#include <Weave/Core/WeaveSecurityMgr.h>
 
 #if WEAVE_CONFIG_SECURITY_MGR_MEMORY_MGMT_MALLOC
 

@@ -32,7 +32,7 @@
 #ifndef WEAVE_ERROR_H
 #define WEAVE_ERROR_H
 
-#include "WeaveConfig.h"
+#include <Weave/Core/WeaveConfig.h>
 // clang-format off
 
 /**

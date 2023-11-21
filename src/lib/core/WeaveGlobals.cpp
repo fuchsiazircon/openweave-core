@@ -25,10 +25,10 @@
 #include <Weave/Support/NLDLLUtil.h>
 
 #include <Weave/Core/WeaveCore.h>
-#include "WeaveMessageLayer.h"
-#include "WeaveFabricState.h"
-#include "WeaveExchangeMgr.h"
-#include "WeaveSecurityMgr.h"
+#include <Weave/Core/WeaveMessageLayer.h>
+#include <Weave/Core/WeaveFabricState.h>
+#include <Weave/Core/WeaveExchangeMgr.h>
+#include <Weave/Core/WeaveSecurityMgr.h>
 
 namespace nl {
 namespace Weave {
