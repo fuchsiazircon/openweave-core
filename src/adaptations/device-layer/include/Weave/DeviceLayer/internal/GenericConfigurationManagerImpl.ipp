@@ -143,7 +143,7 @@ WEAVE_ERROR GenericConfigurationManagerImpl<ImplClass>::_GetFirmwareBuildTime(ui
 {
     WEAVE_ERROR err = WEAVE_NO_ERROR;
 
-    // See http://fxbug.dev/128466.
+    // See http://fxbug.dev/42078920.
     //
     // Report that the firmware build time is epoch. This time is used in
     // OpenWeave's CASEAuth implementation as a fallback when real time cannot
