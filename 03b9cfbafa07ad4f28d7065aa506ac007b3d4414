@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e1093a_551180c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2024-07-22T21:09:02Z",
+      "side": 1,
+      "message": "NOTE: This has to be done in two steps again, once here, then another CL in integration to actually roll it (since submitting a change to this repo doesn\u0027t actually submit the change until the integration change is also landed).",
+      "revId": "03b9cfbafa07ad4f28d7065aa506ac007b3d4414",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
