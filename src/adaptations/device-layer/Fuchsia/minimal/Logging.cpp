@@ -41,7 +41,7 @@ void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, con
             break;
         }
 
-        if (!fuchsia_logging::ShouldCreateLogMessage(severity))
+        if (!fuchsia_logging::IsSeverityEnabled(severity))
         {
             return;
         }
