@@ -46,18 +46,18 @@ void Log(uint8_t module, uint8_t category, const char * file, uint32_t line, con
         char module_name[nlWeaveLoggingModuleNameLen + 1];
         ::GetModuleName(module_name, module);
 
-        fuchsia_logging::LogSeverity severity = fuchsia_logging::LOG_INFO;
+        FuchsiaLogSeverity severity = FUCHSIA_LOG_INFO;
         switch (category)
         {
         case kLogCategory_Error:
-            severity = fuchsia_logging::LOG_ERROR;
+            severity = FUCHSIA_LOG_ERROR;
             break;
         case kLogCategory_Progress:
-            severity = fuchsia_logging::LOG_INFO;
+            severity = FUCHSIA_LOG_INFO;
             break;
         case kLogCategory_Detail:
         case kLogCategory_Retain:
-            severity = fuchsia_logging::LOG_DEBUG;
+            severity = FUCHSIA_LOG_DEBUG;
             break;
         }
 
