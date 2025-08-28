@@ -7,10 +7,10 @@ source_set("openweave-core") {
   deps = [
     "src/ble:BleLayer",
     "src/inet:InetLayer",
-    "src/system:SystemLayer",
     "src/lib/core:WeaveCore",
-    "src/lib/support:WeaveSupport",
     "src/lib/profiles:WeaveProfiles",
+    "src/lib/support:WeaveSupport",
+    "src/system:SystemLayer",
   ]
   if (weave_build_warm) {
     deps += [ "src/warm:Warm" ]
@@ -24,6 +24,7 @@ source_set("openweave-core") {
 # Provides OpenWeave plus the minimal dependencies to build.
 source_set("openweave-core-minimal") {
   public_deps = [ ":openweave-core" ]
+  deps = [ "//sdk/lib/syslog/cpp" ]
   sources = [
     "src/adaptations/device-layer/Fuchsia/minimal/CriticalSection-Stub.cpp",
     "src/adaptations/device-layer/Fuchsia/minimal/Logging.cpp",
